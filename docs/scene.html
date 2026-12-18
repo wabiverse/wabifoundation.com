@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scenes and prims · Kraken scripting · Wabi Foundation</title>
+<title>Scenes and prims · Kraken docs · Wabi Foundation</title>
 <meta name="description" content="The Kraken Swift API for stages, prims, transforms, attributes, materials, lights, variant sets, selection and the session layer.">
 <link rel="icon" href="../assets/img/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-<link rel="canonical" href="https://wabifoundation.com/scripting/scene">
+<link rel="canonical" href="https://wabifoundation.com/docs/scene">
 <link rel="me" href="https://mastodon.social/@furbytm">
-<meta property="og:title" content="Scenes and prims · Kraken scripting">
+<meta property="og:title" content="Scenes and prims · Kraken docs">
 <meta property="og:description" content="The Kraken Swift API for stages, prims, transforms, attributes, materials, lights, variant sets, selection and the session layer.">
 <meta property="og:image" content="https://wabifoundation.com/assets/img/akari-icon.png">
 <meta name="theme-color" content="#08080b">
@@ -32,7 +32,7 @@
     <nav class="main">
       <a href="/akari">Rendering</a>
       <a href="/kraken">Workspace</a>
-      <a href="/scripting/" class="active">Scripting</a>
+      <a href="/docs/" class="active">Docs</a>
       <a href="/#quickstart">Quickstart</a>
       <a href="/credits">Credits</a>
       <a href="https://github.com/wabiverse/Akari">GitHub</a>
@@ -47,13 +47,13 @@
 <main>
 
 <div class="wrap docs">
-<nav class="docs-nav" aria-label="Scripting docs">
+<nav class="docs-nav" aria-label="Docs">
   <h5>Start</h5>
-  <a href="/scripting/">Overview</a>
-  <a href="/scripting/hello-world">Hello world</a>
-  <a href="/scripting/running">Running scripts</a>
+  <a href="/docs/">Overview</a>
+  <a href="/docs/hello-world">Hello world</a>
+  <a href="/docs/running">Running scripts</a>
   <h5>Swift API</h5>
-  <a href="/scripting/scene" class="active" aria-current="page">Scenes and prims</a>
+  <a href="/docs/scene" class="active" aria-current="page">Scenes and prims</a>
   <div class="sub">
     <a href="#the-scene">The scene</a>
     <a href="#adding-prims">Adding prims</a>
@@ -66,17 +66,17 @@
     <a href="#selection-and-history">Selection and history</a>
     <a href="#math">Vectors and axes</a>
   </div>
-  <a href="/scripting/declarative">Declarative USD</a>
-  <a href="/scripting/modeling">Modeling</a>
-  <a href="/scripting/animation">Animation and posing</a>
-  <a href="/scripting/app">Viewport and app</a>
+  <a href="/docs/declarative">Declarative USD</a>
+  <a href="/docs/modeling">Modeling</a>
+  <a href="/docs/animation">Animation and posing</a>
+  <a href="/docs/app">Viewport and app</a>
   <h5>Games</h5>
-  <a href="/scripting/game">Game scripting</a>
-  <h5>Socket</h5>
-  <a href="/scripting/socket">The script socket</a>
-  <a href="/scripting/ops">Op reference</a>
+  <a href="/docs/game">Game scripting</a>
   <h5>Learn</h5>
-  <a href="/scripting/examples">Examples</a>
+  <a href="/docs/examples">Examples</a>
+  <h5>Low level</h5>
+  <a href="/docs/socket">The script socket</a>
+  <a href="/docs/ops">Op reference</a>
 </nav>
 
 <article class="prose">
@@ -90,12 +90,10 @@
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
   <button class="copy" data-copy="#code-17">copy</button>
-  <pre id="code-17"><span class="c-kw">import</span> <span class="c-arg">Kraken</span>
-
-<span class="c-kw">let</span> table = scene[<span class="c-str">"/Kitchen/Table"</span>]!
-table.location.z += <span class="c-num">0.02</span>
-table.material = scene.material(named: <span class="c-str">"Oak"</span>)
-print(table.children.map(\.name))</pre>
+  <pre id="code-17" class="lang-swift"><span class="c-kw">let</span> table <span class="c-op">=</span> scene[<span class="c-str">"/Kitchen/Table"</span>]<span class="c-op">!</span>
+table.<span class="c-prop">location</span>.<span class="c-prop">z</span> <span class="c-op">+=</span> <span class="c-num">0.02</span>
+table.<span class="c-prop">material</span> <span class="c-op">=</span> scene.<span class="c-fn">material</span>(<span class="c-label">named</span>: <span class="c-str">"Oak"</span>)
+<span class="c-fn">print</span>(table.<span class="c-prop">children</span>.<span class="c-fn">map</span>(\.<span class="c-case">name</span>))</pre>
 </div>
 
 <h2 id="the-scene">The scene</h2>
@@ -108,12 +106,12 @@ print(table.children.map(\.name))</pre>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
   <button class="copy" data-copy="#code-18">copy</button>
-  <pre id="code-18"><span class="c-arg">Scene</span>.new(up: .z)                       <span class="c-cmt">// file new, starter prims removed</span>
-<span class="c-arg">Scene</span>.new(up: .y, keepStarter: <span class="c-kw">true</span>)    <span class="c-cmt">// file new, keeping the default cube, light and camera</span>
-<span class="c-arg">Scene</span>.<span class="c-kw">open</span>(<span class="c-str">"Scenes/Kitchen.usda"</span>)       <span class="c-cmt">// relative paths start at the script's folder</span>
+  <pre id="code-18" class="lang-swift"><span class="c-type">Scene</span>.<span class="c-fn">new</span>(<span class="c-label">up</span>: .<span class="c-case">z</span>)                       <span class="c-cmt">// file new, starter prims removed</span>
+<span class="c-type">Scene</span>.<span class="c-fn">new</span>(<span class="c-label">up</span>: .<span class="c-case">y</span>, <span class="c-label">keepStarter</span>: <span class="c-kw">true</span>)    <span class="c-cmt">// file new, keeping the default cube, light and camera</span>
+<span class="c-type">Scene</span>.<span class="c-fn">open</span>(<span class="c-str">"Scenes/Kitchen.usda"</span>)       <span class="c-cmt">// relative paths start at the script's folder</span>
 
-scene.save()                            <span class="c-cmt">// file save</span>
-scene.save(to: <span class="c-str">"Kitchen v2.usda"</span>)       <span class="c-cmt">// file save as</span></pre>
+scene.<span class="c-fn">save</span>()                            <span class="c-cmt">// file save</span>
+scene.<span class="c-fn">save</span>(<span class="c-label">to</span>: <span class="c-str">"Kitchen v2.usda"</span>)       <span class="c-cmt">// file save as</span></pre>
 </div>
 
 <h3 id="scene-reference">Scene</h3>
@@ -143,7 +141,7 @@ scene.save(to: <span class="c-str">"Kitchen v2.usda"</span>)       <span class="
 </table>
 </div>
 
-<p>The camera, shading, sun and render feature members are on <a href="/scripting/app">Viewport and app</a>.</p>
+<p>The camera, shading, sun and render feature members are on <a href="/docs/app">Viewport and app</a>.</p>
 
 <h2 id="adding-prims">Adding prims</h2>
 
@@ -155,12 +153,12 @@ scene.save(to: <span class="c-str">"Kitchen v2.usda"</span>)       <span class="
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
   <button class="copy" data-copy="#code-19">copy</button>
-  <pre id="code-19"><span class="c-kw">let</span> ball = scene.add(.uvSphere, <span class="c-str">"Ball"</span>, at: [<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">0.25</span>], <span class="c-arg">AddOptions</span>(radius: <span class="c-num">0.25</span>, vertices: <span class="c-num">48</span>, rings: <span class="c-num">24</span>))
-<span class="c-kw">let</span> rig = scene.add(.empty, <span class="c-str">"Rig"</span>)
-<span class="c-kw">let</span> key = scene.add(.areaLight, <span class="c-str">"Key"</span>, <span class="c-kw">in</span>: rig, at: [<span class="c-num">2</span>, -<span class="c-num">2</span>, <span class="c-num">3</span>])
+  <pre id="code-19" class="lang-swift"><span class="c-kw">let</span> ball <span class="c-op">=</span> scene.<span class="c-fn">add</span>(.<span class="c-case">uvSphere</span>, <span class="c-str">"Ball"</span>, <span class="c-label">at</span>: [<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">0.25</span>], <span class="c-type">AddOptions</span>(<span class="c-label">radius</span>: <span class="c-num">0.25</span>, <span class="c-label">vertices</span>: <span class="c-num">48</span>, <span class="c-label">rings</span>: <span class="c-num">24</span>))
+<span class="c-kw">let</span> rig <span class="c-op">=</span> scene.<span class="c-fn">add</span>(.<span class="c-case">empty</span>, <span class="c-str">"Rig"</span>)
+<span class="c-kw">let</span> key <span class="c-op">=</span> scene.<span class="c-fn">add</span>(.<span class="c-case">areaLight</span>, <span class="c-str">"Key"</span>, <span class="c-kw">in</span>: rig, <span class="c-label">at</span>: [<span class="c-num">2</span>, <span class="c-op">-</span><span class="c-num">2</span>, <span class="c-num">3</span>])
 
 <span class="c-cmt">// a cylinder between two heights, often easier than a center and a depth</span>
-<span class="c-kw">let</span> post = scene.cylinder(<span class="c-str">"Post"</span>, radius: <span class="c-num">0.05</span>, z: <span class="c-num">0</span> ... <span class="c-num">1.2</span>)</pre>
+<span class="c-kw">let</span> post <span class="c-op">=</span> scene.<span class="c-fn">cylinder</span>(<span class="c-str">"Post"</span>, <span class="c-label">radius</span>: <span class="c-num">0.05</span>, <span class="c-label">z</span>: <span class="c-num">0</span> <span class="c-op">...</span> <span class="c-num">1.2</span>)</pre>
 </div>
 
 <h3 id="kinds">Kinds</h3>
@@ -198,18 +196,18 @@ scene.save(to: <span class="c-str">"Kitchen v2.usda"</span>)       <span class="
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
   <button class="copy" data-copy="#code-20">copy</button>
-  <pre id="code-20"><span class="c-kw">let</span> crate = scene[<span class="c-str">"/Props/Crate"</span>]!
+  <pre id="code-20" class="lang-swift"><span class="c-kw">let</span> crate <span class="c-op">=</span> scene[<span class="c-str">"/Props/Crate"</span>]<span class="c-op">!</span>
 
-crate.location = [<span class="c-num">1</span>, <span class="c-num">0</span>, <span class="c-num">0</span>]
-crate.rotation.z = <span class="c-num">45</span>
-crate.scale = [<span class="c-num">1</span>, <span class="c-num">1</span>, <span class="c-num">1.5</span>]
+crate.<span class="c-prop">location</span> <span class="c-op">=</span> [<span class="c-num">1</span>, <span class="c-num">0</span>, <span class="c-num">0</span>]
+crate.<span class="c-prop">rotation</span>.<span class="c-prop">z</span> <span class="c-op">=</span> <span class="c-num">45</span>
+crate.<span class="c-prop">scale</span> <span class="c-op">=</span> [<span class="c-num">1</span>, <span class="c-num">1</span>, <span class="c-num">1.5</span>]
 
 <span class="c-cmt">// several parts at once, one undo step</span>
-crate.transform(location: [<span class="c-num">1</span>, <span class="c-num">0</span>, <span class="c-num">0</span>], rotation: [<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">45</span>])
+crate.<span class="c-fn">transform</span>(<span class="c-label">location</span>: [<span class="c-num">1</span>, <span class="c-num">0</span>, <span class="c-num">0</span>], <span class="c-label">rotation</span>: [<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">45</span>])
 
-crate.name = <span class="c-str">"CrateA"</span>           <span class="c-cmt">// renames, fixing what points at it</span>
-crate.parent = scene[<span class="c-str">"/Props/Stack"</span>]   <span class="c-cmt">// reparents, keeping where it stands in the world</span>
-crate.parent = <span class="c-kw">nil</span>              <span class="c-cmt">// moves it to the root</span></pre>
+crate.<span class="c-prop">name</span> <span class="c-op">=</span> <span class="c-str">"CrateA"</span>           <span class="c-cmt">// renames, fixing what points at it</span>
+crate.<span class="c-prop">parent</span> <span class="c-op">=</span> scene[<span class="c-str">"/Props/Stack"</span>]   <span class="c-cmt">// reparents, keeping where it stands in the world</span>
+crate.<span class="c-prop">parent</span> <span class="c-op">=</span> <span class="c-kw">nil</span>              <span class="c-cmt">// moves it to the root</span></pre>
 </div>
 
 <h3 id="prim-reference">Prim</h3>
@@ -254,7 +252,7 @@ crate.parent = <span class="c-kw">nil</span>              <span class="c-cmt">//
 <table class="tbl">
   <thead><tr><th>Class</th><th>For</th><th>Adds</th></tr></thead>
   <tbody>
-    <tr><td><code>Mesh</code></td><td><code>Mesh</code> prims</td><td><code>edit { }</code>, <code>subdivision(_:)</code>, <code>data</code>, <code>remesh(_:)</code>. See <a href="/scripting/modeling">Modeling</a>.</td></tr>
+    <tr><td><code>Mesh</code></td><td><code>Mesh</code> prims</td><td><code>edit { }</code>, <code>subdivision(_:)</code>, <code>data</code>, <code>remesh(_:)</code>. See <a href="/docs/modeling">Modeling</a>.</td></tr>
     <tr><td><code>Light</code></td><td>any type ending in <code>Light</code></td><td><code>intensity</code>, <code>exposure</code>, <code>color</code>, <code>radius</code>, <code>length</code>, <code>width</code>, <code>height</code></td></tr>
     <tr><td><code>Material</code></td><td><code>Material</code> prims</td><td><code>input</code>, <code>metal</code>, <code>dielectric</code>, <code>emission</code>, <code>opacity</code></td></tr>
   </tbody>
@@ -264,10 +262,10 @@ crate.parent = <span class="c-kw">nil</span>              <span class="c-cmt">//
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
   <button class="copy" data-copy="#code-21">copy</button>
-  <pre id="code-21"><span class="c-cmt">// every light in the scene a stop brighter</span>
-<span class="c-kw">for</span> <span class="c-kw">case</span> <span class="c-kw">let</span> light <span class="c-kw">as</span> <span class="c-arg">Light</span> <span class="c-kw">in</span> scene.prims
+  <pre id="code-21" class="lang-swift"><span class="c-cmt">// every light in the scene a stop brighter</span>
+<span class="c-kw">for</span> <span class="c-kw">case</span> <span class="c-kw">let</span> light <span class="c-kw">as</span> <span class="c-type">Light</span> <span class="c-kw">in</span> scene.<span class="c-prop">prims</span>
 {
-  light.exposure += <span class="c-num">1</span>
+  light.<span class="c-prop">exposure</span> <span class="c-op">+=</span> <span class="c-num">1</span>
 }</pre>
 </div>
 
@@ -281,14 +279,14 @@ crate.parent = <span class="c-kw">nil</span>              <span class="c-cmt">//
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
   <button class="copy" data-copy="#code-22">copy</button>
-  <pre id="code-22"><span class="c-kw">let</span> lamp = scene[<span class="c-str">"/Rig/Key"</span>]!
-lamp[<span class="c-str">"inputs:intensity"</span>] = <span class="c-num">40</span>              <span class="c-cmt">// a number</span>
-lamp[<span class="c-str">"inputs:color"</span>] = [<span class="c-num">1</span>, <span class="c-num">0.85</span>, <span class="c-num">0.7</span>]      <span class="c-cmt">// three numbers</span>
-lamp[<span class="c-str">"visibility"</span>] = <span class="c-str">"invisible"</span>           <span class="c-cmt">// a token</span>
-scene[<span class="c-str">"/Props/Crate"</span>]![<span class="c-str">"doubleSided"</span>] = <span class="c-kw">true</span>
+  <pre id="code-22" class="lang-swift"><span class="c-kw">let</span> lamp <span class="c-op">=</span> scene[<span class="c-str">"/Rig/Key"</span>]<span class="c-op">!</span>
+lamp[<span class="c-str">"inputs:intensity"</span>] <span class="c-op">=</span> <span class="c-num">40</span>              <span class="c-cmt">// a number</span>
+lamp[<span class="c-str">"inputs:color"</span>] <span class="c-op">=</span> [<span class="c-num">1</span>, <span class="c-num">0.85</span>, <span class="c-num">0.7</span>]      <span class="c-cmt">// three numbers</span>
+lamp[<span class="c-str">"visibility"</span>] <span class="c-op">=</span> <span class="c-str">"invisible"</span>           <span class="c-cmt">// a token</span>
+scene[<span class="c-str">"/Props/Crate"</span>]<span class="c-op">!</span>[<span class="c-str">"doubleSided"</span>] <span class="c-op">=</span> <span class="c-kw">true</span>
 
-<span class="c-kw">let</span> intensity = lamp[<span class="c-str">"inputs:intensity"</span>].number ?? <span class="c-num">0</span>
-<span class="c-kw">let</span> tint = lamp[<span class="c-str">"inputs:color"</span>].vector ?? [<span class="c-num">1</span>, <span class="c-num">1</span>, <span class="c-num">1</span>]</pre>
+<span class="c-kw">let</span> intensity <span class="c-op">=</span> lamp[<span class="c-str">"inputs:intensity"</span>].<span class="c-prop">number</span> <span class="c-op">??</span> <span class="c-num">0</span>
+<span class="c-kw">let</span> tint <span class="c-op">=</span> lamp[<span class="c-str">"inputs:color"</span>].<span class="c-prop">vector</span> <span class="c-op">??</span> [<span class="c-num">1</span>, <span class="c-num">1</span>, <span class="c-num">1</span>]</pre>
 </div>
 
 <div class="tbl-wrap">
@@ -318,15 +316,15 @@ scene[<span class="c-str">"/Props/Crate"</span>]![<span class="c-str">"doubleSid
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
   <button class="copy" data-copy="#code-23">copy</button>
-  <pre id="code-23"><span class="c-kw">let</span> gold = scene.material(<span class="c-str">"Gold"</span>).metal([<span class="c-num">1.0</span>, <span class="c-num">0.77</span>, <span class="c-num">0.34</span>], roughness: <span class="c-num">0.25</span>)
-<span class="c-kw">let</span> paint = scene.material(<span class="c-str">"Paint"</span>).dielectric([<span class="c-num">0.05</span>, <span class="c-num">0.2</span>, <span class="c-num">0.6</span>], roughness: <span class="c-num">0.45</span>)
-<span class="c-kw">let</span> neon = scene.material(<span class="c-str">"Neon"</span>).dielectric(.zero, roughness: <span class="c-num">1</span>).emission([<span class="c-num">1</span>, <span class="c-num">0.2</span>, <span class="c-num">0.6</span>], strength: <span class="c-num">12</span>)
-<span class="c-kw">let</span> glass = scene.material(<span class="c-str">"Haze"</span>).dielectric([<span class="c-num">1</span>, <span class="c-num">1</span>, <span class="c-num">1</span>], roughness: <span class="c-num">0.1</span>).opacity(<span class="c-num">0.2</span>)
+  <pre id="code-23" class="lang-swift"><span class="c-kw">let</span> gold <span class="c-op">=</span> scene.<span class="c-fn">material</span>(<span class="c-str">"Gold"</span>).<span class="c-fn">metal</span>([<span class="c-num">1.0</span>, <span class="c-num">0.77</span>, <span class="c-num">0.34</span>], <span class="c-label">roughness</span>: <span class="c-num">0.25</span>)
+<span class="c-kw">let</span> paint <span class="c-op">=</span> scene.<span class="c-fn">material</span>(<span class="c-str">"Paint"</span>).<span class="c-fn">dielectric</span>([<span class="c-num">0.05</span>, <span class="c-num">0.2</span>, <span class="c-num">0.6</span>], <span class="c-label">roughness</span>: <span class="c-num">0.45</span>)
+<span class="c-kw">let</span> neon <span class="c-op">=</span> scene.<span class="c-fn">material</span>(<span class="c-str">"Neon"</span>).<span class="c-fn">dielectric</span>(.<span class="c-case">zero</span>, <span class="c-label">roughness</span>: <span class="c-num">1</span>).<span class="c-fn">emission</span>([<span class="c-num">1</span>, <span class="c-num">0.2</span>, <span class="c-num">0.6</span>], <span class="c-label">strength</span>: <span class="c-num">12</span>)
+<span class="c-kw">let</span> glass <span class="c-op">=</span> scene.<span class="c-fn">material</span>(<span class="c-str">"Haze"</span>).<span class="c-fn">dielectric</span>([<span class="c-num">1</span>, <span class="c-num">1</span>, <span class="c-num">1</span>], <span class="c-label">roughness</span>: <span class="c-num">0.1</span>).<span class="c-fn">opacity</span>(<span class="c-num">0.2</span>)
 
 <span class="c-cmt">// any pxrsurface input by name</span>
-paint.input(<span class="c-str">"clearcoatFaceColor"</span>, [<span class="c-num">0.04</span>, <span class="c-num">0.04</span>, <span class="c-num">0.04</span>]).input(<span class="c-str">"clearcoatRoughness"</span>, <span class="c-num">0.05</span>)
+paint.<span class="c-fn">input</span>(<span class="c-str">"clearcoatFaceColor"</span>, [<span class="c-num">0.04</span>, <span class="c-num">0.04</span>, <span class="c-num">0.04</span>]).<span class="c-fn">input</span>(<span class="c-str">"clearcoatRoughness"</span>, <span class="c-num">0.05</span>)
 
-scene[<span class="c-str">"/Props/Crate"</span>]!.material = paint</pre>
+scene[<span class="c-str">"/Props/Crate"</span>]<span class="c-op">!</span>.<span class="c-prop">material</span> <span class="c-op">=</span> paint</pre>
 </div>
 
 <div class="tbl-wrap">
@@ -349,15 +347,15 @@ scene[<span class="c-str">"/Props/Crate"</span>]!.material = paint</pre>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
   <button class="copy" data-copy="#code-24">copy</button>
-  <pre id="code-24"><span class="c-kw">let</span> key = scene.add(.areaLight, <span class="c-str">"Key"</span>, at: [<span class="c-num">2</span>, -<span class="c-num">2</span>, <span class="c-num">3</span>]) <span class="c-kw">as</span>! <span class="c-arg">Light</span>
-key.width = <span class="c-num">1.5</span>
-key.height = <span class="c-num">1</span>
-key.intensity = <span class="c-num">30</span>
-key.color = [<span class="c-num">1</span>, <span class="c-num">0.92</span>, <span class="c-num">0.82</span>]
-key.rotation = [<span class="c-num">50</span>, <span class="c-num">0</span>, <span class="c-num">45</span>]
+  <pre id="code-24" class="lang-swift"><span class="c-kw">let</span> key <span class="c-op">=</span> scene.<span class="c-fn">add</span>(.<span class="c-case">areaLight</span>, <span class="c-str">"Key"</span>, <span class="c-label">at</span>: [<span class="c-num">2</span>, <span class="c-op">-</span><span class="c-num">2</span>, <span class="c-num">3</span>]) <span class="c-kw">as</span><span class="c-op">!</span> <span class="c-type">Light</span>
+key.<span class="c-prop">width</span> <span class="c-op">=</span> <span class="c-num">1.5</span>
+key.<span class="c-prop">height</span> <span class="c-op">=</span> <span class="c-num">1</span>
+key.<span class="c-prop">intensity</span> <span class="c-op">=</span> <span class="c-num">30</span>
+key.<span class="c-prop">color</span> <span class="c-op">=</span> [<span class="c-num">1</span>, <span class="c-num">0.92</span>, <span class="c-num">0.82</span>]
+key.<span class="c-prop">rotation</span> <span class="c-op">=</span> [<span class="c-num">50</span>, <span class="c-num">0</span>, <span class="c-num">45</span>]
 
-<span class="c-kw">let</span> sun = scene.add(.sunLight, <span class="c-str">"Sun"</span>) <span class="c-kw">as</span>! <span class="c-arg">Light</span>
-sun.exposure = <span class="c-num">2</span></pre>
+<span class="c-kw">let</span> sun <span class="c-op">=</span> scene.<span class="c-fn">add</span>(.<span class="c-case">sunLight</span>, <span class="c-str">"Sun"</span>) <span class="c-kw">as</span><span class="c-op">!</span> <span class="c-type">Light</span>
+sun.<span class="c-prop">exposure</span> <span class="c-op">=</span> <span class="c-num">2</span></pre>
 </div>
 
 <p>
@@ -371,23 +369,23 @@ sun.exposure = <span class="c-num">2</span></pre>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
   <button class="copy" data-copy="#code-25">copy</button>
-  <pre id="code-25"><span class="c-kw">let</span> lamp = scene[<span class="c-str">"/Props/Lamp"</span>]!
-<span class="c-kw">let</span> state = lamp.variantSet(<span class="c-str">"state"</span>)
+  <pre id="code-25" class="lang-swift"><span class="c-kw">let</span> lamp <span class="c-op">=</span> scene[<span class="c-str">"/Props/Lamp"</span>]<span class="c-op">!</span>
+<span class="c-kw">let</span> state <span class="c-op">=</span> lamp.<span class="c-fn">variantSet</span>(<span class="c-str">"state"</span>)
 
-state.add(<span class="c-str">"off"</span>, <span class="c-str">"on"</span>)
-state.edit(<span class="c-str">"on"</span>)
+state.<span class="c-fn">add</span>(<span class="c-str">"off"</span>, <span class="c-str">"on"</span>)
+state.<span class="c-fn">edit</span>(<span class="c-str">"on"</span>)
 {
   <span class="c-cmt">// edits in here are authored inside the "on" variant</span>
-  lamp[<span class="c-str">"inputs:intensity"</span>] = <span class="c-num">25</span>
+  lamp[<span class="c-str">"inputs:intensity"</span>] <span class="c-op">=</span> <span class="c-num">25</span>
 }
 
-state.selection = <span class="c-str">"on"</span>
-print(state.variants, state.selection ?? <span class="c-str">"none"</span>)</pre>
+state.<span class="c-prop">selection</span> <span class="c-op">=</span> <span class="c-str">"on"</span>
+<span class="c-fn">print</span>(state.<span class="c-prop">variants</span>, state.<span class="c-prop">selection</span> <span class="c-op">??</span> <span class="c-str">"none"</span>)</pre>
 </div>
 
 <p>
   <code>edit(_:_:)</code> adds the variant if it's missing, points the edit target inside it for the body, and puts the
-  edit target back after. The <a href="/scripting/declarative#variants">declarative builder</a> has
+  edit target back after. The <a href="/docs/declarative#variants">declarative builder</a> has
   <code>Variant</code> and <code>SelectVariant</code> for the same thing inside a tree.
 </p>
 
@@ -402,11 +400,11 @@ print(state.variants, state.selection ?? <span class="c-str">"none"</span>)</pre
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
   <button class="copy" data-copy="#code-26">copy</button>
-  <pre id="code-26">scene.session
+  <pre id="code-26" class="lang-swift">scene.<span class="c-fn">session</span>
 {
-  <span class="c-kw">let</span> backdrop = scene.add(.plane, <span class="c-str">"Backdrop"</span>, at: [<span class="c-num">0</span>, <span class="c-num">3</span>, <span class="c-num">2</span>], <span class="c-arg">AddOptions</span>(size: <span class="c-num">8</span>))
-  backdrop.rotation = [<span class="c-num">90</span>, <span class="c-num">0</span>, <span class="c-num">0</span>]
-  backdrop.material = scene.material(<span class="c-str">"Backdrop"</span>).dielectric([<span class="c-num">0.03</span>, <span class="c-num">0.03</span>, <span class="c-num">0.035</span>], roughness: <span class="c-num">0.7</span>)
+  <span class="c-kw">let</span> backdrop <span class="c-op">=</span> scene.<span class="c-fn">add</span>(.<span class="c-case">plane</span>, <span class="c-str">"Backdrop"</span>, <span class="c-label">at</span>: [<span class="c-num">0</span>, <span class="c-num">3</span>, <span class="c-num">2</span>], <span class="c-type">AddOptions</span>(<span class="c-label">size</span>: <span class="c-num">8</span>))
+  backdrop.<span class="c-prop">rotation</span> <span class="c-op">=</span> [<span class="c-num">90</span>, <span class="c-num">0</span>, <span class="c-num">0</span>]
+  backdrop.<span class="c-prop">material</span> <span class="c-op">=</span> scene.<span class="c-fn">material</span>(<span class="c-str">"Backdrop"</span>).<span class="c-fn">dielectric</span>([<span class="c-num">0.03</span>, <span class="c-num">0.03</span>, <span class="c-num">0.035</span>], <span class="c-label">roughness</span>: <span class="c-num">0.7</span>)
 }</pre>
 </div>
 
@@ -415,17 +413,26 @@ print(state.variants, state.selection ?? <span class="c-str">"none"</span>)</pre
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
   <button class="copy" data-copy="#code-27">copy</button>
-  <pre id="code-27">scene.select(scene[<span class="c-str">"/Props/Crate"</span>]!, scene[<span class="c-str">"/Props/Barrel"</span>]!)
-scene.remove(scene[<span class="c-str">"/Props/Old"</span>]!)
+  <pre id="code-27" class="lang-swift">scene.<span class="c-fn">select</span>(scene[<span class="c-str">"/Props/Crate"</span>]<span class="c-op">!</span>, scene[<span class="c-str">"/Props/Barrel"</span>]<span class="c-op">!</span>)
+scene.<span class="c-fn">remove</span>(scene[<span class="c-str">"/Props/Old"</span>]<span class="c-op">!</span>)
 
-<span class="c-arg">Kraken</span>.undo()
-<span class="c-arg">Kraken</span>.redo()
-<span class="c-arg">Kraken</span>.status(<span class="c-str">"props tidied"</span>)   <span class="c-cmt">// text in the status bar</span></pre>
+<span class="c-type">Kraken</span>.<span class="c-fn">undo</span>()
+<span class="c-type">Kraken</span>.<span class="c-fn">redo</span>()
+<span class="c-type">Kraken</span>.<span class="c-fn">status</span>(<span class="c-str">"props tidied"</span>)   <span class="c-cmt">// text in the status bar</span></pre>
+</div>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+  <button class="copy" data-copy="#code-28">copy</button>
+  <pre id="code-28" class="lang-swift">scene.<span class="c-fn">join</span>(scene[<span class="c-str">"/Props/Lid"</span>]<span class="c-op">!</span>, scene[<span class="c-str">"/Props/Crate"</span>]<span class="c-op">!</span>)   <span class="c-cmt">// into the crate</span>
+scene.<span class="c-fn">selectHierarchy</span>(scene[<span class="c-str">"/Props"</span>]<span class="c-op">!</span>)
+scene[<span class="c-str">"/Props/Group"</span>]<span class="c-op">!</span>.<span class="c-fn">retype</span>(<span class="c-str">"Scope"</span>)</pre>
 </div>
 
 <p>
-  To read the undo history, join meshes, select a whole hierarchy or retype a prim, use the matching
-  <a href="/scripting/ops#scene-and-prims">ops</a> through <code>Kraken.call</code>.
+  <code>join</code> merges meshes into the last one given, <code>selectHierarchy</code> selects prims with everything
+  under them, and <code>retype</code> changes a prim's schema type. The undo history is in
+  <a href="/docs/app#history-and-log"><code>Kraken.history</code></a>.
 </p>
 
 <h2 id="math">Vectors and axes</h2>
@@ -448,8 +455,8 @@ scene.remove(scene[<span class="c-str">"/Props/Old"</span>]!)
 </div>
 
 <div class="docs-pager">
-  <a class="prev" href="/scripting/running"><span>Previous</span>Running scripts</a>
-  <a class="next" href="/scripting/declarative"><span>Next</span>Declarative USD</a>
+  <a class="prev" href="/docs/running"><span>Previous</span>Running scripts</a>
+  <a class="next" href="/docs/declarative"><span>Next</span>Declarative USD</a>
 </div>
 </article>
 </div>
@@ -467,7 +474,7 @@ scene.remove(scene[<span class="c-str">"/Props/Old"</span>]!)
         <h5>Project</h5>
         <a href="/akari">Rendering</a>
         <a href="/kraken">Workspace</a>
-        <a href="/scripting/">Scripting</a>
+        <a href="/docs/">Docs</a>
         <a href="/#quickstart">Quickstart</a>
         <a href="/#scenes">Scenes</a>
       </div>

@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examples · Kraken docs · Wabi Foundation</title>
+<meta name="description" content="Whole Kraken scripts in Swift: a review setup, a mesh, a performance check, a playtest, a smoke test and a recorded walkthrough.">
+<link rel="icon" href="../assets/img/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="canonical" href="https://wabifoundation.com/docs/examples">
+<link rel="me" href="https://mastodon.social/@furbytm">
+<meta property="og:title" content="Examples · Kraken docs">
+<meta property="og:description" content="Whole Kraken scripts in Swift: a review setup, a mesh, a performance check, a playtest, a smoke test and a recorded walkthrough.">
+<meta property="og:image" content="https://wabifoundation.com/assets/img/akari-icon.png">
+<meta name="theme-color" content="#08080b">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  try { var t = localStorage.getItem("wabi-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+</script>
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grid-veil" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Wabi Foundation">
+      <svg class="orca" viewBox="0.17 0.19 32.95 49.61" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="m4.87,33.98S1.37,31.13.3,24.1c-.31-2.73.01-5.38,1.02-7.94,1.15-2.93,2.99-5.33,5.51-7.22.5-.38,1.05-.69,1.46-1.18.6-.71.79-1.52.68-2.42-.09-.68-.33-1.3-.59-1.92-.16-.39-.34-.77-.39-1.19-.1-.79.33-1.48,1.07-1.77.78-.31,1.59-.3,2.4-.17,1.26.21,2.48.59,3.67,1.04,2.19.81,4.27,1.85,6.25,3.09,2.3,1.44,4.41,3.11,6.27,5.1,1.34,1.44,2.51,3,3.44,4.73,1.81,3.37,2.41,6.95,1.76,10.73-.23,1.32-.62,2.58-1.3,3.74-1.22,2.09-3.05,3.12-5.46,3.16-1.32.02-2.55-.3-3.75-.81-1.13-.48-2.21-1.05-3.26-1.67-1.17-.69-9.85-6.99-12.05-7.47-1.8.32-3.36.8-4.12,2.47-3.46,3.39,1.97,9.55,1.97,9.55h0Zm17.95-8.31c0-.82-.98-1.62-1.82-1.49-.66.11-.99.67-.76,1.3.23.63.88,1.1,1.55,1.11.59.01,1.03-.38,1.03-.92h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m21.49,33.4c.27-.15-7.4,8.63-16.65.59-2.3-2-6.77-12.09.52-12.29,4.64-.13,11.83,6.48,11.83,6.48-2.9-1.96-8.72-5.94-12.24-2.8-4.78,4.27,2.44,15.66,16.53,8.02h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m14.91,35.81c1.07-.31,2.07-.81,3.09-1.24,1.07-.46,2.15-.9,3.3-1.14.71-.15,1.49-.14,1.99.01-.56.82-1.03,1.68-1.56,2.52-.21.34-.46.66-.73.95-1.19,1.26-2.65,1.79-4.28,1.81-.41,0-.83,0-1.32,0,.73.15,1.38.31,2.01.55,1.59.6,2.53,1.76,2.92,3.38.42,1.77.69,3.57,1.15,5.34.14.55.27,1.1.46,1.63.05.13.05.18-.12.16-1.76-.24-3.47-.66-5.02-1.56-1.39-.8-2.48-1.92-3.33-3.28-.8-1.27-1.36-2.65-1.97-4.01-.32-.71-.53-1.29-.95-1.92-.45-.68-1.06-1.25-1.75-1.7-2.84-1.82-4.47-3.89-4.52-3.94,0,0,2.96,3.58,8.5,3.04.73-.15,1.46-.3,2.15-.6h0Z" fill="currentColor" stroke-width="0"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".4" d="m22.82,25.67c0,.54-.44.93-1.03.92-.67-.01-1.32-.48-1.55-1.11s.1-1.19.76-1.3c.84-.14,1.83.67,1.82,1.49h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".28" d="m30.62,9.58s-.06-.02-.06-.06v-1.16s.02-.06.06-.06h.6c.27,0,.35.12.35.3v.08c0,.1-.03.17-.1.2.13.01.22.11.22.26v.38s-.02.06-.06.06h-.28s-.06-.02-.06-.06v-.27c0-.05-.02-.08-.07-.08h-.25v.35s-.02.06-.06.06h-.28Zm.34-.74h.13c.06,0,.08-.04.08-.08v-.06s-.02-.08-.08-.08h-.13v.23Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".28" d="m31.12,10.36c-.78,0-1.42-.64-1.42-1.42s.64-1.42,1.42-1.42,1.42.64,1.42,1.42-.64,1.42-1.42,1.42Zm0-2.51c-.6,0-1.09.49-1.09,1.09s.49,1.09,1.09,1.09,1.09-.49,1.09-1.09-.49-1.09-1.09-1.09Z" fill="currentColor"/></svg>
+    </a>
+    <nav class="main">
+      <a href="/akari">Rendering</a>
+      <a href="/kraken">Workspace</a>
+      <a href="/docs/" class="active">Docs</a>
+      <a href="/#quickstart">Quickstart</a>
+      <a href="/credits">Credits</a>
+      <a href="https://github.com/wabiverse/Akari">GitHub</a>
+    </nav>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle color theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<div class="wrap docs">
+<nav class="docs-nav" aria-label="Docs">
+  <h5>Start</h5>
+  <a href="/docs/">Overview</a>
+  <a href="/docs/hello-world">Hello world</a>
+  <a href="/docs/running">Running scripts</a>
+  <h5>Swift API</h5>
+  <a href="/docs/scene">Scenes and prims</a>
+  <a href="/docs/declarative">Declarative USD</a>
+  <a href="/docs/modeling">Modeling</a>
+  <a href="/docs/animation">Animation and posing</a>
+  <a href="/docs/app">Viewport and app</a>
+  <h5>Games</h5>
+  <a href="/docs/game">Game scripting</a>
+  <h5>Learn</h5>
+  <a href="/docs/examples" class="active" aria-current="page">Examples</a>
+  <div class="sub">
+    <a href="#before-you-start">Before you start</a>
+    <a href="#repeatable-setup">Repeatable review setup</a>
+    <a href="#writing-a-mesh">Writing a mesh</a>
+    <a href="#performance-check">Performance check</a>
+    <a href="#playtesting-a-game">Playtesting a game</a>
+    <a href="#smoke-test">Smoke test</a>
+    <a href="#recording-a-walkthrough">Recording a walkthrough</a>
+  </div>
+  <h5>Low level</h5>
+  <a href="/docs/socket">The script socket</a>
+  <a href="/docs/ops">Op reference</a>
+</nav>
+
+<article class="prose">
+<span class="eyebrow"><span class="dot"></span> Learn</span>
+<h1>Examples</h1>
+<p class="lede">
+  Whole Swift scripts to copy and run against your own scenes.
+</p>
+
+<h2 id="before-you-start">Before you start</h2>
+
+<p>
+  Every example but the last is an ordinary Kraken script. Open a scene, then run the script with
+  <b>File &gt; Run Script…</b>, or paste it into the Script editor under the viewport and press run. The same files run
+  from a terminal with <code>Kraken -S</code>, and anything after <code>--</code> reaches the script as
+  <code>Kraken.arguments</code>. See <a href="/docs/running">Running scripts</a>.
+</p>
+
+<h2 id="repeatable-setup">Repeatable review setup</h2>
+
+<p>
+  Puts a scene in the same state every time, so a review or a demo starts from a known view instead of wherever the
+  last session left it. Shading, render features, the sun and the view camera are all view settings, so the stage
+  itself is never changed.
+</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> review.swift</div>
+  <button class="copy" data-copy="#code-76">copy</button>
+  <pre id="code-76" class="lang-swift"><span class="c-cmt">// puts the courtyard in the same state for every review: rendered, framed on the fountain from the gate and lit by a</span>
+<span class="c-cmt">// low evening sun. these are all view settings, so the stage itself is untouched and there's nothing to save</span>
+<span class="c-cmt">//</span>
+<span class="c-cmt">//   open the courtyard, then File &gt; Run Script… and pick review.swift</span>
+
+<span class="c-cmt">// the view stays where this script puts it, rather than framing whatever gets built while you work</span>
+scene.<span class="c-prop">follow</span> <span class="c-op">=</span> <span class="c-kw">false</span>
+
+scene.<span class="c-prop">shading</span> <span class="c-op">=</span> .<span class="c-case">rendered</span>
+scene.<span class="c-fn">feature</span>(.<span class="c-case">globalIllumination</span>)
+scene.<span class="c-fn">feature</span>(.<span class="c-case">depthOfField</span>)
+scene.<span class="c-fn">sky</span>(<span class="c-kw">true</span>)
+scene.<span class="c-fn">sun</span>(<span class="c-label">height</span>: <span class="c-num">0.12</span>)
+
+<span class="c-cmt">// the fountain stands in the middle of the courtyard, so look at it from the gate, a little above eye height</span>
+<span class="c-kw">let</span> fountain <span class="c-op">=</span> scene[<span class="c-str">"/Courtyard/Fountain"</span>]<span class="c-op">!</span>
+scene.<span class="c-fn">camera</span>(<span class="c-label">focus</span>: fountain.<span class="c-prop">location</span>, <span class="c-label">distance</span>: <span class="c-num">9</span>, <span class="c-label">pitch</span>: <span class="c-num">12</span>, <span class="c-label">yaw</span>: <span class="c-num">205</span>)
+scene.<span class="c-fn">depthOfField</span>(<span class="c-label">focus</span>: fountain, <span class="c-label">fStop</span>: <span class="c-num">2</span>)
+
+<span class="c-type">Kraken</span>.<span class="c-fn">status</span>(<span class="c-str">"ready for review"</span>)</pre>
+</div>
+
+<p>
+  Keep one of these beside each shot or scene you review. Turning <code>scene.follow</code> off keeps the view where
+  the script put it while you work. See <a href="/docs/app">Viewport and app</a> for the rest of the view.
+</p>
+
+<h2 id="writing-a-mesh">Writing a mesh</h2>
+
+<p>
+  Builds a rolling field as one mesh with <a href="/docs/modeling#mesh-data"><code>MeshData</code></a>, gives it
+  a material and frames it. The points are worked out in meters and converted with the stage's own
+  <code>metersPerUnit</code> and up axis, so the field comes out the same size on any stage.
+</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> field.swift</div>
+  <button class="copy" data-copy="#code-77">copy</button>
+  <pre id="code-77" class="lang-swift"><span class="c-cmt">// builds a rolling field as one mesh, gives it a turf material and frames it</span>
+<span class="c-cmt">//</span>
+<span class="c-cmt">//   open a scene, then File &gt; Run Script… and pick field.swift</span>
+
+<span class="c-cmt">// mesh data is in the mesh's own space, which at the root is the stage's units and up axis, so the field is laid</span>
+<span class="c-cmt">// out in meters and converted with the stage's own metrics</span>
+<span class="c-kw">let</span> unit <span class="c-op">=</span> scene.<span class="c-prop">metersPerUnit</span>
+
+<span class="c-cmt">/// a point on the field from meters across the ground and a height in meters</span>
+<span class="c-kw">func</span> <span class="c-fn">point</span>(<span class="c-kw">_</span> <span class="c-label">x</span>: <span class="c-type">Double</span>, <span class="c-kw">_</span> <span class="c-label">y</span>: <span class="c-type">Double</span>, <span class="c-kw">_</span> <span class="c-label">height</span>: <span class="c-type">Double</span>) <span class="c-op">-&gt;</span> <span class="c-type">Vec3</span>
+{
+  <span class="c-kw">let</span> meters <span class="c-op">=</span> scene.<span class="c-prop">up</span> <span class="c-op">==</span> .<span class="c-case">z</span> <span class="c-op">?</span> <span class="c-type">Vec3</span>(x, y, height) : <span class="c-type">Vec3</span>(x, height, <span class="c-op">-</span>y)
+  <span class="c-kw">return</span> meters <span class="c-op">/</span> unit
+}
+
+<span class="c-cmt">// a 40 by 40 grid of quads, 10 meters across</span>
+<span class="c-kw">let</span> n <span class="c-op">=</span> <span class="c-num">40</span>
+<span class="c-kw">let</span> size <span class="c-op">=</span> <span class="c-num">10.0</span>
+
+<span class="c-kw">var</span> points: [<span class="c-type">Vec3</span>] <span class="c-op">=</span> []
+<span class="c-kw">for</span> j <span class="c-kw">in</span> <span class="c-num">0</span> <span class="c-op">...</span> n
+{
+  <span class="c-kw">for</span> i <span class="c-kw">in</span> <span class="c-num">0</span> <span class="c-op">...</span> n
+  {
+    <span class="c-kw">let</span> x <span class="c-op">=</span> (<span class="c-type">Double</span>(i) <span class="c-op">/</span> <span class="c-type">Double</span>(n) <span class="c-op">-</span> <span class="c-num">0.5</span>) <span class="c-op">*</span> size
+    <span class="c-kw">let</span> y <span class="c-op">=</span> (<span class="c-type">Double</span>(j) <span class="c-op">/</span> <span class="c-type">Double</span>(n) <span class="c-op">-</span> <span class="c-num">0.5</span>) <span class="c-op">*</span> size
+    points.<span class="c-fn">append</span>(<span class="c-fn">point</span>(x, y, <span class="c-num">0.4</span> <span class="c-op">*</span> <span class="c-fn">sin</span>(x <span class="c-op">*</span> <span class="c-num">0.9</span>) <span class="c-op">*</span> <span class="c-fn">cos</span>(y <span class="c-op">*</span> <span class="c-num">0.7</span>)))
+  }
+}
+
+<span class="c-kw">var</span> faces: [[<span class="c-type">Int</span>]] <span class="c-op">=</span> []
+<span class="c-kw">for</span> j <span class="c-kw">in</span> <span class="c-num">0</span> <span class="c-op">..&lt;</span> n
+{
+  <span class="c-kw">for</span> i <span class="c-kw">in</span> <span class="c-num">0</span> <span class="c-op">..&lt;</span> n
+  {
+    <span class="c-kw">let</span> a <span class="c-op">=</span> j <span class="c-op">*</span> (n <span class="c-op">+</span> <span class="c-num">1</span>) <span class="c-op">+</span> i
+    faces.<span class="c-fn">append</span>([a, a <span class="c-op">+</span> <span class="c-num">1</span>, a <span class="c-op">+</span> n <span class="c-op">+</span> <span class="c-num">2</span>, a <span class="c-op">+</span> n <span class="c-op">+</span> <span class="c-num">1</span>])
+  }
+}
+
+<span class="c-cmt">// the path is free and its parent, the root, exists, so this makes the mesh</span>
+<span class="c-kw">let</span> field <span class="c-op">=</span> scene.<span class="c-fn">mesh</span>(<span class="c-str">"/Field"</span>, <span class="c-type">MeshData</span>(<span class="c-label">points</span>: points, <span class="c-label">faces</span>: faces))
+field.<span class="c-prop">material</span> <span class="c-op">=</span> scene.<span class="c-fn">material</span>(<span class="c-str">"Turf"</span>).<span class="c-fn">dielectric</span>([<span class="c-num">0.22</span>, <span class="c-num">0.34</span>, <span class="c-num">0.12</span>], <span class="c-label">roughness</span>: <span class="c-num">0.8</span>)
+
+scene.<span class="c-fn">view</span>(.<span class="c-case">all</span>)
+<span class="c-fn">print</span>(<span class="c-str">"</span><span class="c-interp">\(</span>field.<span class="c-prop">data</span>.<span class="c-prop">points</span>.<span class="c-prop">count</span><span class="c-interp">)</span><span class="c-str"> points, </span><span class="c-interp">\(</span>field.<span class="c-prop">data</span>.<span class="c-prop">faces</span>.<span class="c-prop">count</span><span class="c-interp">)</span><span class="c-str"> faces"</span>)</pre>
+</div>
+
+<p>
+  <code>scene.mesh</code> writes the whole mesh as one undo step. To change an existing mesh, read its
+  <code>data</code>, edit the points or faces and set it back.
+</p>
+
+<h2 id="performance-check">Performance check</h2>
+
+<p>
+  Measures what each render feature costs on the open scene. It turns one feature off at a time, waits for
+  <code>scene.stats</code> to settle, reads the GPU time and turns the feature back on, then lists the slowest render
+  passes.
+</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> feature-cost.swift</div>
+  <button class="copy" data-copy="#code-78">copy</button>
+  <pre id="code-78" class="lang-swift"><span class="c-cmt">// what each render feature costs on the open scene, in gpu milliseconds a frame</span>
+<span class="c-cmt">//</span>
+<span class="c-cmt">//   open a scene, then File &gt; Run Script… and pick feature-cost.swift</span>
+
+<span class="c-cmt">/// the gpu milliseconds of a frame once a change has settled, averaged over three readings a second apart</span>
+<span class="c-kw">func</span> <span class="c-fn">gpu</span>() <span class="c-op">-&gt;</span> <span class="c-type">Double</span>
+{
+  <span class="c-type">Thread</span>.<span class="c-fn">sleep</span>(<span class="c-label">forTimeInterval</span>: <span class="c-num">1.5</span>)
+
+  <span class="c-kw">var</span> total <span class="c-op">=</span> <span class="c-num">0.0</span>
+  <span class="c-kw">for</span> <span class="c-kw">_</span> <span class="c-kw">in</span> <span class="c-num">0</span> <span class="c-op">..&lt;</span> <span class="c-num">3</span>
+  {
+    <span class="c-type">Thread</span>.<span class="c-fn">sleep</span>(<span class="c-label">forTimeInterval</span>: <span class="c-num">1</span>)
+    total <span class="c-op">+=</span> scene.<span class="c-prop">stats</span>.<span class="c-prop">gpuMilliseconds</span>
+  }
+  <span class="c-kw">return</span> total <span class="c-op">/</span> <span class="c-num">3</span>
+}
+
+<span class="c-cmt">/// a name padded to a column</span>
+<span class="c-kw">func</span> <span class="c-fn">column</span>(<span class="c-kw">_</span> <span class="c-label">name</span>: <span class="c-type">String</span>) <span class="c-op">-&gt;</span> <span class="c-type">String</span>
+{
+  name.<span class="c-fn">padding</span>(<span class="c-label">toLength</span>: <span class="c-num">22</span>, <span class="c-label">withPad</span>: <span class="c-str">" "</span>, <span class="c-label">startingAt</span>: <span class="c-num">0</span>)
+}
+
+<span class="c-cmt">// dynamic resolution would hide a feature's cost by drawing fewer pixels, so the render size stays fixed while measuring</span>
+scene.<span class="c-fn">feature</span>(.<span class="c-case">dynamicResolution</span>, <span class="c-kw">false</span>)
+scene.<span class="c-prop">shading</span> <span class="c-op">=</span> .<span class="c-case">rendered</span>
+
+<span class="c-kw">let</span> all <span class="c-op">=</span> <span class="c-fn">gpu</span>()
+<span class="c-fn">print</span>(<span class="c-str">"</span><span class="c-interp">\(</span><span class="c-fn">column</span>(<span class="c-str">"everything on"</span>)<span class="c-interp">)</span><span class="c-str"> </span><span class="c-interp">\(</span><span class="c-type">String</span>(<span class="c-label">format</span>: <span class="c-str">"%6.2f"</span>, all)<span class="c-interp">)</span><span class="c-str"> ms"</span>)
+
+<span class="c-cmt">// each feature is turned off, measured and turned back on, so start from a viewport with the ones you care about on</span>
+<span class="c-kw">let</span> measured: [<span class="c-type">Feature</span>] <span class="c-op">=</span> [
+  .<span class="c-prop">shadows</span>, .<span class="c-case">reflections</span>, .<span class="c-case">globalIllumination</span>, .<span class="c-case">temporalAA</span>, .<span class="c-case">bloom</span>,
+  .<span class="c-prop">depthOfField</span>, .<span class="c-case">volumes</span>, .<span class="c-case">lightProbes</span>, .<span class="c-case">imageBasedLighting</span>,
+]
+<span class="c-kw">for</span> feature <span class="c-kw">in</span> measured
+{
+  scene.<span class="c-fn">feature</span>(feature, <span class="c-kw">false</span>)
+  <span class="c-kw">let</span> without <span class="c-op">=</span> <span class="c-fn">gpu</span>()
+  scene.<span class="c-fn">feature</span>(feature, <span class="c-kw">true</span>)
+
+  <span class="c-fn">print</span>(<span class="c-str">"</span><span class="c-interp">\(</span><span class="c-fn">column</span>(<span class="c-str">"</span><span class="c-interp">\(</span>feature<span class="c-interp">)</span><span class="c-str">"</span>)<span class="c-interp">)</span><span class="c-str"> </span><span class="c-interp">\(</span><span class="c-type">String</span>(<span class="c-label">format</span>: <span class="c-str">"%6.2f"</span>, all <span class="c-op">-</span> without)<span class="c-interp">)</span><span class="c-str"> ms"</span>)
+}
+
+<span class="c-cmt">// then the passes that cost the most, longest first. the first read turns pass timing on and waits for frames</span>
+<span class="c-fn">print</span>(<span class="c-str">"\nslowest passes"</span>)
+<span class="c-kw">for</span> pass <span class="c-kw">in</span> scene.<span class="c-prop">passTimes</span>.<span class="c-fn">prefix</span>(<span class="c-num">8</span>)
+{
+  <span class="c-fn">print</span>(<span class="c-str">"  </span><span class="c-interp">\(</span><span class="c-fn">column</span>(pass.<span class="c-prop">name</span>)<span class="c-interp">)</span><span class="c-str"> </span><span class="c-interp">\(</span><span class="c-type">String</span>(<span class="c-label">format</span>: <span class="c-str">"%6.2f"</span>, pass.<span class="c-prop">milliseconds</span>)<span class="c-interp">)</span><span class="c-str"> ms"</span>)
+}
+scene.<span class="c-fn">stopPassTiming</span>()</pre>
+</div>
+
+<p>
+  <code>stats</code> averages the last second, so the script waits a moment after each change before it reads. Dynamic
+  resolution is turned off first because it lowers the render size to hold the frame rate, which would hide most of a
+  feature's cost.
+</p>
+
+<h2 id="playtesting-a-game">Playtesting a game</h2>
+
+<p>
+  Plays the stage as a <a href="/docs/game">game</a>, walks the player straight ahead for three seconds in place
+  of the keys, and checks that it got somewhere.
+</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> playtest.swift</div>
+  <button class="copy" data-copy="#code-79">copy</button>
+  <pre id="code-79" class="lang-swift"><span class="c-cmt">// plays the arena as a game, walks the player straight ahead for three seconds in place of the keys, and checks</span>
+<span class="c-cmt">// that it got somewhere. run it with the arena open, or from a build step, where the exit code says whether it passed</span>
+<span class="c-cmt">//</span>
+<span class="c-cmt">//   Kraken --usd Scenes/Arena.usda -S playtest.swift --script-exit-code 1</span>
+
+<span class="c-kw">let</span> player <span class="c-op">=</span> game[<span class="c-str">"/Arena/Player"</span>]
+<span class="c-kw">var</span> start: <span class="c-type">Vec3</span><span class="c-op">?</span>
+<span class="c-kw">var</span> moved <span class="c-op">=</span> <span class="c-num">0.0</span>
+
+game.<span class="c-fn">run</span>
+{ frame <span class="c-kw">in</span>
+  <span class="c-cmt">// the first frame has the player where the stage put it, so it walks from there</span>
+  <span class="c-kw">guard</span> <span class="c-kw">let</span> from <span class="c-op">=</span> start <span class="c-kw">else</span>
+  {
+    start <span class="c-op">=</span> player.<span class="c-prop">position</span>
+    player.<span class="c-fn">drive</span>(<span class="c-label">along</span>: .<span class="c-case">forward</span>)
+    <span class="c-kw">return</span>
+  }
+
+  <span class="c-kw">let</span> step <span class="c-op">=</span> player.<span class="c-prop">position</span> <span class="c-op">-</span> from
+  moved <span class="c-op">=</span> (step <span class="c-op">*</span> step).<span class="c-fn">sum</span>().<span class="c-fn">squareRoot</span>()
+
+  <span class="c-kw">if</span> frame.<span class="c-prop">time</span> <span class="c-op">&gt;</span> <span class="c-num">3</span>
+  {
+    player.<span class="c-fn">drive</span>(<span class="c-label">along</span>: <span class="c-kw">nil</span>)
+    game.<span class="c-fn">stop</span>()
+  }
+}
+
+<span class="c-cmt">// game entities report positions in the stage's own units</span>
+<span class="c-fn">print</span>(<span class="c-str">"moved </span><span class="c-interp">\(</span><span class="c-type">String</span>(<span class="c-label">format</span>: <span class="c-str">"%.2f"</span>, moved)<span class="c-interp">)</span><span class="c-str"> stage units"</span>)
+<span class="c-kw">if</span> moved <span class="c-op">&lt;</span> <span class="c-num">0.5</span>
+{
+  <span class="c-fn">print</span>(<span class="c-str">"the player didn't walk"</span>)
+  <span class="c-fn">exit</span>(<span class="c-num">1</span>)
+}</pre>
+</div>
+
+<p>
+  <code>drive(along:)</code> walks an entity as if its keys were held, and <code>nil</code> gives the keys back.
+  <code>game.stop()</code> ends the game and puts every prim back where the stage has it, and <code>game.run</code>
+  returns, so the script goes on to its check.
+</p>
+
+<h2 id="smoke-test">Smoke test</h2>
+
+<p>
+  Opens every stage in a folder, waits for each one to settle, and fails if a stage won't open or draws under a frame
+  rate floor. Run it as a build step and the exit code says whether every stage passed.
+</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> smoke.swift</div>
+  <button class="copy" data-copy="#code-80">copy</button>
+  <pre id="code-80" class="lang-swift"><span class="c-cmt">// opens every stage in a folder, waits for each to settle, and fails when one won't open or draws under a frame</span>
+<span class="c-cmt">// rate floor. the exit code makes it a build step: 0 when every stage passed and 1 otherwise</span>
+<span class="c-cmt">//</span>
+<span class="c-cmt">//   Kraken -S smoke.swift --script-exit-code 1 -- Scenes 30</span>
+
+<span class="c-kw">let</span> folder <span class="c-op">=</span> <span class="c-type">Kraken</span>.<span class="c-prop">arguments</span>.<span class="c-prop">first</span> <span class="c-op">??</span> <span class="c-str">"Scenes"</span>
+<span class="c-kw">let</span> floor <span class="c-op">=</span> <span class="c-type">Double</span>(<span class="c-type">Kraken</span>.<span class="c-prop">arguments</span>.<span class="c-fn">dropFirst</span>().<span class="c-prop">first</span> <span class="c-op">??</span> <span class="c-str">""</span>) <span class="c-op">??</span> <span class="c-num">30</span>
+
+<span class="c-kw">let</span> stages <span class="c-op">=</span> (<span class="c-kw">try</span><span class="c-op">?</span> <span class="c-type">FileManager</span>.<span class="c-prop">default</span>.<span class="c-fn">contentsOfDirectory</span>(<span class="c-label">atPath</span>: folder)) <span class="c-op">??</span> []
+<span class="c-kw">let</span> kinds: <span class="c-type">Set</span> <span class="c-op">=</span> [<span class="c-str">"usd"</span>, <span class="c-str">"usda"</span>, <span class="c-str">"usdc"</span>, <span class="c-str">"usdz"</span>]
+<span class="c-kw">let</span> files <span class="c-op">=</span> stages.<span class="c-fn">filter</span> { kinds.<span class="c-fn">contains</span>((<span class="c-prop">$0</span> <span class="c-kw">as</span> <span class="c-type">NSString</span>).<span class="c-prop">pathExtension</span>) }.<span class="c-case">sorted</span>()
+
+<span class="c-kw">guard</span> <span class="c-op">!</span>files.<span class="c-prop">isEmpty</span> <span class="c-kw">else</span>
+{
+  <span class="c-fn">print</span>(<span class="c-str">"no stages in </span><span class="c-interp">\(</span>folder<span class="c-interp">)</span><span class="c-str">"</span>)
+  <span class="c-fn">exit</span>(<span class="c-num">1</span>)
+}
+
+<span class="c-kw">var</span> passed <span class="c-op">=</span> <span class="c-num">0</span>
+<span class="c-kw">for</span> name <span class="c-kw">in</span> files
+{
+  <span class="c-kw">let</span> path <span class="c-op">=</span> (folder <span class="c-kw">as</span> <span class="c-type">NSString</span>).<span class="c-fn">appendingPathComponent</span>(name)
+
+  <span class="c-cmt">// a stage that can't be opened ends the script here with the reason, which fails the build step too</span>
+  <span class="c-type">Scene</span>.<span class="c-fn">open</span>(path)
+
+  <span class="c-cmt">// stats average the last second, so give the stage time to draw and settle first</span>
+  <span class="c-type">Thread</span>.<span class="c-fn">sleep</span>(<span class="c-label">forTimeInterval</span>: <span class="c-num">4</span>)
+  <span class="c-kw">let</span> stats <span class="c-op">=</span> scene.<span class="c-prop">stats</span>
+
+  <span class="c-kw">let</span> ok <span class="c-op">=</span> stats.<span class="c-prop">fps</span> <span class="c-op">&gt;=</span> floor
+  <span class="c-kw">if</span> ok { passed <span class="c-op">+=</span> <span class="c-num">1</span> }
+  <span class="c-fn">print</span>(<span class="c-str">"</span><span class="c-interp">\(</span>ok <span class="c-op">?</span> <span class="c-str">"ok  "</span> : <span class="c-str">"FAIL"</span><span class="c-interp">)</span><span class="c-str"> </span><span class="c-interp">\(</span>path<span class="c-interp">)</span><span class="c-str">: </span><span class="c-interp">\(</span><span class="c-type">String</span>(<span class="c-label">format</span>: <span class="c-str">"%.1f"</span>, stats.<span class="c-prop">fps</span>)<span class="c-interp">)</span><span class="c-str"> fps, </span><span class="c-interp">\(</span><span class="c-type">String</span>(<span class="c-label">format</span>: <span class="c-str">"%.1f"</span>, stats.<span class="c-prop">gpuMilliseconds</span>)<span class="c-interp">)</span><span class="c-str"> ms gpu"</span>)
+}
+
+<span class="c-fn">print</span>(<span class="c-str">"</span><span class="c-interp">\(</span>passed<span class="c-interp">)</span><span class="c-str"> of </span><span class="c-interp">\(</span>files.<span class="c-prop">count</span><span class="c-interp">)</span><span class="c-str"> stages passed"</span>)
+<span class="c-kw">if</span> passed <span class="c-op">&lt;</span> files.<span class="c-fn">count</span> { <span class="c-fn">exit</span>(<span class="c-num">1</span>) }</pre>
+</div>
+
+<p>A run prints one line for each stage:</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> shell</div>
+  <button class="copy" data-copy="#code-81">copy</button>
+  <pre id="code-81" class="lang-shell"><span class="c-fn">Kraken</span> <span class="c-case">-S</span> smoke.swift <span class="c-case">--script-exit-code</span> <span class="c-num">1</span> <span class="c-case">--</span> Scenes <span class="c-num">30</span>
+<span class="c-cmt"># ok   Scenes/Courtyard.usda: 58.9 fps, 11.4 ms gpu</span>
+<span class="c-cmt"># FAIL Scenes/Harbor.usda: 22.6 fps, 38.2 ms gpu</span>
+<span class="c-cmt"># 1 of 2 stages passed</span></pre>
+</div>
+
+<p>
+  A stage that fails to open ends the script with the reason, which fails the run too. Add more checks the same way,
+  such as a prim every stage must have or a budget for the slowest pass.
+</p>
+
+<h2 id="recording-a-walkthrough">Recording a walkthrough</h2>
+
+<p>
+  A screen recording reads best when the interface is used by hand. This one is a small Swift tool rather than a
+  script, because it has to move the real pointer and keyboard, so it talks to Kraken over the
+  <a href="/docs/socket">script socket</a> and builds beside
+  <a href="/docs/socket#from-swift"><code>KrakenSocket.swift</code></a>. Start Kraken with
+  <code>--script-socket</code>, run <code>./walkthrough setup</code>, start a screen recording, then run the take.
+</p>
+
+<p>
+  The take keys a pose, swings both arms down and keys them, drags the key earlier in the dope sheet, and sweeps the
+  between slider. It moves the pointer with Core Graphics events, and asks
+  <a href="/docs/ops#ui-where"><code>ui.where</code></a> where to put it: the posed bones, the dope sheet's frames
+  and rows, and the named sliders. Like <code>ui.where</code>, it's macOS only, and the terminal it runs from needs
+  accessibility permission to move the pointer.
+</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> main.swift</div>
+  <button class="copy" data-copy="#code-82">copy</button>
+  <pre id="code-82" class="lang-swift"><span class="c-cmt">// plays a short posing take in a running kraken with the real mouse and keyboard, for a screen recording. it builds</span>
+<span class="c-cmt">// beside KrakenSocket.swift, and the terminal running it needs accessibility permission in system settings &gt; privacy</span>
+<span class="c-cmt">// &amp; security &gt; accessibility to move the pointer.</span>
+<span class="c-cmt">//</span>
+<span class="c-cmt">//   swiftc -O KrakenSocket.swift main.swift -o walkthrough</span>
+<span class="c-cmt">//   ./walkthrough setup    makes a new scene with a person in a t pose, posing in the animation tab</span>
+<span class="c-cmt">//   ./walkthrough          plays the take</span>
+<span class="c-cmt">//   ./walkthrough probe    prints what kraken reports about the screen and moves nothing</span>
+
+<span class="c-kw">import</span> <span class="c-type">AppKit</span>
+<span class="c-kw">import</span> <span class="c-type">CoreGraphics</span>
+<span class="c-kw">import</span> <span class="c-type">Foundation</span>
+
+<span class="c-kw">guard</span> <span class="c-kw">let</span> kraken <span class="c-op">=</span> <span class="c-type">KrakenSocket</span>.<span class="c-fn">newest</span>() <span class="c-kw">else</span> { <span class="c-fn">fatalError</span>(<span class="c-str">"start kraken with --script-socket, then run ./walkthrough setup"</span>) }
+
+<span class="c-cmt">// MARK: places</span>
+
+<span class="c-cmt">/// everything ui.where reports, read fresh each time since the interface moves as the take goes on</span>
+<span class="c-kw">func</span> <span class="c-fn">places</span>() <span class="c-op">-&gt;</span> [<span class="c-type">String</span>: <span class="c-type">Any</span>]
+{
+  (<span class="c-kw">try</span><span class="c-op">?</span> kraken.<span class="c-fn">call</span>(<span class="c-str">"ui.where"</span>)) <span class="c-kw">as</span><span class="c-op">?</span> [<span class="c-type">String</span>: <span class="c-type">Any</span>] <span class="c-op">??</span> [:]
+}
+
+<span class="c-kw">func</span> <span class="c-fn">point</span>(<span class="c-kw">_</span> <span class="c-label">values</span>: <span class="c-type">Any</span><span class="c-op">?</span>) <span class="c-op">-&gt;</span> <span class="c-type">CGPoint</span><span class="c-op">?</span>
+{
+  <span class="c-kw">guard</span> <span class="c-kw">let</span> numbers <span class="c-op">=</span> values <span class="c-kw">as</span><span class="c-op">?</span> [<span class="c-type">Double</span>], numbers.<span class="c-prop">count</span> <span class="c-op">&gt;=</span> <span class="c-num">2</span> <span class="c-kw">else</span> { <span class="c-kw">return</span> <span class="c-kw">nil</span> }
+
+  <span class="c-kw">return</span> <span class="c-type">CGPoint</span>(<span class="c-label">x</span>: numbers[<span class="c-num">0</span>], <span class="c-label">y</span>: numbers[<span class="c-num">1</span>])
+}
+
+<span class="c-cmt">/// asks again for a moment while the interface rebuilds after an edit, and stops rather than drag in the wrong place</span>
+<span class="c-kw">func</span> <span class="c-fn">find</span>&lt;<span class="c-type">T</span>&gt;(<span class="c-kw">_</span> <span class="c-label">what</span>: <span class="c-type">String</span>,
+             <span class="c-kw">_</span> <span class="c-label">look</span>: ([<span class="c-type">String</span>: <span class="c-type">Any</span>]) <span class="c-op">-&gt;</span> <span class="c-type">T</span><span class="c-op">?</span>) <span class="c-op">-&gt;</span> <span class="c-type">T</span>
+{
+  <span class="c-kw">for</span> <span class="c-kw">_</span> <span class="c-kw">in</span> <span class="c-num">0</span> <span class="c-op">..&lt;</span> <span class="c-num">50</span>
+  {
+    <span class="c-kw">if</span> <span class="c-kw">let</span> found <span class="c-op">=</span> <span class="c-fn">look</span>(<span class="c-fn">places</span>()) { <span class="c-kw">return</span> found }
+    <span class="c-type">Thread</span>.<span class="c-fn">sleep</span>(<span class="c-label">forTimeInterval</span>: <span class="c-num">0.1</span>)
+  }
+  <span class="c-fn">print</span>(<span class="c-str">"can't see </span><span class="c-interp">\(</span>what<span class="c-interp">)</span><span class="c-str">, stopping so nothing is dragged in the wrong place"</span>)
+  <span class="c-fn">exit</span>(<span class="c-num">1</span>)
+}
+
+<span class="c-cmt">/// where a bone of the posing character is on screen, its joint or the middle of the bone</span>
+<span class="c-kw">func</span> <span class="c-fn">bone</span>(<span class="c-kw">_</span> <span class="c-label">name</span>: <span class="c-type">String</span>,
+          <span class="c-label">joint</span>: <span class="c-type">Bool</span> <span class="c-op">=</span> <span class="c-kw">false</span>) <span class="c-op">-&gt;</span> <span class="c-type">CGPoint</span>
+{
+  <span class="c-fn">find</span>(<span class="c-str">"the </span><span class="c-interp">\(</span>name<span class="c-interp">)</span><span class="c-str"> bone"</span>)
+  { places <span class="c-kw">in</span>
+    <span class="c-kw">let</span> entry <span class="c-op">=</span> (places[<span class="c-str">"joints"</span>] <span class="c-kw">as</span><span class="c-op">?</span> [<span class="c-type">String</span>: <span class="c-type">Any</span>])<span class="c-op">?</span>[name] <span class="c-kw">as</span><span class="c-op">?</span> [<span class="c-type">String</span>: <span class="c-type">Any</span>]
+    <span class="c-kw">return</span> <span class="c-fn">point</span>(entry<span class="c-op">?</span>[joint <span class="c-op">?</span> <span class="c-str">"joint"</span> : <span class="c-str">"bone"</span>])
+  }
+}
+
+<span class="c-cmt">/// where a frame of a dope sheet row is on screen</span>
+<span class="c-kw">func</span> <span class="c-fn">key</span>(<span class="c-label">row</span> <span class="c-label">title</span>: <span class="c-type">String</span>,
+         <span class="c-label">frame</span>: <span class="c-type">Double</span>) <span class="c-op">-&gt;</span> <span class="c-type">CGPoint</span>
+{
+  <span class="c-fn">find</span>(<span class="c-str">"the </span><span class="c-interp">\(</span>title<span class="c-interp">)</span><span class="c-str"> row"</span>)
+  { places <span class="c-kw">in</span>
+    <span class="c-kw">guard</span> <span class="c-kw">let</span> sheet <span class="c-op">=</span> places[<span class="c-str">"dopeSheet"</span>] <span class="c-kw">as</span><span class="c-op">?</span> [<span class="c-type">String</span>: <span class="c-type">Any</span>],
+          <span class="c-kw">let</span> zero <span class="c-op">=</span> sheet[<span class="c-str">"zero"</span>] <span class="c-kw">as</span><span class="c-op">?</span> <span class="c-type">Double</span>,
+          <span class="c-kw">let</span> perFrame <span class="c-op">=</span> sheet[<span class="c-str">"perFrame"</span>] <span class="c-kw">as</span><span class="c-op">?</span> <span class="c-type">Double</span>,
+          <span class="c-kw">let</span> rows <span class="c-op">=</span> sheet[<span class="c-str">"rows"</span>] <span class="c-kw">as</span><span class="c-op">?</span> [[<span class="c-type">String</span>: <span class="c-type">Any</span>]],
+          <span class="c-kw">let</span> y <span class="c-op">=</span> rows.<span class="c-fn">first</span>(<span class="c-kw">where</span>: { <span class="c-prop">$0</span>[<span class="c-str">"title"</span>] <span class="c-kw">as</span><span class="c-op">?</span> <span class="c-type">String</span> <span class="c-op">==</span> title })<span class="c-op">?</span>[<span class="c-str">"y"</span>] <span class="c-kw">as</span><span class="c-op">?</span> <span class="c-type">Double</span> <span class="c-kw">else</span> { <span class="c-kw">return</span> <span class="c-kw">nil</span> }
+
+    <span class="c-kw">return</span> <span class="c-type">CGPoint</span>(<span class="c-label">x</span>: zero <span class="c-op">+</span> perFrame <span class="c-op">*</span> frame, <span class="c-label">y</span>: y)
+  }
+}
+
+<span class="c-cmt">/// a point along a named slider, 0 at its left and 1 at its right. ui.where gives the places of sliders that can be</span>
+<span class="c-cmt">/// pressed, so ui.reveal scrolls this one fully into view first</span>
+<span class="c-kw">func</span> <span class="c-fn">slider</span>(<span class="c-kw">_</span> <span class="c-label">name</span>: <span class="c-type">String</span>,
+            <span class="c-label">at</span> <span class="c-label">amount</span>: <span class="c-type">Double</span>) <span class="c-op">-&gt;</span> <span class="c-type">CGPoint</span>
+{
+  <span class="c-kw">_</span> <span class="c-op">=</span> <span class="c-kw">try</span><span class="c-op">?</span> kraken.<span class="c-fn">call</span>(<span class="c-str">"ui.reveal"</span>, [<span class="c-str">"slider"</span>: name])
+  <span class="c-kw">let</span> rect <span class="c-op">=</span> <span class="c-fn">find</span>(<span class="c-str">"the </span><span class="c-interp">\(</span>name<span class="c-interp">)</span><span class="c-str"> slider"</span>)
+  { places <span class="c-op">-&gt;</span> [<span class="c-type">Double</span>]<span class="c-op">?</span> <span class="c-kw">in</span>
+    <span class="c-kw">guard</span> <span class="c-kw">let</span> rect <span class="c-op">=</span> (places[<span class="c-str">"sliders"</span>] <span class="c-kw">as</span><span class="c-op">?</span> [<span class="c-type">String</span>: <span class="c-type">Any</span>])<span class="c-op">?</span>[name] <span class="c-kw">as</span><span class="c-op">?</span> [<span class="c-type">Double</span>], rect.<span class="c-prop">count</span> <span class="c-op">&gt;=</span> <span class="c-num">4</span> <span class="c-kw">else</span> { <span class="c-kw">return</span> <span class="c-kw">nil</span> }
+    <span class="c-kw">return</span> rect
+  }
+
+  <span class="c-cmt">// a press sets the value by where it lands, but the arrows at each end step it instead, so it stays clear of them</span>
+  <span class="c-kw">let</span> arrow <span class="c-op">=</span> <span class="c-num">16.0</span>
+  <span class="c-kw">let</span> x <span class="c-op">=</span> <span class="c-fn">min</span>(<span class="c-fn">max</span>(rect[<span class="c-num">2</span>] <span class="c-op">*</span> amount, arrow <span class="c-op">+</span> <span class="c-num">2</span>), rect[<span class="c-num">2</span>] <span class="c-op">-</span> arrow <span class="c-op">-</span> <span class="c-num">2</span>)
+  <span class="c-kw">return</span> <span class="c-type">CGPoint</span>(<span class="c-label">x</span>: rect[<span class="c-num">0</span>] <span class="c-op">+</span> x, <span class="c-label">y</span>: rect[<span class="c-num">1</span>] <span class="c-op">+</span> rect[<span class="c-num">3</span>] <span class="c-op">/</span> <span class="c-num">2</span>)
+}
+
+<span class="c-cmt">// MARK: mouse and keys</span>
+
+<span class="c-kw">var</span> cursor <span class="c-op">=</span> <span class="c-type">CGEvent</span>(<span class="c-label">source</span>: <span class="c-kw">nil</span>)<span class="c-op">?</span>.<span class="c-prop">location</span> <span class="c-op">??</span> .<span class="c-case">zero</span>
+<span class="c-kw">var</span> held <span class="c-op">=</span> <span class="c-kw">false</span>
+
+<span class="c-kw">func</span> <span class="c-fn">post</span>(<span class="c-kw">_</span> <span class="c-label">type</span>: <span class="c-type">CGEventType</span>,
+          <span class="c-label">at</span> <span class="c-label">point</span>: <span class="c-type">CGPoint</span>)
+{
+  <span class="c-type">CGEvent</span>(<span class="c-label">mouseEventSource</span>: <span class="c-kw">nil</span>, <span class="c-label">mouseType</span>: type, <span class="c-label">mouseCursorPosition</span>: point, <span class="c-label">mouseButton</span>: .<span class="c-case">left</span>)<span class="c-op">?</span>.<span class="c-fn">post</span>(<span class="c-label">tap</span>: .<span class="c-case">cghidEventTap</span>)
+}
+
+<span class="c-cmt">/// moves the pointer along a path, a point for each eased step from 0 to 1, slow at both ends the way a hand moves</span>
+<span class="c-kw">func</span> <span class="c-fn">follow</span>(<span class="c-label">seconds</span>: <span class="c-type">Double</span>,
+            <span class="c-kw">_</span> <span class="c-label">path</span>: (<span class="c-type">Double</span>) <span class="c-op">-&gt;</span> <span class="c-type">CGPoint</span>)
+{
+  <span class="c-kw">let</span> steps <span class="c-op">=</span> <span class="c-fn">max</span>(<span class="c-type">Int</span>(seconds <span class="c-op">*</span> <span class="c-num">120</span>), <span class="c-num">1</span>)
+  <span class="c-kw">for</span> i <span class="c-kw">in</span> <span class="c-num">1</span> <span class="c-op">...</span> steps
+  {
+    <span class="c-kw">let</span> t <span class="c-op">=</span> <span class="c-type">Double</span>(i) <span class="c-op">/</span> <span class="c-type">Double</span>(steps)
+    <span class="c-kw">let</span> eased <span class="c-op">=</span> t <span class="c-op">&lt;</span> <span class="c-num">0.5</span> <span class="c-op">?</span> <span class="c-num">4</span> <span class="c-op">*</span> t <span class="c-op">*</span> t <span class="c-op">*</span> t : <span class="c-num">1</span> <span class="c-op">-</span> <span class="c-fn">pow</span>(<span class="c-op">-</span><span class="c-num">2</span> <span class="c-op">*</span> t <span class="c-op">+</span> <span class="c-num">2</span>, <span class="c-num">3</span>) <span class="c-op">/</span> <span class="c-num">2</span>
+    cursor <span class="c-op">=</span> <span class="c-fn">path</span>(eased)
+    <span class="c-fn">post</span>(held <span class="c-op">?</span> .<span class="c-case">leftMouseDragged</span> : .<span class="c-case">mouseMoved</span>, <span class="c-label">at</span>: cursor)
+    <span class="c-type">Thread</span>.<span class="c-fn">sleep</span>(<span class="c-label">forTimeInterval</span>: seconds <span class="c-op">/</span> <span class="c-type">Double</span>(steps))
+  }
+}
+
+<span class="c-cmt">/// glides the pointer to a point along a slight arc</span>
+<span class="c-kw">func</span> <span class="c-fn">glide</span>(<span class="c-label">to</span> <span class="c-label">target</span>: <span class="c-type">CGPoint</span>,
+           <span class="c-label">seconds</span>: <span class="c-type">Double</span> <span class="c-op">=</span> <span class="c-num">0.5</span>)
+{
+  <span class="c-kw">let</span> start <span class="c-op">=</span> cursor
+  <span class="c-kw">let</span> bend <span class="c-op">=</span> <span class="c-type">CGPoint</span>(<span class="c-label">x</span>: <span class="c-op">-</span>(target.<span class="c-prop">y</span> <span class="c-op">-</span> start.<span class="c-prop">y</span>) <span class="c-op">*</span> <span class="c-num">0.08</span>, <span class="c-label">y</span>: (target.<span class="c-prop">x</span> <span class="c-op">-</span> start.<span class="c-prop">x</span>) <span class="c-op">*</span> <span class="c-num">0.08</span>)
+  <span class="c-fn">follow</span>(<span class="c-label">seconds</span>: seconds)
+  { t <span class="c-kw">in</span>
+    <span class="c-kw">let</span> arc <span class="c-op">=</span> <span class="c-fn">sin</span>(t <span class="c-op">*</span> .<span class="c-case">pi</span>)
+    <span class="c-kw">return</span> <span class="c-type">CGPoint</span>(<span class="c-label">x</span>: start.<span class="c-prop">x</span> <span class="c-op">+</span> (target.<span class="c-prop">x</span> <span class="c-op">-</span> start.<span class="c-prop">x</span>) <span class="c-op">*</span> t <span class="c-op">+</span> bend.<span class="c-prop">x</span> <span class="c-op">*</span> arc,
+                   <span class="c-label">y</span>: start.<span class="c-prop">y</span> <span class="c-op">+</span> (target.<span class="c-prop">y</span> <span class="c-op">-</span> start.<span class="c-prop">y</span>) <span class="c-op">*</span> t <span class="c-op">+</span> bend.<span class="c-prop">y</span> <span class="c-op">*</span> arc)
+  }
+}
+
+<span class="c-kw">func</span> <span class="c-fn">press</span>()
+{
+  held <span class="c-op">=</span> <span class="c-kw">true</span>
+  <span class="c-fn">post</span>(.<span class="c-case">leftMouseDown</span>, <span class="c-label">at</span>: cursor)
+  <span class="c-type">Thread</span>.<span class="c-fn">sleep</span>(<span class="c-label">forTimeInterval</span>: <span class="c-num">0.12</span>)
+}
+
+<span class="c-kw">func</span> <span class="c-fn">release</span>()
+{
+  <span class="c-fn">post</span>(.<span class="c-case">leftMouseUp</span>, <span class="c-label">at</span>: cursor)
+  held <span class="c-op">=</span> <span class="c-kw">false</span>
+  <span class="c-type">Thread</span>.<span class="c-fn">sleep</span>(<span class="c-label">forTimeInterval</span>: <span class="c-num">0.15</span>)
+}
+
+<span class="c-cmt">/// presses at one point and drags in a straight line to another</span>
+<span class="c-kw">func</span> <span class="c-fn">drag</span>(<span class="c-label">from</span>: <span class="c-type">CGPoint</span>,
+          <span class="c-label">to</span>: <span class="c-type">CGPoint</span>,
+          <span class="c-label">seconds</span>: <span class="c-type">Double</span> <span class="c-op">=</span> <span class="c-num">0.9</span>)
+{
+  <span class="c-fn">glide</span>(<span class="c-label">to</span>: from)
+  <span class="c-type">Thread</span>.<span class="c-fn">sleep</span>(<span class="c-label">forTimeInterval</span>: <span class="c-num">0.25</span>)
+  <span class="c-fn">press</span>()
+  <span class="c-fn">follow</span>(<span class="c-label">seconds</span>: seconds) { t <span class="c-kw">in</span> <span class="c-type">CGPoint</span>(<span class="c-label">x</span>: from.<span class="c-prop">x</span> <span class="c-op">+</span> (to.<span class="c-prop">x</span> <span class="c-op">-</span> from.<span class="c-prop">x</span>) <span class="c-op">*</span> t, <span class="c-label">y</span>: from.<span class="c-prop">y</span> <span class="c-op">+</span> (to.<span class="c-prop">y</span> <span class="c-op">-</span> from.<span class="c-prop">y</span>) <span class="c-op">*</span> t) }
+  <span class="c-fn">release</span>()
+}
+
+<span class="c-kw">func</span> <span class="c-fn">tap</span>(<span class="c-kw">_</span> <span class="c-label">key</span>: <span class="c-type">CGKeyCode</span>)
+{
+  <span class="c-kw">for</span> down <span class="c-kw">in</span> [<span class="c-kw">true</span>, <span class="c-kw">false</span>]
+  {
+    <span class="c-type">CGEvent</span>(<span class="c-label">keyboardEventSource</span>: <span class="c-kw">nil</span>, <span class="c-label">virtualKey</span>: key, <span class="c-label">keyDown</span>: down)<span class="c-op">?</span>.<span class="c-fn">post</span>(<span class="c-label">tap</span>: .<span class="c-case">cghidEventTap</span>)
+    <span class="c-type">Thread</span>.<span class="c-fn">sleep</span>(<span class="c-label">forTimeInterval</span>: <span class="c-num">0.03</span>)
+  }
+  <span class="c-type">Thread</span>.<span class="c-fn">sleep</span>(<span class="c-label">forTimeInterval</span>: <span class="c-num">0.12</span>)
+}
+
+<span class="c-kw">let</span> k: <span class="c-type">CGKeyCode</span> <span class="c-op">=</span> <span class="c-num">40</span>
+<span class="c-kw">let</span> escape: <span class="c-type">CGKeyCode</span> <span class="c-op">=</span> <span class="c-num">53</span>
+<span class="c-kw">let</span> space: <span class="c-type">CGKeyCode</span> <span class="c-op">=</span> <span class="c-num">49</span>
+
+<span class="c-cmt">// MARK: moves</span>
+
+<span class="c-cmt">/// a calm spot in the viewport beside the character for the pointer to rest on between moves</span>
+<span class="c-kw">func</span> <span class="c-fn">rest</span>() <span class="c-op">-&gt;</span> <span class="c-type">CGPoint</span>
+{
+  <span class="c-kw">let</span> hips <span class="c-op">=</span> <span class="c-fn">bone</span>(<span class="c-str">"Hips"</span>, <span class="c-label">joint</span>: <span class="c-kw">true</span>)
+  <span class="c-kw">return</span> <span class="c-type">CGPoint</span>(<span class="c-label">x</span>: hips.<span class="c-prop">x</span> <span class="c-op">+</span> <span class="c-num">230</span>, <span class="c-label">y</span>: hips.<span class="c-prop">y</span> <span class="c-op">-</span> <span class="c-num">60</span>)
+}
+
+<span class="c-cmt">/// turns a bone by an angle on screen, dragging round its joint the way a hand turns it, positive clockwise</span>
+<span class="c-kw">func</span> <span class="c-fn">turn</span>(<span class="c-kw">_</span> <span class="c-label">name</span>: <span class="c-type">String</span>,
+          <span class="c-label">by</span> <span class="c-label">degrees</span>: <span class="c-type">Double</span>)
+{
+  <span class="c-kw">let</span> pivot <span class="c-op">=</span> <span class="c-fn">bone</span>(name, <span class="c-label">joint</span>: <span class="c-kw">true</span>)
+  <span class="c-kw">let</span> middle <span class="c-op">=</span> <span class="c-fn">bone</span>(name)
+
+  <span class="c-cmt">// a grip three quarters down the bone, far enough from the joint for a steady turn</span>
+  <span class="c-kw">let</span> arm <span class="c-op">=</span> <span class="c-type">CGPoint</span>(<span class="c-label">x</span>: (middle.<span class="c-prop">x</span> <span class="c-op">-</span> pivot.<span class="c-prop">x</span>) <span class="c-op">*</span> <span class="c-num">1.5</span>, <span class="c-label">y</span>: (middle.<span class="c-prop">y</span> <span class="c-op">-</span> pivot.<span class="c-prop">y</span>) <span class="c-op">*</span> <span class="c-num">1.5</span>)
+  <span class="c-fn">glide</span>(<span class="c-label">to</span>: <span class="c-type">CGPoint</span>(<span class="c-label">x</span>: pivot.<span class="c-prop">x</span> <span class="c-op">+</span> arm.<span class="c-prop">x</span>, <span class="c-label">y</span>: pivot.<span class="c-prop">y</span> <span class="c-op">+</span> arm.<span class="c-prop">y</span>))
+  <span class="c-type">Thread</span>.<span class="c-fn">sleep</span>(<span class="c-label">forTimeInterval</span>: <span class="c-num">0.25</span>)
+  <span class="c-fn">press</span>()
+  <span class="c-fn">follow</span>(<span class="c-label">seconds</span>: <span class="c-num">0.9</span>)
+  { t <span class="c-kw">in</span>
+    <span class="c-kw">let</span> a <span class="c-op">=</span> degrees <span class="c-op">*</span> t <span class="c-op">*</span> .<span class="c-case">pi</span> <span class="c-op">/</span> <span class="c-num">180</span>
+    <span class="c-kw">return</span> <span class="c-type">CGPoint</span>(<span class="c-label">x</span>: pivot.<span class="c-prop">x</span> <span class="c-op">+</span> arm.<span class="c-prop">x</span> <span class="c-op">*</span> <span class="c-fn">cos</span>(a) <span class="c-op">-</span> arm.<span class="c-prop">y</span> <span class="c-op">*</span> <span class="c-fn">sin</span>(a),
+                   <span class="c-label">y</span>: pivot.<span class="c-prop">y</span> <span class="c-op">+</span> arm.<span class="c-prop">x</span> <span class="c-op">*</span> <span class="c-fn">sin</span>(a) <span class="c-op">+</span> arm.<span class="c-prop">y</span> <span class="c-op">*</span> <span class="c-fn">cos</span>(a))
+  }
+  <span class="c-fn">release</span>()
+}
+
+<span class="c-cmt">/// swings an arm most of the way down to the body, the short way round, whichever way the view faces</span>
+<span class="c-kw">func</span> <span class="c-fn">lower</span>(<span class="c-kw">_</span> <span class="c-label">name</span>: <span class="c-type">String</span>)
+{
+  <span class="c-kw">let</span> pivot <span class="c-op">=</span> <span class="c-fn">bone</span>(name, <span class="c-label">joint</span>: <span class="c-kw">true</span>)
+  <span class="c-kw">let</span> middle <span class="c-op">=</span> <span class="c-fn">bone</span>(name)
+
+  <span class="c-cmt">// the screen's y runs down, so straight down is 90 degrees</span>
+  <span class="c-kw">var</span> by <span class="c-op">=</span> <span class="c-num">90</span> <span class="c-op">-</span> <span class="c-fn">atan2</span>(middle.<span class="c-prop">y</span> <span class="c-op">-</span> pivot.<span class="c-prop">y</span>, middle.<span class="c-prop">x</span> <span class="c-op">-</span> pivot.<span class="c-prop">x</span>) <span class="c-op">*</span> <span class="c-num">180</span> <span class="c-op">/</span> .<span class="c-case">pi</span>
+  <span class="c-kw">while</span> by <span class="c-op">&gt;</span> <span class="c-num">180</span> { by <span class="c-op">-=</span> <span class="c-num">360</span> }
+  <span class="c-kw">while</span> by <span class="c-op">&lt;=</span> <span class="c-op">-</span><span class="c-num">180</span> { by <span class="c-op">+=</span> <span class="c-num">360</span> }
+  <span class="c-fn">turn</span>(name, <span class="c-label">by</span>: by <span class="c-op">*</span> <span class="c-num">0.85</span>)
+}
+
+<span class="c-cmt">/// lets go of the picked bones and keys the whole pose at the playhead</span>
+<span class="c-kw">func</span> <span class="c-fn">keyPose</span>()
+{
+  <span class="c-fn">glide</span>(<span class="c-label">to</span>: <span class="c-fn">rest</span>())
+  <span class="c-fn">tap</span>(escape)
+  <span class="c-fn">tap</span>(k)
+  <span class="c-type">Thread</span>.<span class="c-fn">sleep</span>(<span class="c-label">forTimeInterval</span>: <span class="c-num">1</span>)
+}
+
+<span class="c-cmt">// MARK: setup</span>
+
+<span class="c-kw">if</span> <span class="c-type">CommandLine</span>.<span class="c-prop">arguments</span>.<span class="c-fn">dropFirst</span>().<span class="c-prop">first</span> <span class="c-op">==</span> <span class="c-str">"setup"</span>
+{
+  <span class="c-cmt">// a new scene with a person standing in a t pose, posing in the animation tab with the dope sheet open</span>
+  <span class="c-kw">try</span> kraken.<span class="c-fn">call</span>(<span class="c-str">"new"</span>)
+  <span class="c-kw">let</span> hero <span class="c-op">=</span> <span class="c-kw">try</span> kraken.<span class="c-fn">call</span>(<span class="c-str">"add"</span>, [<span class="c-str">"kind"</span>: <span class="c-str">"human"</span>, <span class="c-str">"name"</span>: <span class="c-str">"Hero"</span>]) <span class="c-kw">as</span><span class="c-op">?</span> [<span class="c-type">String</span>: <span class="c-type">Any</span>]
+  <span class="c-kw">let</span> path <span class="c-op">=</span> hero<span class="c-op">?</span>[<span class="c-str">"path"</span>] <span class="c-kw">as</span><span class="c-op">?</span> <span class="c-type">String</span> <span class="c-op">??</span> <span class="c-str">"/Hero"</span>
+
+  <span class="c-kw">try</span> kraken.<span class="c-fn">call</span>(<span class="c-str">"tab"</span>, [<span class="c-str">"tab"</span>: <span class="c-str">"Animation"</span>])
+  <span class="c-kw">try</span> kraken.<span class="c-fn">call</span>(<span class="c-str">"timeline"</span>, [<span class="c-str">"start"</span>: <span class="c-num">1</span>, <span class="c-str">"end"</span>: <span class="c-num">36</span>, <span class="c-str">"fps"</span>: <span class="c-num">24</span>, <span class="c-str">"frame"</span>: <span class="c-num">1</span>])
+  <span class="c-kw">try</span> kraken.<span class="c-fn">call</span>(<span class="c-str">"editor"</span>, [<span class="c-str">"editor"</span>: <span class="c-str">"dopeSheet"</span>])
+  <span class="c-kw">try</span> kraken.<span class="c-fn">call</span>(<span class="c-str">"camera"</span>, [<span class="c-str">"focus"</span>: [<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">1</span>], <span class="c-str">"distance"</span>: <span class="c-num">4.5</span>, <span class="c-str">"pitch"</span>: <span class="c-num">8</span>, <span class="c-str">"yaw"</span>: <span class="c-num">0</span>])
+
+  <span class="c-kw">let</span> rig <span class="c-op">=</span> <span class="c-kw">try</span> kraken.<span class="c-fn">call</span>(<span class="c-str">"pose.start"</span>, [<span class="c-str">"path"</span>: path]) <span class="c-kw">as</span><span class="c-op">?</span> [<span class="c-type">String</span>: <span class="c-type">Any</span>]
+  <span class="c-fn">print</span>(<span class="c-str">"posing </span><span class="c-interp">\(</span>rig<span class="c-op">?</span>[<span class="c-str">"root"</span>] <span class="c-op">??</span> path<span class="c-interp">)</span><span class="c-str"> with </span><span class="c-interp">\(</span>(rig<span class="c-op">?</span>[<span class="c-str">"joints"</span>] <span class="c-kw">as</span><span class="c-op">?</span> [<span class="c-type">String</span>])<span class="c-op">?</span>.<span class="c-prop">count</span> <span class="c-op">??</span> <span class="c-num">0</span><span class="c-interp">)</span><span class="c-str"> joints"</span>)
+  <span class="c-fn">exit</span>(<span class="c-num">0</span>)
+}
+
+<span class="c-kw">if</span> <span class="c-type">CommandLine</span>.<span class="c-prop">arguments</span>.<span class="c-fn">dropFirst</span>().<span class="c-prop">first</span> <span class="c-op">==</span> <span class="c-str">"probe"</span>
+{
+  <span class="c-kw">let</span> data <span class="c-op">=</span> <span class="c-kw">try</span> <span class="c-type">JSONSerialization</span>.<span class="c-fn">data</span>(<span class="c-label">withJSONObject</span>: <span class="c-fn">places</span>(), <span class="c-label">options</span>: [.<span class="c-case">prettyPrinted</span>, .<span class="c-case">sortedKeys</span>])
+  <span class="c-fn">print</span>(<span class="c-type">String</span>(<span class="c-label">decoding</span>: data, <span class="c-kw">as</span>: <span class="c-type">UTF8</span>.<span class="c-prop">self</span>))
+  <span class="c-fn">exit</span>(<span class="c-num">0</span>)
+}
+
+<span class="c-kw">guard</span> <span class="c-type">AXIsProcessTrusted</span>() <span class="c-kw">else</span>
+{
+  <span class="c-fn">print</span>(<span class="c-str">"give this terminal accessibility permission in system settings &gt; privacy &amp; security &gt; accessibility, then run again"</span>)
+  <span class="c-fn">exit</span>(<span class="c-num">1</span>)
+}
+
+<span class="c-cmt">// MARK: the take</span>
+
+<span class="c-type">NSWorkspace</span>.<span class="c-prop">shared</span>.<span class="c-prop">runningApplications</span>.<span class="c-fn">first</span> { <span class="c-prop">$0</span>.<span class="c-prop">localizedName</span> <span class="c-op">==</span> <span class="c-str">"Kraken"</span> }<span class="c-op">?</span>.<span class="c-fn">activate</span>()
+<span class="c-type">Thread</span>.<span class="c-fn">sleep</span>(<span class="c-label">forTimeInterval</span>: <span class="c-num">1</span>)
+<span class="c-fn">glide</span>(<span class="c-label">to</span>: <span class="c-fn">rest</span>(), <span class="c-label">seconds</span>: <span class="c-num">1</span>)
+
+<span class="c-fn">print</span>(<span class="c-str">"frame 1: k with nothing picked keys the t pose"</span>)
+<span class="c-fn">tap</span>(k)
+<span class="c-type">Thread</span>.<span class="c-fn">sleep</span>(<span class="c-label">forTimeInterval</span>: <span class="c-num">0.8</span>)
+
+<span class="c-fn">print</span>(<span class="c-str">"frame 24: both arms come down to the sides, and the pose is keyed"</span>)
+<span class="c-kw">try</span> kraken.<span class="c-fn">call</span>(<span class="c-str">"timeline"</span>, [<span class="c-str">"frame"</span>: <span class="c-num">24</span>])
+<span class="c-fn">lower</span>(<span class="c-str">"LeftArm"</span>)
+<span class="c-fn">lower</span>(<span class="c-str">"RightArm"</span>)
+<span class="c-fn">keyPose</span>()
+
+<span class="c-fn">print</span>(<span class="c-str">"dope sheet: the arms come down sooner, so the key moves from 24 to 16"</span>)
+<span class="c-fn">drag</span>(<span class="c-label">from</span>: <span class="c-fn">key</span>(<span class="c-label">row</span>: <span class="c-str">"Pose"</span>, <span class="c-label">frame</span>: <span class="c-num">24</span>), <span class="c-label">to</span>: <span class="c-fn">key</span>(<span class="c-label">row</span>: <span class="c-str">"Pose"</span>, <span class="c-label">frame</span>: <span class="c-num">16</span>))
+<span class="c-type">Thread</span>.<span class="c-fn">sleep</span>(<span class="c-label">forTimeInterval</span>: <span class="c-num">0.6</span>)
+
+<span class="c-cmt">// every stop along the slider is found before the press, so nothing is asked of kraken while the button is held</span>
+<span class="c-fn">print</span>(<span class="c-str">"frame 8: the between slider leans the in between toward the arms down, and letting go keys it"</span>)
+<span class="c-kw">try</span> kraken.<span class="c-fn">call</span>(<span class="c-str">"timeline"</span>, [<span class="c-str">"frame"</span>: <span class="c-num">8</span>])
+<span class="c-kw">let</span> stops <span class="c-op">=</span> [<span class="c-num">0.5</span>, <span class="c-num">0.15</span>, <span class="c-num">0.8</span>].<span class="c-fn">map</span> { <span class="c-fn">slider</span>(<span class="c-str">"between"</span>, <span class="c-label">at</span>: <span class="c-prop">$0</span>) }
+<span class="c-fn">glide</span>(<span class="c-label">to</span>: stops[<span class="c-num">0</span>])
+<span class="c-fn">press</span>()
+<span class="c-kw">for</span> (from, to) <span class="c-kw">in</span> <span class="c-fn">zip</span>(stops, stops.<span class="c-fn">dropFirst</span>())
+{
+  <span class="c-fn">follow</span>(<span class="c-label">seconds</span>: <span class="c-num">1</span>) { t <span class="c-kw">in</span> <span class="c-type">CGPoint</span>(<span class="c-label">x</span>: from.<span class="c-prop">x</span> <span class="c-op">+</span> (to.<span class="c-prop">x</span> <span class="c-op">-</span> from.<span class="c-prop">x</span>) <span class="c-op">*</span> t, <span class="c-label">y</span>: from.<span class="c-prop">y</span>) }
+  <span class="c-type">Thread</span>.<span class="c-fn">sleep</span>(<span class="c-label">forTimeInterval</span>: <span class="c-num">0.4</span>)
+}
+<span class="c-fn">release</span>()
+
+<span class="c-fn">print</span>(<span class="c-str">"play it through"</span>)
+<span class="c-kw">try</span> kraken.<span class="c-fn">call</span>(<span class="c-str">"timeline"</span>, [<span class="c-str">"frame"</span>: <span class="c-num">1</span>])
+<span class="c-fn">glide</span>(<span class="c-label">to</span>: <span class="c-fn">rest</span>())
+<span class="c-fn">tap</span>(space)
+<span class="c-type">Thread</span>.<span class="c-fn">sleep</span>(<span class="c-label">forTimeInterval</span>: <span class="c-num">2</span>)
+<span class="c-fn">tap</span>(space)</pre>
+</div>
+
+<p>A few things keep a take steady from one run to the next:</p>
+
+<ul>
+  <li>Ask <code>ui.where</code> again before each move. Places change as the take goes on, and the dope sheet rebuilds its rows for a moment after a key is set, so the helpers ask again until what they look for is back, and stop rather than drag in the wrong place.</li>
+  <li>Bring a slider into reach with <a href="/docs/ops#ui-reveal"><code>ui.reveal</code></a> first. <code>ui.where</code> only gives a slider that can be pressed, not one scrolled partly out of its panel.</li>
+  <li>Work out every point of a drag before pressing, so nothing waits on Kraken while the button is held.</li>
+  <li>Size moves from what's on screen, such as a bone's own length, rather than fixed distances, so the take works at any zoom.</li>
+  <li>Use <code>./walkthrough probe</code> to print what <code>ui.where</code> reports, before a take moves anything.</li>
+</ul>
+
+<p>
+  With the spline editor open, <code>ui.where</code> also reports each curve's row and every knot and tangent handle,
+  so a take can drag a knot the same way. The <a href="/docs/ops#testing-and-automation">testing and automation
+  ops</a> cover the fields.
+</p>
+
+<div class="docs-pager">
+  <a class="prev" href="/docs/game"><span>Previous</span>Game scripting</a>
+  <a class="next" href="/docs/socket"><span>Next</span>The script socket</a>
+</div>
+</article>
+</div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-mark"><svg class="orca" viewBox="0.17 0.19 32.95 49.61" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="m4.87,33.98S1.37,31.13.3,24.1c-.31-2.73.01-5.38,1.02-7.94,1.15-2.93,2.99-5.33,5.51-7.22.5-.38,1.05-.69,1.46-1.18.6-.71.79-1.52.68-2.42-.09-.68-.33-1.3-.59-1.92-.16-.39-.34-.77-.39-1.19-.1-.79.33-1.48,1.07-1.77.78-.31,1.59-.3,2.4-.17,1.26.21,2.48.59,3.67,1.04,2.19.81,4.27,1.85,6.25,3.09,2.3,1.44,4.41,3.11,6.27,5.1,1.34,1.44,2.51,3,3.44,4.73,1.81,3.37,2.41,6.95,1.76,10.73-.23,1.32-.62,2.58-1.3,3.74-1.22,2.09-3.05,3.12-5.46,3.16-1.32.02-2.55-.3-3.75-.81-1.13-.48-2.21-1.05-3.26-1.67-1.17-.69-9.85-6.99-12.05-7.47-1.8.32-3.36.8-4.12,2.47-3.46,3.39,1.97,9.55,1.97,9.55h0Zm17.95-8.31c0-.82-.98-1.62-1.82-1.49-.66.11-.99.67-.76,1.3.23.63.88,1.1,1.55,1.11.59.01,1.03-.38,1.03-.92h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m21.49,33.4c.27-.15-7.4,8.63-16.65.59-2.3-2-6.77-12.09.52-12.29,4.64-.13,11.83,6.48,11.83,6.48-2.9-1.96-8.72-5.94-12.24-2.8-4.78,4.27,2.44,15.66,16.53,8.02h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m14.91,35.81c1.07-.31,2.07-.81,3.09-1.24,1.07-.46,2.15-.9,3.3-1.14.71-.15,1.49-.14,1.99.01-.56.82-1.03,1.68-1.56,2.52-.21.34-.46.66-.73.95-1.19,1.26-2.65,1.79-4.28,1.81-.41,0-.83,0-1.32,0,.73.15,1.38.31,2.01.55,1.59.6,2.53,1.76,2.92,3.38.42,1.77.69,3.57,1.15,5.34.14.55.27,1.1.46,1.63.05.13.05.18-.12.16-1.76-.24-3.47-.66-5.02-1.56-1.39-.8-2.48-1.92-3.33-3.28-.8-1.27-1.36-2.65-1.97-4.01-.32-.71-.53-1.29-.95-1.92-.45-.68-1.06-1.25-1.75-1.7-2.84-1.82-4.47-3.89-4.52-3.94,0,0,2.96,3.58,8.5,3.04.73-.15,1.46-.3,2.15-.6h0Z" fill="currentColor" stroke-width="0"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".4" d="m22.82,25.67c0,.54-.44.93-1.03.92-.67-.01-1.32-.48-1.55-1.11s.1-1.19.76-1.3c.84-.14,1.83.67,1.82,1.49h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".28" d="m30.62,9.58s-.06-.02-.06-.06v-1.16s.02-.06.06-.06h.6c.27,0,.35.12.35.3v.08c0,.1-.03.17-.1.2.13.01.22.11.22.26v.38s-.02.06-.06.06h-.28s-.06-.02-.06-.06v-.27c0-.05-.02-.08-.07-.08h-.25v.35s-.02.06-.06.06h-.28Zm.34-.74h.13c.06,0,.08-.04.08-.08v-.06s-.02-.08-.08-.08h-.13v.23Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".28" d="m31.12,10.36c-.78,0-1.42-.64-1.42-1.42s.64-1.42,1.42-1.42,1.42.64,1.42,1.42-.64,1.42-1.42,1.42Zm0-2.51c-.6,0-1.09.49-1.09,1.09s.49,1.09,1.09,1.09,1.09-.49,1.09-1.09-.49-1.09-1.09-1.09Z" fill="currentColor"/></svg><strong>Wabi Foundation</strong></div>
+        <p>Akari (灯り) means light. The name is most of the pitch.</p>
+      </div>
+      <div>
+        <h5>Project</h5>
+        <a href="/akari">Rendering</a>
+        <a href="/kraken">Workspace</a>
+        <a href="/docs/">Docs</a>
+        <a href="/#quickstart">Quickstart</a>
+        <a href="/#scenes">Scenes</a>
+      </div>
+      <div>
+        <h5>Source</h5>
+        <a href="https://github.com/wabiverse/Akari">Repository</a>
+        <a href="https://github.com/wabiverse/Akari/releases">Releases</a>
+        <a href="https://github.com/wabiverse/Akari/issues">Issues</a>
+        <a href="/credits">Credits &amp; licenses</a>
+        <a href="/privacy">Privacy</a>
+      </div>
+      <div>
+        <h5>Upstream</h5>
+        <a href="https://openusd.org">OpenUSD</a>
+        <a href="https://codeberg.org/meshula/LabGL">LabGL / LabFX</a>
+        <a href="https://swift.org">Swift</a>
+        <a href="https://vimeo.com/1241690263">Demo reel</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© <span data-year>2026</span> Wabi Foundation · BSD 3-Clause</span>
+      <span>Built with OpenUSD, Hydra, LabFX and Swift</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game scripting · Kraken docs · Wabi Foundation</title>
+<meta name="description" content="Kraken&#x27;s Game tab, which plays a USD stage on the Godot engine, and game scripting in Swift: behaviors, a frame loop, input, physics, skeletal animation, cameras and a HUD.">
+<link rel="icon" href="../assets/img/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="canonical" href="https://wabifoundation.com/docs/game">
+<link rel="me" href="https://mastodon.social/@furbytm">
+<meta property="og:title" content="Game scripting · Kraken docs">
+<meta property="og:description" content="Kraken&#x27;s Game tab, which plays a USD stage on the Godot engine, and game scripting in Swift: behaviors, a frame loop, input, physics, skeletal animation, cameras and a HUD.">
+<meta property="og:image" content="https://wabifoundation.com/assets/img/akari-icon.png">
+<meta name="theme-color" content="#08080b">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  try { var t = localStorage.getItem("wabi-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+</script>
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grid-veil" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Wabi Foundation">
+      <svg class="orca" viewBox="0.17 0.19 32.95 49.61" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="m4.87,33.98S1.37,31.13.3,24.1c-.31-2.73.01-5.38,1.02-7.94,1.15-2.93,2.99-5.33,5.51-7.22.5-.38,1.05-.69,1.46-1.18.6-.71.79-1.52.68-2.42-.09-.68-.33-1.3-.59-1.92-.16-.39-.34-.77-.39-1.19-.1-.79.33-1.48,1.07-1.77.78-.31,1.59-.3,2.4-.17,1.26.21,2.48.59,3.67,1.04,2.19.81,4.27,1.85,6.25,3.09,2.3,1.44,4.41,3.11,6.27,5.1,1.34,1.44,2.51,3,3.44,4.73,1.81,3.37,2.41,6.95,1.76,10.73-.23,1.32-.62,2.58-1.3,3.74-1.22,2.09-3.05,3.12-5.46,3.16-1.32.02-2.55-.3-3.75-.81-1.13-.48-2.21-1.05-3.26-1.67-1.17-.69-9.85-6.99-12.05-7.47-1.8.32-3.36.8-4.12,2.47-3.46,3.39,1.97,9.55,1.97,9.55h0Zm17.95-8.31c0-.82-.98-1.62-1.82-1.49-.66.11-.99.67-.76,1.3.23.63.88,1.1,1.55,1.11.59.01,1.03-.38,1.03-.92h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m21.49,33.4c.27-.15-7.4,8.63-16.65.59-2.3-2-6.77-12.09.52-12.29,4.64-.13,11.83,6.48,11.83,6.48-2.9-1.96-8.72-5.94-12.24-2.8-4.78,4.27,2.44,15.66,16.53,8.02h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m14.91,35.81c1.07-.31,2.07-.81,3.09-1.24,1.07-.46,2.15-.9,3.3-1.14.71-.15,1.49-.14,1.99.01-.56.82-1.03,1.68-1.56,2.52-.21.34-.46.66-.73.95-1.19,1.26-2.65,1.79-4.28,1.81-.41,0-.83,0-1.32,0,.73.15,1.38.31,2.01.55,1.59.6,2.53,1.76,2.92,3.38.42,1.77.69,3.57,1.15,5.34.14.55.27,1.1.46,1.63.05.13.05.18-.12.16-1.76-.24-3.47-.66-5.02-1.56-1.39-.8-2.48-1.92-3.33-3.28-.8-1.27-1.36-2.65-1.97-4.01-.32-.71-.53-1.29-.95-1.92-.45-.68-1.06-1.25-1.75-1.7-2.84-1.82-4.47-3.89-4.52-3.94,0,0,2.96,3.58,8.5,3.04.73-.15,1.46-.3,2.15-.6h0Z" fill="currentColor" stroke-width="0"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".4" d="m22.82,25.67c0,.54-.44.93-1.03.92-.67-.01-1.32-.48-1.55-1.11s.1-1.19.76-1.3c.84-.14,1.83.67,1.82,1.49h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".28" d="m30.62,9.58s-.06-.02-.06-.06v-1.16s.02-.06.06-.06h.6c.27,0,.35.12.35.3v.08c0,.1-.03.17-.1.2.13.01.22.11.22.26v.38s-.02.06-.06.06h-.28s-.06-.02-.06-.06v-.27c0-.05-.02-.08-.07-.08h-.25v.35s-.02.06-.06.06h-.28Zm.34-.74h.13c.06,0,.08-.04.08-.08v-.06s-.02-.08-.08-.08h-.13v.23Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".28" d="m31.12,10.36c-.78,0-1.42-.64-1.42-1.42s.64-1.42,1.42-1.42,1.42.64,1.42,1.42-.64,1.42-1.42,1.42Zm0-2.51c-.6,0-1.09.49-1.09,1.09s.49,1.09,1.09,1.09,1.09-.49,1.09-1.09-.49-1.09-1.09-1.09Z" fill="currentColor"/></svg>
+    </a>
+    <nav class="main">
+      <a href="/akari">Rendering</a>
+      <a href="/kraken">Workspace</a>
+      <a href="/docs/" class="active">Docs</a>
+      <a href="/#quickstart">Quickstart</a>
+      <a href="/credits">Credits</a>
+      <a href="https://github.com/wabiverse/Akari">GitHub</a>
+    </nav>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle color theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<div class="wrap docs">
+<nav class="docs-nav" aria-label="Docs">
+  <h5>Start</h5>
+  <a href="/docs/">Overview</a>
+  <a href="/docs/hello-world">Hello world</a>
+  <a href="/docs/running">Running scripts</a>
+  <h5>Swift API</h5>
+  <a href="/docs/scene">Scenes and prims</a>
+  <a href="/docs/declarative">Declarative USD</a>
+  <a href="/docs/modeling">Modeling</a>
+  <a href="/docs/animation">Animation and posing</a>
+  <a href="/docs/app">Viewport and app</a>
+  <h5>Games</h5>
+  <a href="/docs/game" class="active" aria-current="page">Game scripting</a>
+  <div class="sub">
+    <a href="#the-stage-is-the-game">The stage is the game</a>
+    <a href="#godot">Godot</a>
+    <a href="#the-script-beside-the-stage">The script beside the stage</a>
+    <a href="#the-frame-loop">The frame loop</a>
+    <a href="#behaviors">Behaviors</a>
+    <a href="#entities">Entities</a>
+    <a href="#input">Input</a>
+    <a href="#the-hud">The HUD</a>
+    <a href="#a-whole-game">A whole game</a>
+    <a href="#going-further">Going further</a>
+  </div>
+  <h5>Learn</h5>
+  <a href="/docs/examples">Examples</a>
+  <h5>Low level</h5>
+  <a href="/docs/socket">The script socket</a>
+  <a href="/docs/ops">Op reference</a>
+</nav>
+
+<article class="prose">
+<span class="eyebrow"><span class="dot"></span> Games</span>
+<h1>Game scripting</h1>
+<p class="lede">
+  The Game tab plays a USD stage as a game on the Godot engine, with Akari drawing it and a Swift script beside the stage holding the logic.
+</p>
+
+<h2 id="the-stage-is-the-game">The stage is the game</h2>
+
+<p>When you press play in the <b>Game</b> tab, Kraken reads the stage as it stands on the current frame:</p>
+
+<ul>
+  <li><b>Gravity</b> comes from the first <code>PhysicsScene</code>, or earth gravity down the up axis if there's none.</li>
+  <li><b>Colliders</b> are prims with <code>PhysicsCollisionAPI</code>. Cubes, spheres, capsules and cylinders keep their shapes, scaled as they are on the stage. Meshes collide with their own triangles when they never move, and as a convex hull when they do. A <code>PhysicsMeshCollisionAPI</code> approximation of <code>boundingCube</code> or <code>boundingSphere</code> asks for a box or ball instead.</li>
+  <li><b>Bodies.</b> A prim with <code>PhysicsRigidBodyAPI</code> is moved by physics. With <code>kinematicEnabled</code> it's moved by its behavior instead and pushes dynamic bodies aside. Everything else stays put.</li>
+  <li><b>Behaviors.</b> A prim with an <code>akari:game:behavior</code> token is run by the behavior of that name, either one built into Kraken or one your script registers.</li>
+  <li><b>Settings.</b> Any other <code>akari:game:&lt;name&gt;</code> attribute on a prim is a setting its behavior reads, such as a speed or a jump height.</li>
+</ul>
+
+<p>
+  The game runs on <a href="#godot">Godot</a>, and Akari draws every frame. Everything the game moves is written to the
+  session layer, so pressing stop puts every prim back where the stage has it.
+</p>
+
+<h3 id="built-in-behaviors">Built in behaviors</h3>
+
+<p>Three behaviors need no code at all:</p>
+
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Behavior</th><th>Does</th><th>Settings, with defaults</th></tr></thead>
+  <tbody>
+    <tr><td><code>AkariPlayer</code></td><td>A character that walks where the follow camera looks, turns to face its walk and jumps. Give it a collider child, such as a capsule.</td><td><code>speed</code> 5 m/s, <code>jump</code> 5.5 m/s, <code>turnRate</code> 10, <code>drag</code> 6, <code>accel</code> 0 (starts and stops dead), <code>arrows</code> 1 (arrow keys walk too), <code>keyed</code> 1 (the keys move it)</td></tr>
+    <tr><td><code>AkariFollowCamera</code></td><td>A camera that orbits behind its target with the mouse and slides along walls rather than through them.</td><td><code>target</code> (a relationship to the prim it follows), <code>distance</code> (where the stage puts it), <code>height</code> 1.5 m, <code>sensitivity</code> 0.004, <code>follow</code> 0 (no lag), <code>swing</code> 0.6, <code>settle</code> 0.4 s, <code>lockPitch</code>, <code>lockBack</code>, <code>lockSide</code></td></tr>
+    <tr><td><code>AkariSpin</code></td><td>Turns around its up axis and carries whatever rides on it.</td><td><code>speed</code> 90 degrees a second</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>A player and its camera, in USD:</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> CoinArena.usda, the player and camera</div>
+  <button class="copy" data-copy="#code-67">copy</button>
+  <pre id="code-67" class="lang-usda"><span class="c-kw">def</span> <span class="c-type">Xform</span> <span class="c-name">"Player"</span>
+{
+    <span class="c-kw">custom</span> <span class="c-vtype">token</span> <span class="c-prop">akari:game:behavior</span> <span class="c-op">=</span> <span class="c-str">"AkariPlayer"</span>
+    <span class="c-kw">custom</span> <span class="c-vtype">float</span> <span class="c-prop">akari:game:speed</span> <span class="c-op">=</span> <span class="c-num">6</span>
+    <span class="c-vtype">double3</span> <span class="c-prop">xformOp:translate</span> <span class="c-op">=</span> (<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">0</span>)
+    <span class="c-kw">uniform</span> <span class="c-vtype">token[]</span> <span class="c-prop">xformOpOrder</span> <span class="c-op">=</span> [<span class="c-str">"xformOp:translate"</span>]
+
+    <span class="c-kw">def</span> <span class="c-type">Capsule</span> <span class="c-name">"Body"</span> (
+        <span class="c-kw">prepend</span> <span class="c-label">apiSchemas</span> <span class="c-op">=</span> [<span class="c-str">"PhysicsCollisionAPI"</span>]
+    )
+    {
+        <span class="c-kw">uniform</span> <span class="c-vtype">token</span> <span class="c-prop">axis</span> <span class="c-op">=</span> <span class="c-str">"Y"</span>
+        <span class="c-vtype">double</span> <span class="c-prop">height</span> <span class="c-op">=</span> <span class="c-num">1</span>
+        <span class="c-vtype">double</span> <span class="c-prop">radius</span> <span class="c-op">=</span> <span class="c-num">0.35</span>
+        <span class="c-vtype">double3</span> <span class="c-prop">xformOp:translate</span> <span class="c-op">=</span> (<span class="c-num">0</span>, <span class="c-num">0.85</span>, <span class="c-num">0</span>)
+        <span class="c-kw">uniform</span> <span class="c-vtype">token[]</span> <span class="c-prop">xformOpOrder</span> <span class="c-op">=</span> [<span class="c-str">"xformOp:translate"</span>]
+    }
+}
+
+<span class="c-kw">def</span> <span class="c-type">Camera</span> <span class="c-name">"Camera"</span>
+{
+    <span class="c-kw">custom</span> <span class="c-vtype">token</span> <span class="c-prop">akari:game:behavior</span> <span class="c-op">=</span> <span class="c-str">"AkariFollowCamera"</span>
+    <span class="c-kw">custom</span> <span class="c-kw">rel</span> <span class="c-prop">akari:game:target</span> <span class="c-op">=</span> <span class="c-path">&lt;/Arena/Player&gt;</span>
+    <span class="c-kw">custom</span> <span class="c-vtype">float</span> <span class="c-prop">akari:game:height</span> <span class="c-op">=</span> <span class="c-num">1.4</span>
+    <span class="c-vtype">double3</span> <span class="c-prop">xformOp:translate</span> <span class="c-op">=</span> (<span class="c-num">0</span>, <span class="c-num">3</span>, <span class="c-num">8</span>)
+    <span class="c-kw">uniform</span> <span class="c-vtype">token[]</span> <span class="c-prop">xformOpOrder</span> <span class="c-op">=</span> [<span class="c-str">"xformOp:translate"</span>]
+}</pre>
+</div>
+
+<h2 id="godot">Godot</h2>
+
+<p>
+  Kraken plays games on Godot 4, built as a library and run inside Kraken on the main thread. Godot starts the first
+  time a game plays and stays up until Kraken quits. Stopping a game frees the nodes it built and leaves Godot ready for
+  the next one. Godot runs headless, with no window and no renderer of its own: it moves things, and Akari draws every
+  frame from the stage.
+</p>
+
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Part</th><th>Runs</th></tr></thead>
+  <tbody>
+    <tr><td>Godot</td><td>Physics on Jolt, smoothed between its fixed steps. Collisions, and what each body touches: a dynamic body by its contacts and a character by what it walks into. The built in behaviors. Keyboard and mouse events.</td></tr>
+    <tr><td>Kraken</td><td>Reading the stage into a game, skeletal animation and cloth on UsdSkel rigs, the HUD, and writing every moved prim to the session layer.</td></tr>
+    <tr><td>Akari</td><td>Drawing the stage, the same as in the editor.</td></tr>
+    <tr><td>Your script</td><td>Your behaviors and the game's logic, which reach Godot through the moves and reports of each frame.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="prims-to-nodes">Prims to nodes</h3>
+
+<p>Each prim that takes part in the game becomes one Godot node:</p>
+
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>On the stage</th><th>In Godot</th></tr></thead>
+  <tbody>
+    <tr><td><code>PhysicsRigidBodyAPI</code></td><td><code>RigidBody3D</code>, reporting up to eight contacts</td></tr>
+    <tr><td><code>PhysicsRigidBodyAPI</code> with <code>kinematicEnabled</code></td><td><code>AnimatableBody3D</code></td></tr>
+    <tr><td><code>PhysicsCollisionAPI</code> outside any body</td><td><code>StaticBody3D</code></td></tr>
+    <tr><td><code>akari:game:behavior</code> naming a built in behavior</td><td>That class: <code>AkariPlayer</code> is a <code>CharacterBody3D</code>, <code>AkariFollowCamera</code> a <code>Node3D</code> and <code>AkariSpin</code> an <code>AnimatableBody3D</code></td></tr>
+    <tr><td><code>akari:game:behavior</code> naming one of your behaviors</td><td><code>AnimatableBody3D</code>, which your script moves</td></tr>
+    <tr><td>Cube, sphere, capsule and cylinder colliders</td><td><code>CollisionShape3D</code> children with <code>BoxShape3D</code>, <code>SphereShape3D</code>, <code>CapsuleShape3D</code> and <code>CylinderShape3D</code></td></tr>
+    <tr><td>Mesh colliders</td><td><code>ConcavePolygonShape3D</code> for a body that never moves, <code>ConvexPolygonShape3D</code> for one that does</td></tr>
+    <tr><td>The bound physics material</td><td>A <code>PhysicsMaterial</code> with its friction and bounce</td></tr>
+    <tr><td><code>akari:game:&lt;name&gt;</code> settings</td><td>Metadata on the node, which the built in behaviors read</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  Godot works in meters with y up. Kraken converts from the stage's <code>metersPerUnit</code> and up axis on the way
+  in and back again on the way out, so a z up stage in centimeters plays as it is, and your script sees the stage's own
+  units and axes.
+</p>
+
+<p>A behavior of your own, on a pad that throws the player up whenever it stands on it:</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> BouncePad.swift</div>
+  <button class="copy" data-copy="#code-68">copy</button>
+  <pre id="code-68" class="lang-swift"><span class="c-cmt">// runs every prim whose akari:game:behavior is "BouncePad"</span>
+<span class="c-kw">final</span> <span class="c-kw">class</span> <span class="c-type">BouncePad</span>: <span class="c-type">Behavior</span>
+{
+  <span class="c-kw">let</span> entity: <span class="c-type">Entity</span>
+
+  <span class="c-kw">init</span>(<span class="c-kw">_</span> <span class="c-label">entity</span>: <span class="c-type">Entity</span>)
+  {
+    <span class="c-kw">self</span>.<span class="c-prop">entity</span> <span class="c-op">=</span> entity
+  }
+
+  <span class="c-kw">func</span> <span class="c-fn">update</span>(<span class="c-kw">_</span> <span class="c-label">frame</span>: <span class="c-type">Frame</span>)
+  {
+    <span class="c-cmt">// the player is a character in godot, so it reports what it stands on</span>
+    <span class="c-kw">let</span> player <span class="c-op">=</span> game[<span class="c-str">"/Arena/Player"</span>]
+    <span class="c-kw">guard</span> player.<span class="c-fn">touches</span>(entity) <span class="c-kw">else</span> { <span class="c-kw">return</span> }
+
+    <span class="c-cmt">// akari:game:kick on the pad, in meters per second, turned into the stage's units and up axis</span>
+    <span class="c-kw">let</span> kick <span class="c-op">=</span> entity.<span class="c-fn">setting</span>(<span class="c-str">"kick"</span>, <span class="c-num">8</span>) <span class="c-op">/</span> scene.<span class="c-prop">metersPerUnit</span>
+    player.<span class="c-fn">push</span>(scene.<span class="c-prop">up</span>.<span class="c-prop">vector</span> <span class="c-op">*</span> kick)
+  }
+}
+
+game.<span class="c-fn">register</span>(<span class="c-type">BouncePad</span>.<span class="c-prop">self</span>)
+game.<span class="c-fn">run</span>()</pre>
+</div>
+
+<p>
+  On the stage, the pad is a cube with <code>PhysicsCollisionAPI</code>, <code>akari:game:behavior = "BouncePad"</code>
+  and <code>akari:game:kick</code>. A push on a player is a change of speed, and on a dynamic body it's an impulse
+  through its center.
+</p>
+
+<h2 id="the-script-beside-the-stage">The script beside the stage</h2>
+
+<p>
+  A game's logic is a Swift script saved next to its stage under the same name: <code>CoinArena.swift</code> beside
+  <code>CoinArena.usda</code>. Pressing play in the Game tab runs that script, and the script plays the game. Stop ends
+  both. The <b>Script</b> editor opens the script with its stage, so you can edit, play, stop and edit again without
+  leaving Kraken.
+</p>
+
+<p>The smallest game script, which is what the script editor starts a new one with:</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> Spinner.swift</div>
+  <button class="copy" data-copy="#code-69">copy</button>
+  <pre id="code-69" class="lang-swift"><span class="c-cmt">// runs every prim whose akari:game:behavior is "Spinner"</span>
+<span class="c-kw">final</span> <span class="c-kw">class</span> <span class="c-type">Spinner</span>: <span class="c-type">Behavior</span>
+{
+  <span class="c-kw">let</span> entity: <span class="c-type">Entity</span>
+
+  <span class="c-kw">init</span>(<span class="c-kw">_</span> <span class="c-label">entity</span>: <span class="c-type">Entity</span>)
+  {
+    <span class="c-kw">self</span>.<span class="c-prop">entity</span> <span class="c-op">=</span> entity
+  }
+
+  <span class="c-kw">func</span> <span class="c-fn">update</span>(<span class="c-kw">_</span> <span class="c-label">frame</span>: <span class="c-type">Frame</span>)
+  {
+    entity.<span class="c-prop">rotation</span>.<span class="c-prop">y</span> <span class="c-op">+=</span> entity.<span class="c-fn">setting</span>(<span class="c-str">"speed"</span>, <span class="c-num">90</span>) <span class="c-op">*</span> frame.<span class="c-prop">delta</span>
+  }
+}
+
+game.<span class="c-fn">register</span>(<span class="c-type">Spinner</span>.<span class="c-prop">self</span>)
+game.<span class="c-fn">run</span>
+{ frame <span class="c-kw">in</span>
+  <span class="c-kw">if</span> frame.<span class="c-fn">wasPressed</span>(.<span class="c-case">enter</span>) { <span class="c-fn">print</span>(<span class="c-str">"frame </span><span class="c-interp">\(</span>frame.<span class="c-prop">number</span><span class="c-interp">)</span><span class="c-str"> at </span><span class="c-interp">\(</span>frame.<span class="c-prop">time</span><span class="c-interp">)</span><span class="c-str"> seconds"</span>) }
+}</pre>
+</div>
+
+<p>
+  A game script is an ordinary Kraken script, so it can also be run with <code>Kraken Arena.usda -S Arena.swift</code>,
+  and it can use the whole scripting API before it starts the game, for example to build a level.
+</p>
+
+<h2 id="the-frame-loop">The frame loop</h2>
+
+<p><code>game.run</code> plays the stage and runs it one frame at a time until the game stops. Each frame:</p>
+
+<ol>
+  <li>what behaviors asked for on the last frame, such as moves, clips and camera changes, is sent to the game,</li>
+  <li>the game steps, and reports the player's input and where every entity the script looks at is now,</li>
+  <li>every behavior's <code>update</code> runs, in prim path order so every run goes the same way,</li>
+  <li>your closure runs, if you gave one.</li>
+</ol>
+
+<p>
+  On the first frame, before any update, each prim naming a registered behavior gets an instance of it, and every
+  behavior's <code>start</code> runs. While the game is paused the loop waits without updating anything. When the game
+  stops, <code>run</code> returns, and the script goes on to whatever follows it.
+</p>
+
+<h3 id="game">Game</h3>
+
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Member</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>game</code></td><td>The game the open stage plays. A global, like <code>scene</code>.</td></tr>
+    <tr><td><code>register(_ type: B.Type)</code></td><td>Adds a behavior. It then runs every prim whose <code>akari:game:behavior</code> is its name.</td></tr>
+    <tr><td><code>run(_ update: ((Frame) -&gt; Void)? = nil)</code></td><td>Plays, and runs the loop until the game stops.</td></tr>
+    <tr><td><code>subscript(path: String) -&gt; Entity</code></td><td>The prim at a path, as the game moves it.</td></tr>
+    <tr><td><code>entity(_ prim: Prim) -&gt; Entity</code></td><td>The same, for a <code>Prim</code>.</td></tr>
+    <tr><td><code>state: Game.State</code></td><td><code>.stopped</code>, <code>.starting</code>, <code>.playing</code> or <code>.paused</code>.</td></tr>
+    <tr><td><code>play()</code>, <code>pause()</code>, <code>stop()</code></td><td>The Game tab's buttons. Stop puts every prim back.</td></tr>
+    <tr><td><code>hud: HUD</code></td><td>What the game shows over the view. See <a href="#the-hud">The HUD</a>.</td></tr>
+    <tr><td><code>hitStop(_ seconds: Double, scale: Double = 0.05)</code></td><td>Slows the whole game to <code>scale</code> of its speed for some real seconds, the freeze a hard hit lands with.</td></tr>
+    <tr><td><code>shake(_ amount: Double)</code></td><td>Shakes the follow camera, from a tap at 0.1 to a quake at 1. It dies away by itself.</td></tr>
+    <tr><td><code>setWind(_ strength: Double)</code></td><td>How hard wind blows on every cloth, 1 for its own breeze and 0 for still air.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="behaviors">Behaviors</h2>
+
+<p>
+  A behavior is a class that runs one prim. It keeps the <code>Entity</code> it's given, and the game calls
+  <code>start</code> once and <code>update</code> every frame.
+</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+  <button class="copy" data-copy="#code-70">copy</button>
+  <pre id="code-70" class="lang-swift"><span class="c-kw">public</span> <span class="c-kw">protocol</span> <span class="c-type">Behavior</span>: <span class="c-type">AnyObject</span>
+{
+  <span class="c-cmt">// the name prims give in akari:game:behavior, the type name unless it says otherwise</span>
+  <span class="c-kw">static</span> <span class="c-kw">var</span> name: <span class="c-type">String</span> { <span class="c-kw">get</span> }
+
+  <span class="c-kw">init</span>(<span class="c-kw">_</span> <span class="c-label">entity</span>: <span class="c-type">Entity</span>)
+
+  <span class="c-cmt">// runs once before the first frame, does nothing unless you write one</span>
+  <span class="c-kw">func</span> <span class="c-fn">start</span>()
+
+  <span class="c-cmt">// runs every frame the game plays</span>
+  <span class="c-kw">func</span> <span class="c-fn">update</span>(<span class="c-kw">_</span> <span class="c-label">frame</span>: <span class="c-type">Frame</span>)
+}</pre>
+</div>
+
+<p>
+  Behaviors are plain Swift objects, so they can keep state, find each other through your own globals and call into the
+  rest of the script. Keep game wide state, such as a score, in the script and let behaviors report to it.
+</p>
+
+<h2 id="entities">Entities</h2>
+
+<p>
+  An <code>Entity</code> is one prim as the game moves it. Reads come from the last frame's report, and writes are sent
+  with the request for the next frame. Positions and velocities are in the stage's own units, and rotations are degrees
+  about x, then y, then z.
+</p>
+
+<h3 id="moving">Moving and physics</h3>
+
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Member</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>path</code>, <code>prim</code></td><td>The prim path, and the prim on the stage for its attributes.</td></tr>
+    <tr><td><code>position: Vec3</code></td><td>Where it is in the world. Setting it places it there.</td></tr>
+    <tr><td><code>rotation: Vec3</code></td><td>Its world rotation in degrees.</td></tr>
+    <tr><td><code>place(at:rotation:)</code></td><td>Moves and turns it in one placement.</td></tr>
+    <tr><td><code>velocity: Vec3</code></td><td>Units per second, which a dynamic body or a character takes.</td></tr>
+    <tr><td><code>push(_ impulse: Vec3)</code></td><td>Kicks a dynamic body through its center. A player takes it as a change of speed that dies away.</td></tr>
+    <tr><td><code>touching: [Entity]</code>, <code>touches(_:)</code></td><td>What it touched on the last frame.</td></tr>
+    <tr><td><code>isVisible: Bool</code></td><td>False keeps it out of the frame and the shadows without touching the stage, such as a spark waiting to be thrown.</td></tr>
+    <tr><td><code>setting(_ name: String, _ fallback: Double) -&gt; Double</code></td><td>The prim's <code>akari:game:&lt;name&gt;</code>, or the fallback.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="players">Players</h3>
+
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Member</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>steer(walk:turn:accel:facesWalk:)</code></td><td>Lets the keys walk it at <code>walk</code> of its speed and turn it at <code>turn</code> of its turn rate, so a swing or a roll can hold it to its line. 1 and 1 hand the keys back in full.</td></tr>
+    <tr><td><code>drive(along course: Vec3?, facing: Entity?)</code></td><td>Walks it along a direction on the ground in place of the keys, facing another entity. <code>nil</code> gives each back.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="animation">Skeletal animation</h3>
+
+<p>An entity that carries a UsdSkel rig plays its clips by name:</p>
+
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Member</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>play(_ clip, fade: 0.12, speed: 1, loop: false)</code></td><td>Starts a clip, faded in from the pose it holds, so a clip cut short blends on from where it was.</td></tr>
+    <tr><td><code>blend(_ clips: [String: Double], cycles:, fade: 0.25)</code></td><td>Mixes looping clips by weight on one shared stride, <code>cycles</code> strides a second, so a walk and a run blended by speed keep their feet planted.</td></tr>
+    <tr><td><code>layer(_ clip, over joint: "Spine", fade:, loop:)</code></td><td>Plays a clip on one joint and everything under it while the rest of the body keeps going.</td></tr>
+    <tr><td><code>endLayer(over:fade:)</code></td><td>Gives those joints back to the rest of the body.</td></tr>
+    <tr><td><code>mount(_ joint, at place: String?, fade:)</code></td><td>Holds a joint and everything under it at another joint, such as a sword on a back. <code>nil</code> gives it back, <code>"Away"</code> hides it.</td></tr>
+    <tr><td><code>setClipSpeed(_:)</code></td><td>Changes how fast the clip plays without restarting it. 0 holds the pose.</td></tr>
+    <tr><td><code>clip</code>, <code>clipTime</code>, <code>clipLength</code>, <code>clipDone</code></td><td>What's playing, how far in it is and how long it runs, in seconds.</td></tr>
+    <tr><td><code>isIn(_ event: String) -&gt; Bool</code></td><td>Whether the clip is inside a window it marks with <code>akari:clip:&lt;event&gt;</code>, such as the frames a swing can hit in.</td></tr>
+    <tr><td><code>socket(_ name: String) -&gt; Vec3?</code></td><td>Where a socket joint the rig lists in <code>akari:game:sockets</code> is in the world, such as the tip of a blade.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  Because clips carry their own timing windows, a game's timing lives with the animation: a sword hits while
+  <code>enemy.isIn("hit")</code> is true, whatever speed the clip plays at.
+</p>
+
+<h3 id="cameras">Cameras and cutscenes</h3>
+
+<p>These go on the entity of a follow camera:</p>
+
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Member</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>lock(on target: Entity?, height: 1.5)</code></td><td>Keeps a target in view, looking at it from <code>height</code> above its origin, with the player facing it. <code>nil</code> hands the camera back to the mouse.</td></tr>
+    <tr><td><code>film(from spot: Vec3, at mark: Vec3, over seconds: 0)</code></td><td>Films a cutscene: eases the camera to a spot looking at a mark, or cuts there at once.</td></tr>
+    <tr><td><code>stopFilming()</code></td><td>Ends the cutscene and follows the player again.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+  <button class="copy" data-copy="#code-71">copy</button>
+  <pre id="code-71" class="lang-swift"><span class="c-kw">let</span> camera <span class="c-op">=</span> game[<span class="c-str">"/World/Camera"</span>]
+<span class="c-kw">let</span> boss <span class="c-op">=</span> game[<span class="c-str">"/World/Boss"</span>]
+
+<span class="c-cmt">// a slow push in on the boss, the bars closing in</span>
+camera.<span class="c-fn">film</span>(<span class="c-label">from</span>: boss.<span class="c-prop">position</span> <span class="c-op">+</span> [<span class="c-num">0</span>, <span class="c-num">1.6</span>, <span class="c-num">4</span>], <span class="c-label">at</span>: boss.<span class="c-prop">position</span> <span class="c-op">+</span> [<span class="c-num">0</span>, <span class="c-num">1.5</span>, <span class="c-num">0</span>], <span class="c-label">over</span>: <span class="c-num">2.5</span>)
+game.<span class="c-prop">hud</span>.<span class="c-prop">curtain</span> <span class="c-op">=</span> <span class="c-num">1</span></pre>
+</div>
+
+<h2 id="input">Input</h2>
+
+<p>The <code>Frame</code> each update gets carries the time and what the player did since the last one:</p>
+
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Member</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>number</code></td><td>How many times the game has stepped since play.</td></tr>
+    <tr><td><code>time</code></td><td>Game seconds since play, paused time left out.</td></tr>
+    <tr><td><code>delta</code></td><td>Game seconds since the last frame. Multiply speeds by it.</td></tr>
+    <tr><td><code>mouse: SIMD2&lt;Double&gt;</code></td><td>How far the mouse moved, in points, x right and y down.</td></tr>
+    <tr><td><code>isHeld(_ key: Key)</code></td><td>Whether the key is down now.</td></tr>
+    <tr><td><code>wasPressed(_ key: Key)</code></td><td>Whether it went down since the last frame, which catches a tap that's already up again.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  A <code>Key</code> is named the way Godot names it. The common ones have constants: <code>.w</code>,
+  <code>.a</code>, <code>.s</code>, <code>.d</code>, <code>.e</code>, <code>.f</code>, <code>.q</code>,
+  <code>.r</code>, <code>.space</code>, <code>.enter</code>, <code>.tab</code>, <code>.shift</code>,
+  <code>.control</code>, <code>.option</code>, the arrows <code>.up</code>, <code>.down</code>, <code>.left</code>,
+  <code>.right</code>, and <code>.leftMouse</code> and <code>.rightMouse</code>. Any other is a string literal:
+  <code>frame.wasPressed("Escape")</code>.
+</p>
+
+<h2 id="the-hud">The HUD</h2>
+
+<p>
+  <code>game.hud</code> is what the game draws over the view. Set its properties whenever you like. Only what changed is
+  sent, with the next frame, and it's all cleared when the game stops.
+</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+  <button class="copy" data-copy="#code-72">copy</button>
+  <pre id="code-72" class="lang-swift"><span class="c-kw">let</span> hud <span class="c-op">=</span> game.<span class="c-prop">hud</span>
+hud.<span class="c-prop">meters</span> <span class="c-op">=</span> [
+  <span class="c-type">HUD</span>.<span class="c-fn">Meter</span>(<span class="c-str">"Health"</span>, <span class="c-num">0.8</span>, <span class="c-label">color</span>: [<span class="c-num">0.7</span>, <span class="c-num">0.12</span>, <span class="c-num">0.1</span>], <span class="c-label">trail</span>: <span class="c-num">0.9</span>),
+  <span class="c-type">HUD</span>.<span class="c-fn">Meter</span>(<span class="c-str">"Stamina"</span>, <span class="c-num">0.5</span>, <span class="c-label">color</span>: [<span class="c-num">0.2</span>, <span class="c-num">0.6</span>, <span class="c-num">0.3</span>], <span class="c-label">length</span>: <span class="c-num">0.7</span>),
+]
+hud.<span class="c-prop">boss</span> <span class="c-op">=</span> <span class="c-type">HUD</span>.<span class="c-fn">Meter</span>(<span class="c-str">"Warden of the Gate"</span>, <span class="c-num">1</span>, <span class="c-label">color</span>: [<span class="c-num">0.6</span>, <span class="c-num">0.1</span>, <span class="c-num">0.08</span>])
+hud.<span class="c-prop">slots</span> <span class="c-op">=</span> [<span class="c-type">HUD</span>.<span class="c-fn">Slot</span>(.<span class="c-case">right</span>, .<span class="c-case">sword</span>), <span class="c-type">HUD</span>.<span class="c-fn">Slot</span>(.<span class="c-case">down</span>, .<span class="c-case">flask</span>, <span class="c-label">count</span>: <span class="c-num">3</span>)]
+hud.<span class="c-prop">prompt</span> <span class="c-op">=</span> <span class="c-type">HUD</span>.<span class="c-fn">Notice</span>(<span class="c-str">"Take the torch"</span>, <span class="c-label">key</span>: <span class="c-str">"E"</span>, <span class="c-label">icon</span>: .<span class="c-case">torch</span>)
+hud.<span class="c-prop">banner</span> <span class="c-op">=</span> <span class="c-type">HUD</span>.<span class="c-fn">Banner</span>(<span class="c-str">"Victory"</span>, <span class="c-label">color</span>: [<span class="c-num">1</span>, <span class="c-num">0.85</span>, <span class="c-num">0.4</span>], <span class="c-label">subtitle</span>: <span class="c-str">"the gate is open"</span>)
+hud.<span class="c-prop">controls</span> <span class="c-op">=</span> [<span class="c-type">HUD</span>.<span class="c-fn">Control</span>(<span class="c-str">"W"</span>, <span class="c-str">"A"</span>, <span class="c-str">"S"</span>, <span class="c-str">"D"</span>, <span class="c-label">does</span>: <span class="c-str">"Move"</span>), <span class="c-type">HUD</span>.<span class="c-fn">Control</span>(<span class="c-str">"LMB"</span>, <span class="c-label">does</span>: <span class="c-str">"Attack"</span>)]</pre>
+</div>
+
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Property</th><th>Shows</th></tr></thead>
+  <tbody>
+    <tr><td><code>meters: [Meter]</code></td><td>The player's bars, top left. A meter has a label, a value from 0 to 1, a color, a pale <code>trail</code> showing where it just was, a <code>length</code> against the others, and a short <code>note</code> at its far end.</td></tr>
+    <tr><td><code>caption</code></td><td>A line under the player's bars.</td></tr>
+    <tr><td><code>boss: Meter?</code></td><td>The wide bar along the bottom with its name above it.</td></tr>
+    <tr><td><code>posture: Meter?</code></td><td>A thin bar under the boss bar that fills from the middle out.</td></tr>
+    <tr><td><code>bars: [Bar]</code></td><td>Small bars over points in the world, such as above enemies' heads.</td></tr>
+    <tr><td><code>mark: Vec3?</code></td><td>A lock on dot over a point in the world.</td></tr>
+    <tr><td><code>slots: [Slot]</code></td><td>The four framed slots bottom left, <code>.up</code>, <code>.left</code>, <code>.right</code> and <code>.down</code>, each with an icon (<code>.sword</code>, <code>.shield</code>, <code>.fist</code>, <code>.flask</code>, <code>.rune</code>, <code>.torch</code>), an optional count and whether it's lit.</td></tr>
+    <tr><td><code>prompt: Notice?</code>, <code>item: Notice?</code></td><td>Something the player can do here, and something they were just given, as a key or icon beside a few words.</td></tr>
+    <tr><td><code>banner: Banner?</code></td><td>Big text across the middle, with an optional subtitle and a fade from 0 to 1.</td></tr>
+    <tr><td><code>runes: Int?</code>, <code>gained: Int</code></td><td>A banked count bottom right, and what was just won, shown over it while it ticks up.</td></tr>
+    <tr><td><code>flash</code>, <code>flashColor</code></td><td>How strongly the whole view is tinted this frame, for a blow that lands.</td></tr>
+    <tr><td><code>curtain</code></td><td>How far a cutscene's black bars have closed in, 0 to 1.</td></tr>
+    <tr><td><code>dark</code></td><td>How far the view has faded to black, 0 to 1.</td></tr>
+    <tr><td><code>controls: [Control]</code></td><td>The game's controls, shown in the status bar in place of the editor's while the game plays in a window.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="a-whole-game">A whole game</h2>
+
+<p>
+  A small but complete game: run around an arena and collect every coin before the clock runs out. It's two files side by
+  side, the stage and its script.
+</p>
+
+<h3 id="the-stage">The stage</h3>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> CoinArena.usda</div>
+  <button class="copy" data-copy="#code-73">copy</button>
+  <pre id="code-73" class="lang-usda"><span class="c-cmt">#usda 1.0</span>
+(
+    <span class="c-label">defaultPrim</span> <span class="c-op">=</span> <span class="c-str">"Arena"</span>
+    <span class="c-label">metersPerUnit</span> <span class="c-op">=</span> <span class="c-num">1</span>
+    <span class="c-label">upAxis</span> <span class="c-op">=</span> <span class="c-str">"Y"</span>
+)
+
+<span class="c-kw">def</span> <span class="c-type">Xform</span> <span class="c-name">"Arena"</span>
+{
+    <span class="c-kw">def</span> <span class="c-type">PhysicsScene</span> <span class="c-name">"Physics"</span>
+    {
+        <span class="c-vtype">vector3f</span> <span class="c-prop">physics:gravityDirection</span> <span class="c-op">=</span> (<span class="c-num">0</span>, <span class="c-num">-1</span>, <span class="c-num">0</span>)
+        <span class="c-vtype">float</span> <span class="c-prop">physics:gravityMagnitude</span> <span class="c-op">=</span> <span class="c-num">9.81</span>
+    }
+
+    <span class="c-kw">def</span> <span class="c-type">DistantLight</span> <span class="c-name">"Sun"</span>
+    {
+        <span class="c-vtype">float</span> <span class="c-prop">inputs:intensity</span> <span class="c-op">=</span> <span class="c-num">3</span>
+        <span class="c-vtype">float3</span> <span class="c-prop">xformOp:rotateXYZ</span> <span class="c-op">=</span> (<span class="c-num">-50</span>, <span class="c-num">30</span>, <span class="c-num">0</span>)
+        <span class="c-kw">uniform</span> <span class="c-vtype">token[]</span> <span class="c-prop">xformOpOrder</span> <span class="c-op">=</span> [<span class="c-str">"xformOp:rotateXYZ"</span>]
+    }
+
+    <span class="c-kw">def</span> <span class="c-type">Cube</span> <span class="c-name">"Ground"</span> (
+        <span class="c-kw">prepend</span> <span class="c-label">apiSchemas</span> <span class="c-op">=</span> [<span class="c-str">"PhysicsCollisionAPI"</span>]
+    )
+    {
+        <span class="c-vtype">double</span> <span class="c-prop">size</span> <span class="c-op">=</span> <span class="c-num">1</span>
+        <span class="c-vtype">double3</span> <span class="c-prop">xformOp:translate</span> <span class="c-op">=</span> (<span class="c-num">0</span>, <span class="c-num">-0.5</span>, <span class="c-num">0</span>)
+        <span class="c-vtype">float3</span> <span class="c-prop">xformOp:scale</span> <span class="c-op">=</span> (<span class="c-num">30</span>, <span class="c-num">1</span>, <span class="c-num">30</span>)
+        <span class="c-kw">uniform</span> <span class="c-vtype">token[]</span> <span class="c-prop">xformOpOrder</span> <span class="c-op">=</span> [<span class="c-str">"xformOp:translate"</span>, <span class="c-str">"xformOp:scale"</span>]
+    }
+
+    <span class="c-kw">def</span> <span class="c-type">Xform</span> <span class="c-name">"Player"</span>
+    {
+        <span class="c-kw">custom</span> <span class="c-vtype">token</span> <span class="c-prop">akari:game:behavior</span> <span class="c-op">=</span> <span class="c-str">"AkariPlayer"</span>
+        <span class="c-kw">custom</span> <span class="c-vtype">float</span> <span class="c-prop">akari:game:speed</span> <span class="c-op">=</span> <span class="c-num">6</span>
+        <span class="c-kw">custom</span> <span class="c-vtype">float</span> <span class="c-prop">akari:game:jump</span> <span class="c-op">=</span> <span class="c-num">6</span>
+        <span class="c-vtype">double3</span> <span class="c-prop">xformOp:translate</span> <span class="c-op">=</span> (<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">0</span>)
+        <span class="c-kw">uniform</span> <span class="c-vtype">token[]</span> <span class="c-prop">xformOpOrder</span> <span class="c-op">=</span> [<span class="c-str">"xformOp:translate"</span>]
+
+        <span class="c-kw">def</span> <span class="c-type">Capsule</span> <span class="c-name">"Body"</span> (
+            <span class="c-kw">prepend</span> <span class="c-label">apiSchemas</span> <span class="c-op">=</span> [<span class="c-str">"PhysicsCollisionAPI"</span>]
+        )
+        {
+            <span class="c-kw">uniform</span> <span class="c-vtype">token</span> <span class="c-prop">axis</span> <span class="c-op">=</span> <span class="c-str">"Y"</span>
+            <span class="c-vtype">double</span> <span class="c-prop">height</span> <span class="c-op">=</span> <span class="c-num">1</span>
+            <span class="c-vtype">double</span> <span class="c-prop">radius</span> <span class="c-op">=</span> <span class="c-num">0.35</span>
+            <span class="c-vtype">double3</span> <span class="c-prop">xformOp:translate</span> <span class="c-op">=</span> (<span class="c-num">0</span>, <span class="c-num">0.85</span>, <span class="c-num">0</span>)
+            <span class="c-kw">uniform</span> <span class="c-vtype">token[]</span> <span class="c-prop">xformOpOrder</span> <span class="c-op">=</span> [<span class="c-str">"xformOp:translate"</span>]
+        }
+    }
+
+    <span class="c-kw">def</span> <span class="c-type">Camera</span> <span class="c-name">"Camera"</span>
+    {
+        <span class="c-kw">custom</span> <span class="c-vtype">token</span> <span class="c-prop">akari:game:behavior</span> <span class="c-op">=</span> <span class="c-str">"AkariFollowCamera"</span>
+        <span class="c-kw">custom</span> <span class="c-kw">rel</span> <span class="c-prop">akari:game:target</span> <span class="c-op">=</span> <span class="c-path">&lt;/Arena/Player&gt;</span>
+        <span class="c-kw">custom</span> <span class="c-vtype">float</span> <span class="c-prop">akari:game:height</span> <span class="c-op">=</span> <span class="c-num">1.4</span>
+        <span class="c-vtype">double3</span> <span class="c-prop">xformOp:translate</span> <span class="c-op">=</span> (<span class="c-num">0</span>, <span class="c-num">3</span>, <span class="c-num">8</span>)
+        <span class="c-kw">uniform</span> <span class="c-vtype">token[]</span> <span class="c-prop">xformOpOrder</span> <span class="c-op">=</span> [<span class="c-str">"xformOp:translate"</span>]
+    }
+
+    <span class="c-kw">def</span> <span class="c-type">Scope</span> <span class="c-name">"Coins"</span>
+    {
+        <span class="c-kw">def</span> <span class="c-type">Cylinder</span> <span class="c-name">"C0"</span>
+        {
+            <span class="c-kw">custom</span> <span class="c-vtype">token</span> <span class="c-prop">akari:game:behavior</span> <span class="c-op">=</span> <span class="c-str">"Coin"</span>
+            <span class="c-kw">uniform</span> <span class="c-vtype">token</span> <span class="c-prop">axis</span> <span class="c-op">=</span> <span class="c-str">"Z"</span>
+            <span class="c-vtype">double</span> <span class="c-prop">height</span> <span class="c-op">=</span> <span class="c-num">0.08</span>
+            <span class="c-vtype">double</span> <span class="c-prop">radius</span> <span class="c-op">=</span> <span class="c-num">0.3</span>
+            <span class="c-vtype">color3f[]</span> <span class="c-prop">primvars:displayColor</span> <span class="c-op">=</span> [(<span class="c-num">1</span>, <span class="c-num">0.78</span>, <span class="c-num">0.2</span>)]
+            <span class="c-vtype">double3</span> <span class="c-prop">xformOp:translate</span> <span class="c-op">=</span> (<span class="c-num">5</span>, <span class="c-num">0.8</span>, <span class="c-num">0</span>)
+            <span class="c-vtype">float3</span> <span class="c-prop">xformOp:rotateXYZ</span> <span class="c-op">=</span> (<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">0</span>)
+            <span class="c-kw">uniform</span> <span class="c-vtype">token[]</span> <span class="c-prop">xformOpOrder</span> <span class="c-op">=</span> [<span class="c-str">"xformOp:translate"</span>, <span class="c-str">"xformOp:rotateXYZ"</span>]
+        }
+
+        <span class="c-kw">def</span> <span class="c-type">Cylinder</span> <span class="c-name">"C1"</span>
+        {
+            <span class="c-kw">custom</span> <span class="c-vtype">token</span> <span class="c-prop">akari:game:behavior</span> <span class="c-op">=</span> <span class="c-str">"Coin"</span>
+            <span class="c-kw">uniform</span> <span class="c-vtype">token</span> <span class="c-prop">axis</span> <span class="c-op">=</span> <span class="c-str">"Z"</span>
+            <span class="c-vtype">double</span> <span class="c-prop">height</span> <span class="c-op">=</span> <span class="c-num">0.08</span>
+            <span class="c-vtype">double</span> <span class="c-prop">radius</span> <span class="c-op">=</span> <span class="c-num">0.3</span>
+            <span class="c-vtype">color3f[]</span> <span class="c-prop">primvars:displayColor</span> <span class="c-op">=</span> [(<span class="c-num">1</span>, <span class="c-num">0.78</span>, <span class="c-num">0.2</span>)]
+            <span class="c-vtype">double3</span> <span class="c-prop">xformOp:translate</span> <span class="c-op">=</span> (<span class="c-num">-6</span>, <span class="c-num">0.8</span>, <span class="c-num">4</span>)
+            <span class="c-vtype">float3</span> <span class="c-prop">xformOp:rotateXYZ</span> <span class="c-op">=</span> (<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">0</span>)
+            <span class="c-kw">uniform</span> <span class="c-vtype">token[]</span> <span class="c-prop">xformOpOrder</span> <span class="c-op">=</span> [<span class="c-str">"xformOp:translate"</span>, <span class="c-str">"xformOp:rotateXYZ"</span>]
+        }
+
+        <span class="c-kw">def</span> <span class="c-type">Cylinder</span> <span class="c-name">"C2"</span>
+        {
+            <span class="c-kw">custom</span> <span class="c-vtype">token</span> <span class="c-prop">akari:game:behavior</span> <span class="c-op">=</span> <span class="c-str">"Coin"</span>
+            <span class="c-kw">uniform</span> <span class="c-vtype">token</span> <span class="c-prop">axis</span> <span class="c-op">=</span> <span class="c-str">"Z"</span>
+            <span class="c-vtype">double</span> <span class="c-prop">height</span> <span class="c-op">=</span> <span class="c-num">0.08</span>
+            <span class="c-vtype">double</span> <span class="c-prop">radius</span> <span class="c-op">=</span> <span class="c-num">0.3</span>
+            <span class="c-vtype">color3f[]</span> <span class="c-prop">primvars:displayColor</span> <span class="c-op">=</span> [(<span class="c-num">1</span>, <span class="c-num">0.78</span>, <span class="c-num">0.2</span>)]
+            <span class="c-vtype">double3</span> <span class="c-prop">xformOp:translate</span> <span class="c-op">=</span> (<span class="c-num">2</span>, <span class="c-num">0.8</span>, <span class="c-num">-9</span>)
+            <span class="c-vtype">float3</span> <span class="c-prop">xformOp:rotateXYZ</span> <span class="c-op">=</span> (<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">0</span>)
+            <span class="c-kw">uniform</span> <span class="c-vtype">token[]</span> <span class="c-prop">xformOpOrder</span> <span class="c-op">=</span> [<span class="c-str">"xformOp:translate"</span>, <span class="c-str">"xformOp:rotateXYZ"</span>]
+        }
+    }
+}</pre>
+</div>
+
+<h3 id="the-script">The script</h3>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> CoinArena.swift</div>
+  <button class="copy" data-copy="#code-74">copy</button>
+  <pre id="code-74" class="lang-swift"><span class="c-cmt">// collect every coin in the arena before the clock runs out</span>
+
+<span class="c-kw">let</span> timeLimit <span class="c-op">=</span> <span class="c-num">45.0</span>
+<span class="c-kw">let</span> player <span class="c-op">=</span> game[<span class="c-str">"/Arena/Player"</span>]
+
+<span class="c-kw">var</span> coins: [<span class="c-type">Coin</span>] <span class="c-op">=</span> []
+<span class="c-kw">var</span> collected: <span class="c-type">Int</span> { coins.<span class="c-fn">filter</span>(\.<span class="c-case">isTaken</span>).<span class="c-prop">count</span> }
+
+<span class="c-cmt">/// a coin that spins and bobs where the stage put it, until the player runs through it</span>
+<span class="c-kw">final</span> <span class="c-kw">class</span> <span class="c-type">Coin</span>: <span class="c-type">Behavior</span>
+{
+  <span class="c-kw">let</span> entity: <span class="c-type">Entity</span>
+  <span class="c-kw">private</span>(<span class="c-kw">set</span>) <span class="c-kw">var</span> isTaken <span class="c-op">=</span> <span class="c-kw">false</span>
+  <span class="c-kw">private</span> <span class="c-kw">var</span> home <span class="c-op">=</span> <span class="c-type">Vec3</span>.<span class="c-prop">zero</span>
+
+  <span class="c-kw">init</span>(<span class="c-kw">_</span> <span class="c-label">entity</span>: <span class="c-type">Entity</span>)
+  {
+    <span class="c-kw">self</span>.<span class="c-prop">entity</span> <span class="c-op">=</span> entity
+    coins.<span class="c-fn">append</span>(<span class="c-kw">self</span>)
+  }
+
+  <span class="c-kw">func</span> <span class="c-fn">start</span>()
+  {
+    home <span class="c-op">=</span> entity.<span class="c-prop">position</span>
+  }
+
+  <span class="c-kw">func</span> <span class="c-fn">update</span>(<span class="c-kw">_</span> <span class="c-label">frame</span>: <span class="c-type">Frame</span>)
+  {
+    <span class="c-kw">guard</span> <span class="c-op">!</span>isTaken <span class="c-kw">else</span> { <span class="c-kw">return</span> }
+
+    <span class="c-kw">let</span> bob <span class="c-op">=</span> <span class="c-fn">sin</span>(frame.<span class="c-prop">time</span> <span class="c-op">*</span> <span class="c-num">3</span> <span class="c-op">+</span> home.<span class="c-prop">x</span>) <span class="c-op">*</span> <span class="c-num">0.1</span>
+    entity.<span class="c-fn">place</span>(<span class="c-label">at</span>: home <span class="c-op">+</span> [<span class="c-num">0</span>, bob, <span class="c-num">0</span>], <span class="c-label">rotation</span>: [<span class="c-num">0</span>, frame.<span class="c-prop">time</span> <span class="c-op">*</span> <span class="c-num">180</span>, <span class="c-num">0</span>])
+
+    <span class="c-kw">if</span> (player.<span class="c-prop">position</span> <span class="c-op">+</span> [<span class="c-num">0</span>, <span class="c-num">0.8</span>, <span class="c-num">0</span>] <span class="c-op">-</span> home).<span class="c-prop">length</span> <span class="c-op">&lt;</span> <span class="c-num">0.9</span>
+    {
+      isTaken <span class="c-op">=</span> <span class="c-kw">true</span>
+      entity.<span class="c-prop">isVisible</span> <span class="c-op">=</span> <span class="c-kw">false</span>
+      game.<span class="c-fn">shake</span>(<span class="c-num">0.12</span>)
+    }
+  }
+}
+
+game.<span class="c-fn">register</span>(<span class="c-type">Coin</span>.<span class="c-prop">self</span>)
+game.<span class="c-prop">hud</span>.<span class="c-prop">controls</span> <span class="c-op">=</span> [
+  <span class="c-type">HUD</span>.<span class="c-fn">Control</span>(<span class="c-str">"W"</span>, <span class="c-str">"A"</span>, <span class="c-str">"S"</span>, <span class="c-str">"D"</span>, <span class="c-label">does</span>: <span class="c-str">"Move"</span>),
+  <span class="c-type">HUD</span>.<span class="c-fn">Control</span>(<span class="c-str">"Space"</span>, <span class="c-label">does</span>: <span class="c-str">"Jump"</span>),
+  <span class="c-type">HUD</span>.<span class="c-fn">Control</span>(<span class="c-str">"Mouse"</span>, <span class="c-label">does</span>: <span class="c-str">"Look"</span>),
+]
+
+<span class="c-kw">var</span> finished <span class="c-op">=</span> <span class="c-kw">false</span>
+
+game.<span class="c-fn">run</span>
+{ frame <span class="c-kw">in</span>
+  <span class="c-kw">guard</span> <span class="c-op">!</span>finished <span class="c-kw">else</span> { <span class="c-kw">return</span> }
+
+  <span class="c-kw">let</span> left <span class="c-op">=</span> <span class="c-fn">max</span>(timeLimit <span class="c-op">-</span> frame.<span class="c-prop">time</span>, <span class="c-num">0</span>)
+  game.<span class="c-prop">hud</span>.<span class="c-prop">meters</span> <span class="c-op">=</span> [<span class="c-type">HUD</span>.<span class="c-fn">Meter</span>(<span class="c-str">"Time"</span>, left <span class="c-op">/</span> timeLimit, <span class="c-label">color</span>: [<span class="c-num">0.95</span>, <span class="c-num">0.7</span>, <span class="c-num">0.2</span>])]
+  game.<span class="c-prop">hud</span>.<span class="c-prop">caption</span> <span class="c-op">=</span> <span class="c-str">"</span><span class="c-interp">\(</span>collected<span class="c-interp">)</span><span class="c-str"> of </span><span class="c-interp">\(</span>coins.<span class="c-prop">count</span><span class="c-interp">)</span><span class="c-str"> coins"</span>
+
+  <span class="c-kw">if</span> <span class="c-op">!</span>coins.<span class="c-prop">isEmpty</span>, collected <span class="c-op">==</span> coins.<span class="c-prop">count</span>
+  {
+    finished <span class="c-op">=</span> <span class="c-kw">true</span>
+    game.<span class="c-prop">hud</span>.<span class="c-prop">banner</span> <span class="c-op">=</span> <span class="c-type">HUD</span>.<span class="c-fn">Banner</span>(<span class="c-str">"Every coin"</span>, <span class="c-label">color</span>: [<span class="c-num">1</span>, <span class="c-num">0.85</span>, <span class="c-num">0.35</span>],
+                                 <span class="c-label">subtitle</span>: <span class="c-type">String</span>(<span class="c-label">format</span>: <span class="c-str">"in %.1f seconds"</span>, frame.<span class="c-prop">time</span>))
+  }
+  <span class="c-kw">else</span> <span class="c-kw">if</span> left <span class="c-op">==</span> <span class="c-num">0</span>
+  {
+    finished <span class="c-op">=</span> <span class="c-kw">true</span>
+    game.<span class="c-prop">hud</span>.<span class="c-prop">banner</span> <span class="c-op">=</span> <span class="c-type">HUD</span>.<span class="c-fn">Banner</span>(<span class="c-str">"Out of time"</span>, <span class="c-label">color</span>: [<span class="c-num">0.9</span>, <span class="c-num">0.25</span>, <span class="c-num">0.15</span>])
+    player.<span class="c-fn">steer</span>(<span class="c-label">walk</span>: <span class="c-num">0</span>, <span class="c-label">turn</span>: <span class="c-num">0</span>)
+  }
+}</pre>
+</div>
+
+<p>
+  Open <code>CoinArena.usda</code>, switch to the Game tab and press play. Kraken runs <code>CoinArena.swift</code>,
+  which registers <code>Coin</code>, so each of the three cylinders gets its own instance. <code>AkariPlayer</code> and
+  <code>AkariFollowCamera</code> move the player and the camera with no code at all.
+</p>
+
+<h2 id="going-further">Going further</h2>
+
+<p>
+  <code>Scenes/SoulslikeGameShowcase.swift</code>, which ships with Kraken, is a full boss fight written this way, beside
+  its stage, <code>SoulslikeGameShowcase.usda</code>. It's worth reading for how a larger game stays organized:
+</p>
+
+<ul>
+  <li>a <code>Tuning</code> enum holds every number the fight is balanced by, in meters, seconds and degrees,</li>
+  <li>effects such as sparks, rune wisps and torch flames are small behaviors that wait out of sight until the fight throws them,</li>
+  <li>a <code>Fighter</code> class drives either character from an intent, so the player's keys and the boss's AI go through the same code,</li>
+  <li>attacks act on the <code>akari:clip:&lt;cue&gt;</code> windows their clips mark, so timing is tuned in the animation, not the script,</li>
+  <li>a <code>Film</code> class runs cutscenes with <code>film(from:at:over:)</code>, the curtain and the banner.</li>
+</ul>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+  <button class="copy" data-copy="#code-75">copy</button>
+  <pre id="code-75" class="lang-swift"><span class="c-cmt">// the end of SoulslikeGameShowcase.swift: the whole game in one loop</span>
+game.<span class="c-fn">register</span>(<span class="c-type">Burst</span>.<span class="c-prop">self</span>)
+game.<span class="c-fn">register</span>(<span class="c-type">Wisp</span>.<span class="c-prop">self</span>)
+game.<span class="c-fn">register</span>(<span class="c-type">Flame</span>.<span class="c-prop">self</span>)
+game.<span class="c-fn">register</span>(<span class="c-type">Focus</span>.<span class="c-prop">self</span>)
+
+game.<span class="c-fn">run</span>
+{ frame <span class="c-kw">in</span>
+  hero.<span class="c-fn">update</span>(fight.<span class="c-fn">allowed</span>(keys.<span class="c-fn">read</span>(frame)), frame)
+  rival.<span class="c-fn">update</span>(fight.<span class="c-prop">isEngaged</span> <span class="c-op">&amp;&amp;</span> fight.<span class="c-prop">film</span> <span class="c-op">==</span> <span class="c-kw">nil</span> <span class="c-op">?</span> mind.<span class="c-fn">think</span>(frame) : <span class="c-type">Intent</span>(), frame)
+  fight.<span class="c-fn">update</span>(frame)
+}</pre>
+</div>
+
+<p>
+  A program outside Kraken can drive a running game over the script socket. See <a href="/docs/ops#games">Games</a>
+  in the op reference.
+</p>
+
+<div class="docs-pager">
+  <a class="prev" href="/docs/app"><span>Previous</span>Viewport and app</a>
+  <a class="next" href="/docs/examples"><span>Next</span>Examples</a>
+</div>
+</article>
+</div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-mark"><svg class="orca" viewBox="0.17 0.19 32.95 49.61" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="m4.87,33.98S1.37,31.13.3,24.1c-.31-2.73.01-5.38,1.02-7.94,1.15-2.93,2.99-5.33,5.51-7.22.5-.38,1.05-.69,1.46-1.18.6-.71.79-1.52.68-2.42-.09-.68-.33-1.3-.59-1.92-.16-.39-.34-.77-.39-1.19-.1-.79.33-1.48,1.07-1.77.78-.31,1.59-.3,2.4-.17,1.26.21,2.48.59,3.67,1.04,2.19.81,4.27,1.85,6.25,3.09,2.3,1.44,4.41,3.11,6.27,5.1,1.34,1.44,2.51,3,3.44,4.73,1.81,3.37,2.41,6.95,1.76,10.73-.23,1.32-.62,2.58-1.3,3.74-1.22,2.09-3.05,3.12-5.46,3.16-1.32.02-2.55-.3-3.75-.81-1.13-.48-2.21-1.05-3.26-1.67-1.17-.69-9.85-6.99-12.05-7.47-1.8.32-3.36.8-4.12,2.47-3.46,3.39,1.97,9.55,1.97,9.55h0Zm17.95-8.31c0-.82-.98-1.62-1.82-1.49-.66.11-.99.67-.76,1.3.23.63.88,1.1,1.55,1.11.59.01,1.03-.38,1.03-.92h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m21.49,33.4c.27-.15-7.4,8.63-16.65.59-2.3-2-6.77-12.09.52-12.29,4.64-.13,11.83,6.48,11.83,6.48-2.9-1.96-8.72-5.94-12.24-2.8-4.78,4.27,2.44,15.66,16.53,8.02h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m14.91,35.81c1.07-.31,2.07-.81,3.09-1.24,1.07-.46,2.15-.9,3.3-1.14.71-.15,1.49-.14,1.99.01-.56.82-1.03,1.68-1.56,2.52-.21.34-.46.66-.73.95-1.19,1.26-2.65,1.79-4.28,1.81-.41,0-.83,0-1.32,0,.73.15,1.38.31,2.01.55,1.59.6,2.53,1.76,2.92,3.38.42,1.77.69,3.57,1.15,5.34.14.55.27,1.1.46,1.63.05.13.05.18-.12.16-1.76-.24-3.47-.66-5.02-1.56-1.39-.8-2.48-1.92-3.33-3.28-.8-1.27-1.36-2.65-1.97-4.01-.32-.71-.53-1.29-.95-1.92-.45-.68-1.06-1.25-1.75-1.7-2.84-1.82-4.47-3.89-4.52-3.94,0,0,2.96,3.58,8.5,3.04.73-.15,1.46-.3,2.15-.6h0Z" fill="currentColor" stroke-width="0"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".4" d="m22.82,25.67c0,.54-.44.93-1.03.92-.67-.01-1.32-.48-1.55-1.11s.1-1.19.76-1.3c.84-.14,1.83.67,1.82,1.49h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".28" d="m30.62,9.58s-.06-.02-.06-.06v-1.16s.02-.06.06-.06h.6c.27,0,.35.12.35.3v.08c0,.1-.03.17-.1.2.13.01.22.11.22.26v.38s-.02.06-.06.06h-.28s-.06-.02-.06-.06v-.27c0-.05-.02-.08-.07-.08h-.25v.35s-.02.06-.06.06h-.28Zm.34-.74h.13c.06,0,.08-.04.08-.08v-.06s-.02-.08-.08-.08h-.13v.23Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".28" d="m31.12,10.36c-.78,0-1.42-.64-1.42-1.42s.64-1.42,1.42-1.42,1.42.64,1.42,1.42-.64,1.42-1.42,1.42Zm0-2.51c-.6,0-1.09.49-1.09,1.09s.49,1.09,1.09,1.09,1.09-.49,1.09-1.09-.49-1.09-1.09-1.09Z" fill="currentColor"/></svg><strong>Wabi Foundation</strong></div>
+        <p>Akari (灯り) means light. The name is most of the pitch.</p>
+      </div>
+      <div>
+        <h5>Project</h5>
+        <a href="/akari">Rendering</a>
+        <a href="/kraken">Workspace</a>
+        <a href="/docs/">Docs</a>
+        <a href="/#quickstart">Quickstart</a>
+        <a href="/#scenes">Scenes</a>
+      </div>
+      <div>
+        <h5>Source</h5>
+        <a href="https://github.com/wabiverse/Akari">Repository</a>
+        <a href="https://github.com/wabiverse/Akari/releases">Releases</a>
+        <a href="https://github.com/wabiverse/Akari/issues">Issues</a>
+        <a href="/credits">Credits &amp; licenses</a>
+        <a href="/privacy">Privacy</a>
+      </div>
+      <div>
+        <h5>Upstream</h5>
+        <a href="https://openusd.org">OpenUSD</a>
+        <a href="https://codeberg.org/meshula/LabGL">LabGL / LabFX</a>
+        <a href="https://swift.org">Swift</a>
+        <a href="https://vimeo.com/1241690263">Demo reel</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© <span data-year>2026</span> Wabi Foundation · BSD 3-Clause</span>
+      <span>Built with OpenUSD, Hydra, LabFX and Swift</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

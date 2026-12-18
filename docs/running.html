@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Running scripts · Kraken scripting · Wabi Foundation</title>
-<meta name="description" content="How Kraken compiles and runs Swift scripts: launch flags, the Swift console, the script editor, batch runs, script arguments and editor setup.">
+<title>Running scripts · Kraken docs · Wabi Foundation</title>
+<meta name="description" content="How Kraken runs Swift scripts: File > Run Script, the Swift console, the Script editor, the command line, batch runs, script arguments and editor setup.">
 <link rel="icon" href="../assets/img/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-<link rel="canonical" href="https://wabifoundation.com/scripting/running">
+<link rel="canonical" href="https://wabifoundation.com/docs/running">
 <link rel="me" href="https://mastodon.social/@furbytm">
-<meta property="og:title" content="Running scripts · Kraken scripting">
-<meta property="og:description" content="How Kraken compiles and runs Swift scripts: launch flags, the Swift console, the script editor, batch runs, script arguments and editor setup.">
+<meta property="og:title" content="Running scripts · Kraken docs">
+<meta property="og:description" content="How Kraken runs Swift scripts: File > Run Script, the Swift console, the Script editor, the command line, batch runs, script arguments and editor setup.">
 <meta property="og:image" content="https://wabifoundation.com/assets/img/akari-icon.png">
 <meta name="theme-color" content="#08080b">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -32,7 +32,7 @@
     <nav class="main">
       <a href="/akari">Rendering</a>
       <a href="/kraken">Workspace</a>
-      <a href="/scripting/" class="active">Scripting</a>
+      <a href="/docs/" class="active">Docs</a>
       <a href="/#quickstart">Quickstart</a>
       <a href="/credits">Credits</a>
       <a href="https://github.com/wabiverse/Akari">GitHub</a>
@@ -47,98 +47,99 @@
 <main>
 
 <div class="wrap docs">
-<nav class="docs-nav" aria-label="Scripting docs">
+<nav class="docs-nav" aria-label="Docs">
   <h5>Start</h5>
-  <a href="/scripting/">Overview</a>
-  <a href="/scripting/hello-world">Hello world</a>
-  <a href="/scripting/running" class="active" aria-current="page">Running scripts</a>
+  <a href="/docs/">Overview</a>
+  <a href="/docs/hello-world">Hello world</a>
+  <a href="/docs/running" class="active" aria-current="page">Running scripts</a>
   <div class="sub">
-    <a href="#from-the-command-line">From the command line</a>
-    <a href="#what-happens">What happens when a script runs</a>
+    <a href="#run-script">File &gt; Run Script…</a>
     <a href="#the-swift-console">The Swift console</a>
-    <a href="#the-script-editor">The script editor</a>
+    <a href="#the-script-editor">The Script editor</a>
+    <a href="#what-happens">What happens when a script runs</a>
     <a href="#editor-setup">Editing scripts in your own editor</a>
+    <a href="#from-the-command-line">From the command line</a>
     <a href="#batch-runs">Batch runs</a>
   </div>
   <h5>Swift API</h5>
-  <a href="/scripting/scene">Scenes and prims</a>
-  <a href="/scripting/declarative">Declarative USD</a>
-  <a href="/scripting/modeling">Modeling</a>
-  <a href="/scripting/animation">Animation and posing</a>
-  <a href="/scripting/app">Viewport and app</a>
+  <a href="/docs/scene">Scenes and prims</a>
+  <a href="/docs/declarative">Declarative USD</a>
+  <a href="/docs/modeling">Modeling</a>
+  <a href="/docs/animation">Animation and posing</a>
+  <a href="/docs/app">Viewport and app</a>
   <h5>Games</h5>
-  <a href="/scripting/game">Game scripting</a>
-  <h5>Socket</h5>
-  <a href="/scripting/socket">The script socket</a>
-  <a href="/scripting/ops">Op reference</a>
+  <a href="/docs/game">Game scripting</a>
   <h5>Learn</h5>
-  <a href="/scripting/examples">Examples</a>
+  <a href="/docs/examples">Examples</a>
+  <h5>Low level</h5>
+  <a href="/docs/socket">The script socket</a>
+  <a href="/docs/ops">Op reference</a>
 </nav>
 
 <article class="prose">
 <span class="eyebrow"><span class="dot"></span> Start</span>
 <h1>Running scripts</h1>
 <p class="lede">
-  The launch flags, the Swift console, the script editor and what happens between saving a file and the first call
-  reaching the app.
+  Three ways to run Swift in Kraken: run a whole script from the File menu, write it live in the Swift console, or edit
+  and run it in the Script editor. The command line runs the same scripts from a terminal or a build step.
 </p>
 
-<h2 id="from-the-command-line">From the command line</h2>
-
-<div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> shell</div>
-  <button class="copy" data-copy="#code-9">copy</button>
-  <pre id="code-9"><span class="c-cmt"># open a scene, then run a script against it</span>
-Kraken <span class="c-arg">--usd</span> Scenes/Kitchen.usda <span class="c-arg">-S</span> dress-the-set.swift
-
-<span class="c-cmt"># a bare .usda opens and a bare .swift runs, so this is the same</span>
-Kraken Scenes/Kitchen.usda dress-the-set.swift
-
-<span class="c-cmt"># several scripts run in order, each once the one before has finished</span>
-Kraken <span class="c-arg">-S</span> build.swift <span class="c-arg">-S</span> light.swift <span class="c-arg">-S</span> check.swift
-
-<span class="c-cmt"># anything after -- goes to the scripts</span>
-Kraken <span class="c-arg">-S</span> stack.swift -- 48 blue</pre>
-</div>
-
-<div class="tbl-wrap">
-<table class="tbl">
-  <thead><tr><th>Flag</th><th>What it does</th></tr></thead>
-  <tbody>
-    <tr><td><code>-S</code>, <code>--swift</code>, <code>--script &lt;file&gt;</code></td><td>Runs a <code>.swift</code> script once the scene is up. Repeat it to run several in order.</td></tr>
-    <tr><td><code>--swift-expr &lt;code&gt;</code></td><td>Runs Swift statements as a script, with <code>import Kraken</code> added for you.</td></tr>
-    <tr><td><code>--usd &lt;file&gt;</code></td><td>Opens a <code>.usd</code>, <code>.usda</code>, <code>.usdc</code> or <code>.usdz</code> stage first.</td></tr>
-    <tr><td><code>--follow</code></td><td>The view frames whatever the scripts build after each add, parent, transform or mesh edit.</td></tr>
-    <tr><td><code>--pace &lt;seconds&gt;</code></td><td>Waits after each edit so you can watch a script build. Reads never wait.</td></tr>
-    <tr><td><code>-b</code>, <code>--background</code></td><td>With scripts and nothing to render, runs the scripts and quits when they finish.</td></tr>
-    <tr><td><code>--script-exit-code &lt;code&gt;</code></td><td>Quits after the scripts, exiting with this code if any of them failed.</td></tr>
-    <tr><td><code>--script-socket</code></td><td>Opens the <a href="/scripting/socket">script socket</a> at launch, so tools Kraken didn't start can connect.</td></tr>
-    <tr><td><code>--script-sdk</code></td><td>Builds the <code>Kraken</code> module, prints the flags an editor or <code>swiftc</code> needs, and exits.</td></tr>
-    <tr><td><code>--</code></td><td>Everything after it is passed to the scripts. Read it from <code>Kraken.arguments</code>.</td></tr>
-  </tbody>
-</table>
-</div>
+<h2 id="run-script">File &gt; Run Script…</h2>
 
 <p>
-  Kraken checks file types before it launches: a <code>.swift</code> given to <code>--usd</code>, or a <code>.usda</code>
-  given to <code>-S</code>, stops with exit code 2 and says which flag was meant.
+  <b>File &gt; Run Script…</b> picks a <code>.swift</code> file and runs it. When a stage sits beside the script under the
+  same name, such as <code>Arena.usda</code> next to <code>Arena.swift</code>, Kraken opens that stage first and then
+  runs the script, so a whole game, its level and its logic, starts from one menu item.
+  <b>File &gt; Stop Scripts</b> ends whatever is running, a game loop included.
 </p>
 
-<h3 id="one-liners">One liners</h3>
+<h2 id="the-swift-console">The Swift console</h2>
+
+<p>
+  The <b>Console</b> editor under the viewport is a live Swift session over the open USD scene. Type a line and it runs
+  against the stage at once, so you can inspect it, change it and watch the viewport follow, with the <code>Kraken</code>
+  module already imported. It uses the same module and environment as a script, so anything a script can do works
+  one cell at a time.
+</p>
+
+<ul>
+  <li>Each cell runs as a whole, so a brace on its own line or a chain that starts with a dot works as it does in a file.</li>
+  <li>Names you declare stay for the rest of the session, and redeclaring one is allowed.</li>
+  <li>A failed call reports the error and returns <code>NSNull</code>, and a trap stops only the cell. The session and its names stay.</li>
+  <li>A cell that starts with a colon goes to the debugger as a command. <code>:help</code> lists them.</li>
+  <li>Completions and diagnostics come from SourceKit-LSP, which sees every cell that ran before the one you're typing.</li>
+  <li>The history and the cells are kept between launches, and the session can be saved as a script that <b>Run Script</b> runs again.</li>
+</ul>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> shell</div>
-  <button class="copy" data-copy="#code-10">copy</button>
-  <pre id="code-10">Kraken <span class="c-arg">--usd</span> Scenes/Kitchen.usda <span class="c-arg">--swift-expr</span> <span class="c-str">'print(scene.prims.count, "prims")'</span></pre>
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+  <button class="copy" data-copy="#code-9">copy</button>
+  <pre id="code-9" class="lang-swift"><span class="c-cmt">// in the console</span>
+<span class="c-kw">let</span> lamps <span class="c-op">=</span> scene.<span class="c-prop">prims</span>.<span class="c-fn">compactMap</span> { <span class="c-prop">$0</span> <span class="c-kw">as</span><span class="c-op">?</span> <span class="c-type">Light</span> }
+lamps.<span class="c-prop">count</span>
+<span class="c-kw">for</span> lamp <span class="c-kw">in</span> lamps { lamp.<span class="c-prop">exposure</span> <span class="c-op">+=</span> <span class="c-num">1</span> }</pre>
 </div>
+
+<h2 id="the-script-editor">The Script editor</h2>
+
+<p>
+  The <b>Script</b> editor under the viewport edits and runs a <code>.swift</code> file. It saves before it runs, and its
+  stop button ends the script and any game it started, even one that loops forever.
+</p>
+
+<p>
+  A script that sits beside a stage under the same name, such as <code>Arena.swift</code> next to
+  <code>Arena.usda</code>, belongs to that stage. The editor opens it with the stage, and pressing play in the Game tab
+  runs it. See <a href="/docs/game#the-script-beside-the-stage">Game scripting</a>.
+</p>
 
 <h2 id="what-happens">What happens when a script runs</h2>
 
 <ol>
-  <li><b>Build the module.</b> The ScriptKit sources ship inside the app. The first run on a toolchain compiles them into <code>libKraken</code> in <code>~/Library/Caches/Kraken/Scripts/</code>. Later runs reuse it until the app or the compiler changes.</li>
+  <li><b>Build the module.</b> The ScriptKit sources ship inside the app. The first run on a toolchain compiles them into <code>libKraken</code> in <code>Kraken/Scripts/</code> under your user cache folder: <code>~/Library/Caches</code> on macOS, <code>~/.cache</code> on Linux and <code>%LOCALAPPDATA%</code> on Windows. Later runs reuse it until the app or the compiler changes.</li>
   <li><b>Compile the script.</b> Your file is compiled with <code>swiftc</code> against the module. The binary is cached by the script's source and path, so an unchanged script starts at once. A file with <code>@main</code> is compiled as a library entry point, everything else as top level code.</li>
   <li><b>Start it.</b> The script runs as a child process of Kraken, in its own folder, so relative paths start there. What it prints goes to the terminal Kraken was started from, and its latest line shows in the status bar.</li>
-  <li><b>Connect.</b> The child reads <code>KRAKEN_SOCKET</code> from its environment and connects back. Every API call is one request, answered once the edit has landed.</li>
+  <li><b>Connect.</b> The script connects back to Kraken, and every API call is answered once its edit has landed on the stage.</li>
   <li><b>Finish.</b> The status bar says <i>Ran hello.swift</i>, or <i>hello.swift failed with exit code 1</i> and the error is in the console.</li>
 </ol>
 
@@ -170,64 +171,23 @@ Kraken <span class="c-arg">-S</span> stack.swift -- 48 blue</pre>
 </p>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> shell</div>
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> output</div>
+  <button class="copy" data-copy="#code-10">copy</button>
+  <pre id="code-10">kraken error: transform: /Nope isn't on the stage</pre>
+</div>
+
+<p>To carry on instead, check before you act. Looking a prim up gives <code>nil</code> when it isn't there:</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
   <button class="copy" data-copy="#code-11">copy</button>
-  <pre id="code-11">kraken error: transform: /Nope isn't on the stage</pre>
-</div>
-
-<p>To handle a failure yourself, use <code>Kraken.call</code>, which throws a <code>KrakenError</code>:</p>
-
-<div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-12">copy</button>
-  <pre id="code-12"><span class="c-kw">do</span>
+  <pre id="code-11" class="lang-swift"><span class="c-kw">guard</span> <span class="c-kw">let</span> vase <span class="c-op">=</span> scene[<span class="c-str">"/Props/Vase"</span>] <span class="c-kw">else</span>
 {
-  <span class="c-kw">try</span> <span class="c-arg">Kraken</span>.call(<span class="c-str">"asset.place"</span>, [<span class="c-str">"name"</span>: <span class="c-str">"Lantern"</span>])
+  <span class="c-fn">print</span>(<span class="c-str">"no vase on this stage"</span>)
+  <span class="c-fn">exit</span>(<span class="c-num">0</span>)
 }
-<span class="c-kw">catch</span> <span class="c-kw">let</span> error <span class="c-kw">as</span> <span class="c-arg">KrakenError</span>
-{
-  print(<span class="c-str">"couldn't place it: \(error.message)"</span>)
-}</pre>
+vase.<span class="c-prop">location</span>.<span class="c-prop">z</span> <span class="c-op">+=</span> <span class="c-num">0.1</span></pre>
 </div>
-
-<h2 id="the-swift-console">The Swift console</h2>
-
-<p>
-  The <b>Console</b> editor under the viewport is a live Swift session over the open scene, with the <code>Kraken</code>
-  module already imported. It uses the same socket, module and environment as a script, so anything a script can do works
-  one cell at a time.
-</p>
-
-<ul>
-  <li>Each cell runs as a whole, so a brace on its own line or a chain that starts with a dot works as it does in a file.</li>
-  <li>Names you declare stay for the rest of the session, and redeclaring one is allowed.</li>
-  <li>A failed call reports the error and returns <code>NSNull</code>, and a trap stops only the cell. The session and its names stay.</li>
-  <li>A cell that starts with a colon goes to the debugger as a command. <code>:help</code> lists them.</li>
-  <li>Completions and diagnostics come from SourceKit-LSP, which sees every cell that ran before the one you're typing.</li>
-  <li>The history and the cells are kept between launches, and the session can be saved as a script that <b>Run Script</b> runs again.</li>
-</ul>
-
-<div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-13">copy</button>
-  <pre id="code-13"><span class="c-cmt">// in the console</span>
-<span class="c-kw">let</span> lamps = scene.prims.compactMap { $<span class="c-num">0</span> <span class="c-kw">as</span>? <span class="c-arg">Light</span> }
-lamps.count
-<span class="c-kw">for</span> lamp <span class="c-kw">in</span> lamps { lamp.exposure += <span class="c-num">1</span> }</pre>
-</div>
-
-<h2 id="the-script-editor">The script editor</h2>
-
-<p>
-  The <b>Script</b> editor under the viewport edits and runs a <code>.swift</code> file. It saves before it runs, and its
-  stop button ends the script and any game it started, even one that loops forever.
-</p>
-
-<p>
-  A script that sits beside a stage under the same name, such as <code>Arena.swift</code> next to
-  <code>Arena.usda</code>, belongs to that stage. The editor opens it with the stage, and pressing play in the Game tab
-  runs it. See <a href="/scripting/game#the-script-beside-the-stage">Game scripting</a>.
-</p>
 
 <h2 id="editor-setup">Editing scripts in your own editor</h2>
 
@@ -235,22 +195,71 @@ lamps.count
 
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> shell</div>
-  <button class="copy" data-copy="#code-14">copy</button>
-  <pre id="code-14">Kraken <span class="c-arg">--script-sdk</span>
-<span class="c-cmt"># the script module is built in ~/Library/Caches/Kraken/Scripts/&lt;hash&gt;</span>
+  <button class="copy" data-copy="#code-12">copy</button>
+  <pre id="code-12" class="lang-shell"><span class="c-fn">Kraken</span> <span class="c-case">--script-sdk</span>
+<span class="c-cmt"># the script module is built in &lt;cache folder&gt;/Kraken/Scripts/&lt;hash&gt;</span>
 <span class="c-cmt"># compile a script against it with</span>
-<span class="c-cmt">#   swiftc script.swift -I &lt;module&gt; -L &lt;module&gt; -lKraken -Xlinker -rpath -Xlinker &lt;module&gt;</span></pre>
+<span class="c-cmt">#   swiftc script.swift -Xfrontend -import-module -Xfrontend Kraken -I &lt;module&gt; -L &lt;module&gt; -lKraken -Xlinker -rpath -Xlinker &lt;module&gt;</span></pre>
 </div>
 
 <p>
-  Give the <code>-I</code> folder to SourceKit-LSP, or to your editor's Swift settings, and completions, documentation
-  and type checking work against the real API. The same flags let you type check a script before you run it:
+  Give these flags to SourceKit-LSP, or to your editor's Swift settings, and completions, documentation and type
+  checking work against the real API. The <code>-import-module</code> flags import Kraken the way Kraken does for its
+  own scripts. The same flags let you type check a script before you run it:
 </p>
 
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> shell</div>
+  <button class="copy" data-copy="#code-13">copy</button>
+  <pre id="code-13" class="lang-shell"><span class="c-fn">swiftc</span> <span class="c-case">-typecheck</span> hello.swift <span class="c-case">-Xfrontend</span> <span class="c-case">-import-module</span> <span class="c-case">-Xfrontend</span> Kraken <span class="c-case">-I</span> <span class="c-str">"</span><span class="c-prop">$MODULE</span><span class="c-str">"</span></pre>
+</div>
+
+<h2 id="from-the-command-line">From the command line</h2>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> shell</div>
+  <button class="copy" data-copy="#code-14">copy</button>
+  <pre id="code-14" class="lang-shell"><span class="c-cmt"># open a scene, then run a script against it</span>
+<span class="c-fn">Kraken</span> <span class="c-case">--usd</span> Scenes/Kitchen.usda <span class="c-case">-S</span> dress-the-set.swift
+
+<span class="c-cmt"># a bare .usda opens and a bare .swift runs, so this is the same</span>
+<span class="c-fn">Kraken</span> Scenes/Kitchen.usda dress-the-set.swift
+
+<span class="c-cmt"># several scripts run in order, each once the one before has finished</span>
+<span class="c-fn">Kraken</span> <span class="c-case">-S</span> build.swift <span class="c-case">-S</span> light.swift <span class="c-case">-S</span> check.swift
+
+<span class="c-cmt"># anything after -- goes to the scripts</span>
+<span class="c-fn">Kraken</span> <span class="c-case">-S</span> stack.swift <span class="c-case">--</span> <span class="c-num">48</span> blue</pre>
+</div>
+
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Flag</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>-S</code>, <code>--swift</code>, <code>--script &lt;file&gt;</code></td><td>Runs a <code>.swift</code> script once the scene is up. Repeat it to run several in order.</td></tr>
+    <tr><td><code>--swift-expr &lt;code&gt;</code></td><td>Runs Swift statements as a script.</td></tr>
+    <tr><td><code>--usd &lt;file&gt;</code></td><td>Opens a <code>.usd</code>, <code>.usda</code>, <code>.usdc</code> or <code>.usdz</code> stage first.</td></tr>
+    <tr><td><code>--follow</code></td><td>The view frames whatever the scripts build after each add, parent, transform or mesh edit.</td></tr>
+    <tr><td><code>--pace &lt;seconds&gt;</code></td><td>Waits after each edit so you can watch a script build. Reads never wait.</td></tr>
+    <tr><td><code>-b</code>, <code>--background</code></td><td>With scripts and nothing to render, runs the scripts and quits when they finish.</td></tr>
+    <tr><td><code>--script-exit-code &lt;code&gt;</code></td><td>Quits after the scripts, exiting with this code if any of them failed.</td></tr>
+    <tr><td><code>--script-sdk</code></td><td>Builds the <code>Kraken</code> module, prints the flags an editor or <code>swiftc</code> needs, and exits.</td></tr>
+    <tr><td><code>--</code></td><td>Everything after it is passed to the scripts. Read it from <code>Kraken.arguments</code>.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  Kraken checks file types before it launches: a <code>.swift</code> given to <code>--usd</code>, or a <code>.usda</code>
+  given to <code>-S</code>, stops with exit code 2 and says which flag was meant.
+</p>
+
+<h3 id="one-liners">One liners</h3>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> shell</div>
   <button class="copy" data-copy="#code-15">copy</button>
-  <pre id="code-15">swiftc <span class="c-arg">-typecheck</span> hello.swift <span class="c-arg">-I</span> <span class="c-str">"$MODULE"</span></pre>
+  <pre id="code-15" class="lang-shell"><span class="c-fn">Kraken</span> <span class="c-case">--usd</span> Scenes/Kitchen.usda <span class="c-case">--swift-expr</span> <span class="c-str">'print(scene.prims.count, "prims")'</span></pre>
 </div>
 
 <h2 id="batch-runs">Batch runs</h2>
@@ -262,8 +271,8 @@ lamps.count
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> shell</div>
   <button class="copy" data-copy="#code-16">copy</button>
-  <pre id="code-16">Kraken <span class="c-arg">--usd</span> Scenes/Kitchen.usda <span class="c-arg">-S</span> export-props.swift <span class="c-arg">--script-exit-code</span> 3
-echo $?   <span class="c-cmt"># 0 when every script ran, 3 when one failed</span></pre>
+  <pre id="code-16" class="lang-shell"><span class="c-fn">Kraken</span> <span class="c-case">--usd</span> Scenes/Kitchen.usda <span class="c-case">-S</span> export-props.swift <span class="c-case">--script-exit-code</span> <span class="c-num">3</span>
+<span class="c-fn">echo</span> <span class="c-prop">$?</span>   <span class="c-cmt"># 0 when every script ran, 3 when one failed</span></pre>
 </div>
 
 <p>
@@ -271,9 +280,14 @@ echo $?   <span class="c-cmt"># 0 when every script ran, 3 when one failed</span
   API call does the same on its own.
 </p>
 
+<p>
+  Programs other than Kraken scripts, such as automated interface tests, can drive a running Kraken over the
+  <a href="/docs/socket">script socket</a>.
+</p>
+
 <div class="docs-pager">
-  <a class="prev" href="/scripting/hello-world"><span>Previous</span>Hello world</a>
-  <a class="next" href="/scripting/scene"><span>Next</span>Scenes and prims</a>
+  <a class="prev" href="/docs/hello-world"><span>Previous</span>Hello world</a>
+  <a class="next" href="/docs/scene"><span>Next</span>Scenes and prims</a>
 </div>
 </article>
 </div>
@@ -291,7 +305,7 @@ echo $?   <span class="c-cmt"># 0 when every script ran, 3 when one failed</span
         <h5>Project</h5>
         <a href="/akari">Rendering</a>
         <a href="/kraken">Workspace</a>
-        <a href="/scripting/">Scripting</a>
+        <a href="/docs/">Docs</a>
         <a href="/#quickstart">Quickstart</a>
         <a href="/#scenes">Scenes</a>
       </div>

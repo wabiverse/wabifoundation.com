@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Viewport and app · Kraken scripting · Wabi Foundation</title>
-<meta name="description" content="Drive Kraken&#x27;s viewport and interface from Swift: the view camera, shading, render features, depth of field, the sun, tabs and editors, history, the log and frame timing.">
+<title>Viewport and app · Kraken docs · Wabi Foundation</title>
+<meta name="description" content="Kraken&#x27;s Swift API for the viewport and the app: the view camera, shading, render features, depth of field, the sun, tabs and editors, history, the log and frame timing.">
 <link rel="icon" href="../assets/img/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-<link rel="canonical" href="https://wabifoundation.com/scripting/app">
+<link rel="canonical" href="https://wabifoundation.com/docs/app">
 <link rel="me" href="https://mastodon.social/@furbytm">
-<meta property="og:title" content="Viewport and app · Kraken scripting">
-<meta property="og:description" content="Drive Kraken&#x27;s viewport and interface from Swift: the view camera, shading, render features, depth of field, the sun, tabs and editors, history, the log and frame timing.">
+<meta property="og:title" content="Viewport and app · Kraken docs">
+<meta property="og:description" content="Kraken&#x27;s Swift API for the viewport and the app: the view camera, shading, render features, depth of field, the sun, tabs and editors, history, the log and frame timing.">
 <meta property="og:image" content="https://wabifoundation.com/assets/img/akari-icon.png">
 <meta name="theme-color" content="#08080b">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -32,7 +32,7 @@
     <nav class="main">
       <a href="/akari">Rendering</a>
       <a href="/kraken">Workspace</a>
-      <a href="/scripting/" class="active">Scripting</a>
+      <a href="/docs/" class="active">Docs</a>
       <a href="/#quickstart">Quickstart</a>
       <a href="/credits">Credits</a>
       <a href="https://github.com/wabiverse/Akari">GitHub</a>
@@ -47,32 +47,31 @@
 <main>
 
 <div class="wrap docs">
-<nav class="docs-nav" aria-label="Scripting docs">
+<nav class="docs-nav" aria-label="Docs">
   <h5>Start</h5>
-  <a href="/scripting/">Overview</a>
-  <a href="/scripting/hello-world">Hello world</a>
-  <a href="/scripting/running">Running scripts</a>
+  <a href="/docs/">Overview</a>
+  <a href="/docs/hello-world">Hello world</a>
+  <a href="/docs/running">Running scripts</a>
   <h5>Swift API</h5>
-  <a href="/scripting/scene">Scenes and prims</a>
-  <a href="/scripting/declarative">Declarative USD</a>
-  <a href="/scripting/modeling">Modeling</a>
-  <a href="/scripting/animation">Animation and posing</a>
-  <a href="/scripting/app" class="active" aria-current="page">Viewport and app</a>
+  <a href="/docs/scene">Scenes and prims</a>
+  <a href="/docs/declarative">Declarative USD</a>
+  <a href="/docs/modeling">Modeling</a>
+  <a href="/docs/animation">Animation and posing</a>
+  <a href="/docs/app" class="active" aria-current="page">Viewport and app</a>
   <div class="sub">
     <a href="#the-view-camera">The view camera</a>
     <a href="#drawing">How the viewport draws</a>
-    <a href="#tabs-and-editors">Tabs and editors</a>
-    <a href="#history-and-log">History and the log</a>
     <a href="#frame-timing">Frame timing</a>
     <a href="#the-app">The app</a>
+    <a href="#tabs-and-editors">Tabs and editors</a>
   </div>
   <h5>Games</h5>
-  <a href="/scripting/game">Game scripting</a>
-  <h5>Socket</h5>
-  <a href="/scripting/socket">The script socket</a>
-  <a href="/scripting/ops">Op reference</a>
+  <a href="/docs/game">Game scripting</a>
   <h5>Learn</h5>
-  <a href="/scripting/examples">Examples</a>
+  <a href="/docs/examples">Examples</a>
+  <h5>Low level</h5>
+  <a href="/docs/socket">The script socket</a>
+  <a href="/docs/ops">Op reference</a>
 </nav>
 
 <article class="prose">
@@ -93,19 +92,19 @@
 
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-58">copy</button>
-  <pre id="code-58"><span class="c-cmt">// look at the table from a little above, a few meters back</span>
-<span class="c-kw">let</span> view = scene.camera(focus: [<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">0.75</span>], distance: <span class="c-num">3.5</span>, pitch: <span class="c-num">18</span>, yaw: <span class="c-num">30</span>)
+  <button class="copy" data-copy="#code-61">copy</button>
+  <pre id="code-61" class="lang-swift"><span class="c-cmt">// look at the table from a little above, a few meters back</span>
+<span class="c-kw">let</span> view <span class="c-op">=</span> scene.<span class="c-fn">camera</span>(<span class="c-label">focus</span>: [<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">0.75</span>], <span class="c-label">distance</span>: <span class="c-num">3.5</span>, <span class="c-label">pitch</span>: <span class="c-num">18</span>, <span class="c-label">yaw</span>: <span class="c-num">30</span>)
 
-print(view.eye)       <span class="c-cmt">// where the eye is, meters</span>
-print(view.forward)   <span class="c-cmt">// which way it looks</span>
-print(view.focus)     <span class="c-cmt">// the point it orbits</span>
+<span class="c-fn">print</span>(view.<span class="c-prop">eye</span>)       <span class="c-cmt">// where the eye is, meters</span>
+<span class="c-fn">print</span>(view.<span class="c-prop">forward</span>)   <span class="c-cmt">// which way it looks</span>
+<span class="c-fn">print</span>(view.<span class="c-prop">focus</span>)     <span class="c-cmt">// the point it orbits</span>
 
 <span class="c-cmt">// orbit a full turn around it</span>
-<span class="c-kw">for</span> step <span class="c-kw">in</span> <span class="c-num">0</span> ... <span class="c-num">72</span>
+<span class="c-kw">for</span> step <span class="c-kw">in</span> <span class="c-num">0</span> <span class="c-op">...</span> <span class="c-num">72</span>
 {
-  scene.camera(yaw: <span class="c-num">30</span> + <span class="c-arg">Double</span>(step) * <span class="c-num">5</span>)
-  <span class="c-arg">Thread</span>.sleep(forTimeInterval: <span class="c-num">1.0</span> / <span class="c-num">30</span>)
+  scene.<span class="c-fn">camera</span>(<span class="c-label">yaw</span>: <span class="c-num">30</span> <span class="c-op">+</span> <span class="c-type">Double</span>(step) <span class="c-op">*</span> <span class="c-num">5</span>)
+  <span class="c-type">Thread</span>.<span class="c-fn">sleep</span>(<span class="c-label">forTimeInterval</span>: <span class="c-num">1.0</span> <span class="c-op">/</span> <span class="c-num">30</span>)
 }</pre>
 </div>
 
@@ -119,26 +118,26 @@ print(view.focus)     <span class="c-cmt">// the point it orbits</span>
 
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-59">copy</button>
-  <pre id="code-59">scene.view(.front)          <span class="c-cmt">// numpad views: front, back, top, bottom, right, left</span>
-scene.view(.all)            <span class="c-cmt">// frame everything</span>
-scene.view(.selected)       <span class="c-cmt">// frame the selection</span>
-scene.view(.camera)         <span class="c-cmt">// look through the scene camera, or back out</span>
-scene.view(.orthographic)   <span class="c-cmt">// toggle orthographic</span></pre>
+  <button class="copy" data-copy="#code-62">copy</button>
+  <pre id="code-62" class="lang-swift">scene.<span class="c-fn">view</span>(.<span class="c-case">front</span>)          <span class="c-cmt">// numpad views: front, back, top, bottom, right, left</span>
+scene.<span class="c-fn">view</span>(.<span class="c-case">all</span>)            <span class="c-cmt">// frame everything</span>
+scene.<span class="c-fn">view</span>(.<span class="c-case">selected</span>)       <span class="c-cmt">// frame the selection</span>
+scene.<span class="c-fn">view</span>(.<span class="c-case">camera</span>)         <span class="c-cmt">// look through the scene camera, or back out</span>
+scene.<span class="c-fn">view</span>(.<span class="c-case">orthographic</span>)   <span class="c-cmt">// toggle orthographic</span></pre>
 </div>
 
 <h2 id="drawing">How the viewport draws</h2>
 
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-60">copy</button>
-  <pre id="code-60">scene.shading = .rendered             <span class="c-cmt">// .wireframe, .solid, .material, .rendered</span>
-scene.feature(.depthOfField, <span class="c-kw">false</span>)
-scene.feature(.rayTracing)
-scene.sky(<span class="c-kw">false</span>)                      <span class="c-cmt">// hide the sky behind the scene</span>
-scene.sun(height: <span class="c-num">0.15</span>)               <span class="c-cmt">// 1 at noon, 0 at the horizon, -1 at night</span>
-scene.depthOfField(focus: scene[<span class="c-str">"/Props/Vase"</span>], fStop: <span class="c-num">1.4</span>)
-scene.depthOfFieldOff()</pre>
+  <button class="copy" data-copy="#code-63">copy</button>
+  <pre id="code-63" class="lang-swift">scene.<span class="c-prop">shading</span> <span class="c-op">=</span> .<span class="c-case">rendered</span>             <span class="c-cmt">// .wireframe, .solid, .material, .rendered</span>
+scene.<span class="c-fn">feature</span>(.<span class="c-case">depthOfField</span>, <span class="c-kw">false</span>)
+scene.<span class="c-fn">feature</span>(.<span class="c-case">rayTracing</span>)
+scene.<span class="c-fn">sky</span>(<span class="c-kw">false</span>)                      <span class="c-cmt">// hide the sky behind the scene</span>
+scene.<span class="c-fn">sun</span>(<span class="c-label">height</span>: <span class="c-num">0.15</span>)               <span class="c-cmt">// 1 at noon, 0 at the horizon, -1 at night</span>
+scene.<span class="c-fn">depthOfField</span>(<span class="c-label">focus</span>: scene[<span class="c-str">"/Props/Vase"</span>], <span class="c-label">fStop</span>: <span class="c-num">1.4</span>)
+scene.<span class="c-fn">depthOfFieldOff</span>()</pre>
 </div>
 
 <div class="tbl-wrap">
@@ -169,76 +168,24 @@ scene.depthOfFieldOff()</pre>
 
 <p>
   The <code>renderer</code> and <code>upscaler</code> ops pick the Hydra renderer and the upscaler the viewport uses, and
-  <code>sun</code> also takes the sun's angle and azimuth. See the <a href="/scripting/ops#viewport-and-rendering">op
+  <code>sun</code> also takes the sun's angle and azimuth. See the <a href="/docs/ops#viewport-and-rendering">op
   reference</a>.
-</p>
-
-<h2 id="tabs-and-editors">Tabs and editors</h2>
-
-<div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-61">copy</button>
-  <pre id="code-61"><span class="c-kw">try</span> <span class="c-arg">Kraken</span>.call(<span class="c-str">"tab"</span>, [<span class="c-str">"tab"</span>: <span class="c-str">"Animation"</span>])
-<span class="c-kw">try</span> <span class="c-arg">Kraken</span>.call(<span class="c-str">"editor"</span>, [<span class="c-str">"editor"</span>: <span class="c-str">"dopeSheet"</span>])</pre>
-</div>
-
-<div class="tbl-wrap">
-<table class="tbl">
-  <thead><tr><th>Op</th><th>Values</th></tr></thead>
-  <tbody>
-    <tr><td><code>tab</code></td><td><code>Layout</code>, <code>Assets</code>, <code>Modeling</code>, <code>Shading</code>, <code>Sculpting</code>, <code>Animation</code>, <code>Game</code></td></tr>
-    <tr><td><code>editor</code></td><td><code>ruler</code>, <code>dopeSheet</code>, <code>splines</code>, <code>console</code>, <code>script</code>, shown under the viewport with room made for it</td></tr>
-  </tbody>
-</table>
-</div>
-
-<h3 id="screen-places">Where things are on screen</h3>
-
-<p>
-  <code>ui.where</code> answers where parts of the interface are on screen, in points from the top left of the main
-  display, the same space mouse events use. It's how an outside tool can move the real pointer to a bone, a dope sheet key
-  or a slider, for example to record a walkthrough. See <a href="/scripting/ops#ui-where"><code>ui.where</code></a> and
-  the <a href="/scripting/examples#recording-a-walkthrough">walkthrough example</a>.
-</p>
-
-<h2 id="history-and-log">History and the log</h2>
-
-<div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-62">copy</button>
-  <pre id="code-62"><span class="c-arg">Kraken</span>.undo()
-<span class="c-arg">Kraken</span>.redo()
-
-<span class="c-kw">let</span> history = <span class="c-kw">try</span> <span class="c-arg">Kraken</span>.call(<span class="c-str">"history"</span>) <span class="c-kw">as</span>! [<span class="c-arg">String</span>: [<span class="c-arg">String</span>]]
-print(history[<span class="c-str">"done"</span>]!.prefix(<span class="c-num">5</span>))   <span class="c-cmt">// newest first: ["Transform", "Bind Material", ...]</span>
-
-<span class="c-kw">let</span> problems = <span class="c-kw">try</span> <span class="c-arg">Kraken</span>.call(<span class="c-str">"log"</span>, [<span class="c-str">"level"</span>: <span class="c-str">"warning"</span>, <span class="c-str">"count"</span>: <span class="c-num">20</span>]) <span class="c-kw">as</span>! [[<span class="c-arg">String</span>: <span class="c-arg">Any</span>]]
-<span class="c-kw">for</span> report <span class="c-kw">in</span> problems
-{
-  print(report[<span class="c-str">"level"</span>]!, report[<span class="c-str">"topic"</span>]!, report[<span class="c-str">"text"</span>]!)
-}</pre>
-</div>
-
-<p>
-  <code>history</code> waits until every queued edit has landed, then lists the action names on both sides of undo.
-  <code>log</code> returns the newest reports on Kraken's message bus, USD's own diagnostics included, optionally only
-  those at <code>warning</code> or <code>error</code>.
 </p>
 
 <h2 id="frame-timing">Frame timing</h2>
 
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-63">copy</button>
-  <pre id="code-63"><span class="c-kw">let</span> stats = scene.stats
-print(stats.fps, stats.milliseconds, stats.gpuMilliseconds)
+  <button class="copy" data-copy="#code-64">copy</button>
+  <pre id="code-64" class="lang-swift"><span class="c-kw">let</span> stats <span class="c-op">=</span> scene.<span class="c-prop">stats</span>
+<span class="c-fn">print</span>(stats.<span class="c-prop">fps</span>, stats.<span class="c-prop">milliseconds</span>, stats.<span class="c-prop">gpuMilliseconds</span>)
 
 <span class="c-cmt">// gpu time per render pass over the last second, longest first</span>
-<span class="c-kw">for</span> pass <span class="c-kw">in</span> scene.passTimes.prefix(<span class="c-num">5</span>)
+<span class="c-kw">for</span> pass <span class="c-kw">in</span> scene.<span class="c-prop">passTimes</span>.<span class="c-fn">prefix</span>(<span class="c-num">5</span>)
 {
-  print(pass.name, pass.milliseconds)
+  <span class="c-fn">print</span>(pass.<span class="c-prop">name</span>, pass.<span class="c-prop">milliseconds</span>)
 }
-scene.stopPassTiming()</pre>
+scene.<span class="c-fn">stopPassTiming</span>()</pre>
 </div>
 
 <p>
@@ -256,18 +203,76 @@ scene.stopPassTiming()</pre>
   <tbody>
     <tr><td><code>Kraken.version</code></td><td>The app's version.</td></tr>
     <tr><td><code>Kraken.status(_:)</code></td><td>Shows text in the status bar.</td></tr>
-    <tr><td><code>Kraken.undo()</code>, <code>Kraken.redo()</code></td><td>⌘Z and ⇧⌘Z.</td></tr>
+    <tr><td><code>Kraken.undo()</code>, <code>Kraken.redo()</code></td><td>Ctrl Z and Ctrl Shift Z, or ⌘Z and ⇧⌘Z on macOS.</td></tr>
     <tr><td><code>Kraken.pace</code></td><td>Seconds to wait after each edit, to watch a script build. Reads never wait.</td></tr>
     <tr><td><code>Kraken.arguments</code></td><td>The script's own arguments, from after <code>--</code>.</td></tr>
     <tr><td><code>Kraken.scriptPath</code></td><td>This script's file.</td></tr>
-    <tr><td><code>Kraken.call(_:_:)</code></td><td>Sends any <a href="/scripting/ops">op</a> and returns its result. Throws <code>KrakenError</code>.</td></tr>
   </tbody>
 </table>
 </div>
 
+<h2 id="tabs-and-editors">Tabs and editors</h2>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+  <button class="copy" data-copy="#code-65">copy</button>
+  <pre id="code-65" class="lang-swift"><span class="c-type">Kraken</span>.<span class="c-fn">open</span>(.<span class="c-case">animation</span>)
+<span class="c-type">Kraken</span>.<span class="c-fn">show</span>(.<span class="c-case">dopeSheet</span>)
+
+<span class="c-cmt">// the same, declaratively</span>
+<span class="c-type">Kraken</span>.<span class="c-fn">workspace</span>
+{
+  <span class="c-type">Tab</span>(.<span class="c-case">animation</span>)
+  <span class="c-type">Editor</span>(.<span class="c-case">dopeSheet</span>)
+}</pre>
+</div>
+
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Type</th><th>Values</th></tr></thead>
+  <tbody>
+    <tr><td><code>Kraken.Tab</code></td><td><code>.layout</code>, <code>.assets</code>, <code>.modeling</code>, <code>.shading</code>, <code>.sculpting</code>, <code>.animation</code>, <code>.game</code></td></tr>
+    <tr><td><code>Kraken.Editor</code></td><td><code>.ruler</code>, <code>.dopeSheet</code>, <code>.splines</code>, <code>.console</code>, <code>.script</code>, shown under the viewport with room made for it</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  <code>Kraken.workspace</code> runs the same steps as <a href="/docs/animation#steps"><code>scene.animate</code></a>, so
+  <code>Frames</code> and <code>Playhead</code> work in it too.
+</p>
+
+<h3 id="history-and-log">History and the log</h3>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+  <button class="copy" data-copy="#code-66">copy</button>
+  <pre id="code-66" class="lang-swift"><span class="c-type">Kraken</span>.<span class="c-fn">undo</span>()
+<span class="c-type">Kraken</span>.<span class="c-fn">redo</span>()
+
+<span class="c-fn">print</span>(<span class="c-type">Kraken</span>.<span class="c-prop">history</span>.<span class="c-prop">done</span>.<span class="c-fn">prefix</span>(<span class="c-num">5</span>))   <span class="c-cmt">// newest first: ["Transform", "Bind Material", ...]</span>
+
+<span class="c-kw">for</span> report <span class="c-kw">in</span> <span class="c-type">Kraken</span>.<span class="c-fn">log</span>(.<span class="c-case">warning</span>, <span class="c-label">last</span>: <span class="c-num">20</span>)
+{
+  <span class="c-fn">print</span>(report.<span class="c-prop">level</span>, report.<span class="c-prop">topic</span>, report.<span class="c-prop">text</span>)
+}</pre>
+</div>
+
+<p>
+  <code>Kraken.history</code> waits until every queued edit has landed, then lists the action names on both sides of
+  undo, <code>done</code> and <code>undone</code>. <code>Kraken.log</code> returns the newest reports on Kraken's message
+  bus, USD's own diagnostics included, optionally only those at <code>.warning</code> or <code>.error</code>. Each
+  <code>Report</code> has its <code>topic</code>, <code>level</code>, <code>text</code> and how many times it repeated.
+</p>
+
+<p>
+  Automated interface tests and screen recordings work the interface with the real pointer, using the
+  <a href="/docs/ops#testing-and-automation">testing and automation ops</a>.
+</p>
+
 <div class="docs-pager">
-  <a class="prev" href="/scripting/animation"><span>Previous</span>Animation and posing</a>
-  <a class="next" href="/scripting/game"><span>Next</span>Game scripting</a>
+  <a class="prev" href="/docs/animation"><span>Previous</span>Animation and posing</a>
+  <a class="next" href="/docs/game"><span>Next</span>Game scripting</a>
 </div>
 </article>
 </div>
@@ -285,7 +290,7 @@ scene.stopPassTiming()</pre>
         <h5>Project</h5>
         <a href="/akari">Rendering</a>
         <a href="/kraken">Workspace</a>
-        <a href="/scripting/">Scripting</a>
+        <a href="/docs/">Docs</a>
         <a href="/#quickstart">Quickstart</a>
         <a href="/#scenes">Scenes</a>
       </div>

@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The script socket · Kraken docs · Wabi Foundation</title>
+<meta name="description" content="Kraken&#x27;s script socket: launching with --script-socket, finding the socket, the JSON lines protocol, errors and security.">
+<link rel="icon" href="../assets/img/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="canonical" href="https://wabifoundation.com/docs/socket">
+<link rel="me" href="https://mastodon.social/@furbytm">
+<meta property="og:title" content="The script socket · Kraken docs">
+<meta property="og:description" content="Kraken&#x27;s script socket: launching with --script-socket, finding the socket, the JSON lines protocol, errors and security.">
+<meta property="og:image" content="https://wabifoundation.com/assets/img/akari-icon.png">
+<meta name="theme-color" content="#08080b">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  try { var t = localStorage.getItem("wabi-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+</script>
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grid-veil" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Wabi Foundation">
+      <svg class="orca" viewBox="0.17 0.19 32.95 49.61" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="m4.87,33.98S1.37,31.13.3,24.1c-.31-2.73.01-5.38,1.02-7.94,1.15-2.93,2.99-5.33,5.51-7.22.5-.38,1.05-.69,1.46-1.18.6-.71.79-1.52.68-2.42-.09-.68-.33-1.3-.59-1.92-.16-.39-.34-.77-.39-1.19-.1-.79.33-1.48,1.07-1.77.78-.31,1.59-.3,2.4-.17,1.26.21,2.48.59,3.67,1.04,2.19.81,4.27,1.85,6.25,3.09,2.3,1.44,4.41,3.11,6.27,5.1,1.34,1.44,2.51,3,3.44,4.73,1.81,3.37,2.41,6.95,1.76,10.73-.23,1.32-.62,2.58-1.3,3.74-1.22,2.09-3.05,3.12-5.46,3.16-1.32.02-2.55-.3-3.75-.81-1.13-.48-2.21-1.05-3.26-1.67-1.17-.69-9.85-6.99-12.05-7.47-1.8.32-3.36.8-4.12,2.47-3.46,3.39,1.97,9.55,1.97,9.55h0Zm17.95-8.31c0-.82-.98-1.62-1.82-1.49-.66.11-.99.67-.76,1.3.23.63.88,1.1,1.55,1.11.59.01,1.03-.38,1.03-.92h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m21.49,33.4c.27-.15-7.4,8.63-16.65.59-2.3-2-6.77-12.09.52-12.29,4.64-.13,11.83,6.48,11.83,6.48-2.9-1.96-8.72-5.94-12.24-2.8-4.78,4.27,2.44,15.66,16.53,8.02h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m14.91,35.81c1.07-.31,2.07-.81,3.09-1.24,1.07-.46,2.15-.9,3.3-1.14.71-.15,1.49-.14,1.99.01-.56.82-1.03,1.68-1.56,2.52-.21.34-.46.66-.73.95-1.19,1.26-2.65,1.79-4.28,1.81-.41,0-.83,0-1.32,0,.73.15,1.38.31,2.01.55,1.59.6,2.53,1.76,2.92,3.38.42,1.77.69,3.57,1.15,5.34.14.55.27,1.1.46,1.63.05.13.05.18-.12.16-1.76-.24-3.47-.66-5.02-1.56-1.39-.8-2.48-1.92-3.33-3.28-.8-1.27-1.36-2.65-1.97-4.01-.32-.71-.53-1.29-.95-1.92-.45-.68-1.06-1.25-1.75-1.7-2.84-1.82-4.47-3.89-4.52-3.94,0,0,2.96,3.58,8.5,3.04.73-.15,1.46-.3,2.15-.6h0Z" fill="currentColor" stroke-width="0"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".4" d="m22.82,25.67c0,.54-.44.93-1.03.92-.67-.01-1.32-.48-1.55-1.11s.1-1.19.76-1.3c.84-.14,1.83.67,1.82,1.49h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".28" d="m30.62,9.58s-.06-.02-.06-.06v-1.16s.02-.06.06-.06h.6c.27,0,.35.12.35.3v.08c0,.1-.03.17-.1.2.13.01.22.11.22.26v.38s-.02.06-.06.06h-.28s-.06-.02-.06-.06v-.27c0-.05-.02-.08-.07-.08h-.25v.35s-.02.06-.06.06h-.28Zm.34-.74h.13c.06,0,.08-.04.08-.08v-.06s-.02-.08-.08-.08h-.13v.23Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".28" d="m31.12,10.36c-.78,0-1.42-.64-1.42-1.42s.64-1.42,1.42-1.42,1.42.64,1.42,1.42-.64,1.42-1.42,1.42Zm0-2.51c-.6,0-1.09.49-1.09,1.09s.49,1.09,1.09,1.09,1.09-.49,1.09-1.09-.49-1.09-1.09-1.09Z" fill="currentColor"/></svg>
+    </a>
+    <nav class="main">
+      <a href="/akari">Rendering</a>
+      <a href="/kraken">Workspace</a>
+      <a href="/docs/" class="active">Docs</a>
+      <a href="/#quickstart">Quickstart</a>
+      <a href="/credits">Credits</a>
+      <a href="https://github.com/wabiverse/Akari">GitHub</a>
+    </nav>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle color theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<div class="wrap docs">
+<nav class="docs-nav" aria-label="Docs">
+  <h5>Start</h5>
+  <a href="/docs/">Overview</a>
+  <a href="/docs/hello-world">Hello world</a>
+  <a href="/docs/running">Running scripts</a>
+  <h5>Swift API</h5>
+  <a href="/docs/scene">Scenes and prims</a>
+  <a href="/docs/declarative">Declarative USD</a>
+  <a href="/docs/modeling">Modeling</a>
+  <a href="/docs/animation">Animation and posing</a>
+  <a href="/docs/app">Viewport and app</a>
+  <h5>Games</h5>
+  <a href="/docs/game">Game scripting</a>
+  <h5>Learn</h5>
+  <a href="/docs/examples">Examples</a>
+  <h5>Low level</h5>
+  <a href="/docs/socket" class="active" aria-current="page">The script socket</a>
+  <div class="sub">
+    <a href="#opening-the-socket">Opening the socket</a>
+    <a href="#the-protocol">The protocol</a>
+    <a href="#security">Security</a>
+    <a href="#from-the-shell">From the shell</a>
+    <a href="#from-swift">From your own Swift tool</a>
+    <a href="#from-a-script">Ops from a script</a>
+    <a href="#what-people-use-it-for">What people use it for</a>
+  </div>
+  <a href="/docs/ops">Op reference</a>
+</nav>
+
+<article class="prose">
+<span class="eyebrow"><span class="dot"></span> Low level</span>
+<h1>The script socket</h1>
+<p class="lede">
+  The Swift API talks to Kraken over a Unix socket, one JSON object per line. Other programs can use the same socket, for interface tests, pipelines and screen recordings.
+</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> shell</div>
+  <button class="copy" data-copy="#code-83">copy</button>
+  <pre id="code-83" class="lang-shell"><span class="c-cmt"># start kraken with the socket open to your own tools</span>
+<span class="c-fn">Kraken</span> <span class="c-case">--usd</span> Scenes/Kitchen.usda <span class="c-case">--script-socket</span>
+
+<span class="c-cmt"># then, from another terminal</span>
+<span class="c-fn">echo</span> <span class="c-str">'{"id":1,"op":"stats"}'</span> <span class="c-op">|</span> <span class="c-fn">nc</span> <span class="c-case">-U</span> <span class="c-case">-w</span> <span class="c-num">1</span> <span class="c-str">"</span><span class="c-prop">${TMPDIR:-/tmp}</span><span class="c-str">"</span>/kraken-*.sock
+<span class="c-cmt"># {"id":1,"ok":true,"result":{"fps":59.8,"ms":16.7,"gpu":9.2,"scale":1,"detail":1,"probesBaking":false}}</span></pre>
+</div>
+
+<h2 id="opening-the-socket">Opening the socket</h2>
+
+<p>Kraken opens its socket in either of two cases:</p>
+
+<ul>
+  <li><b>At launch, with <code>--script-socket</code>.</b> Any process running as your user can connect. Kraken prints a warning with the socket's path so you know it's open.</li>
+  <li><b>The first time a script or the Swift console runs.</b> Only processes Kraken started, and their children, can connect. This is how scripts reach the app, and it keeps other programs out.</li>
+</ul>
+
+<p>The socket is a file in your user's temporary folder, named for Kraken's process id:</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> shell</div>
+  <button class="copy" data-copy="#code-84">copy</button>
+  <pre id="code-84" class="lang-shell"><span class="c-str">"</span><span class="c-prop">${TMPDIR:-/tmp}</span><span class="c-str">"</span>/kraken-<span class="c-attr">&lt;pid&gt;</span>.sock</pre>
+</div>
+
+<p>
+  That's <code>$TMPDIR</code> on macOS, <code>$TMPDIR</code> or <code>/tmp</code> on Linux, and <code>%TEMP%</code>
+  on Windows. To find it, list the folder for <code>kraken-*.sock</code>,
+  or ask a connected Kraken with the <code>hello</code> op, which answers with its version, socket path and open scene.
+</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> shell</div>
+  <button class="copy" data-copy="#code-85">copy</button>
+  <pre id="code-85" class="lang-shell"><span class="c-fn">ls</span> <span class="c-str">"</span><span class="c-prop">${TMPDIR:-/tmp}</span><span class="c-str">"</span> <span class="c-op">|</span> <span class="c-fn">grep</span> <span class="c-str">'^kraken-.*\.sock$'</span></pre>
+</div>
+
+<h2 id="the-protocol">The protocol</h2>
+
+<h3 id="requests">Requests</h3>
+
+<p>Each request is one JSON object on one line, ending in a newline:</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> json</div>
+  <button class="copy" data-copy="#code-86">copy</button>
+  <pre id="code-86">{<span class="c-arg">"id"</span>: <span class="c-num">7</span>, <span class="c-arg">"op"</span>: <span class="c-str">"transform"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/Props/Crate"</span>, <span class="c-arg">"location"</span>: [<span class="c-num">1</span>, <span class="c-num">0</span>, <span class="c-num">0</span>]}}</pre>
+</div>
+
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Field</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>op</code></td><td>Required. The name of the <a href="/docs/ops">op</a>.</td></tr>
+    <tr><td><code>args</code></td><td>An object with the op's arguments. Leave it out for an op that takes none.</td></tr>
+    <tr><td><code>id</code></td><td>Any JSON value. It's sent back unchanged in the reply, so you can match them up.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="replies">Replies</h3>
+
+<p>Every request gets exactly one reply line, in the order the requests were sent:</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> json lines</div>
+  <button class="copy" data-copy="#code-87">copy</button>
+  <pre id="code-87">{<span class="c-arg">"id"</span>: <span class="c-num">7</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/Props/Crate"</span>, <span class="c-arg">"type"</span>: <span class="c-str">"Mesh"</span>, <span class="c-arg">"location"</span>: [<span class="c-num">1</span>, <span class="c-num">0</span>, <span class="c-num">0</span>], <span class="c-arg">"rotation"</span>: [<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">0</span>], <span class="c-arg">"scale"</span>: [<span class="c-num">1</span>, <span class="c-num">1</span>, <span class="c-num">1</span>], <span class="c-arg">"material"</span>: <span class="c-str">""</span>, <span class="c-arg">"children"</span>: []}}
+{<span class="c-arg">"id"</span>: <span class="c-num">8</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">false</span>, <span class="c-arg">"error"</span>: <span class="c-str">"/Props/Nope isn't on the stage"</span>}</pre>
+</div>
+
+<p>
+  <code>ok</code> says whether the op worked. On success, <code>result</code> holds what it returns, which may be an
+  object, a list, a string, a number or <code>true</code>. On failure, <code>error</code> says why in a sentence. A line
+  that isn't JSON, or has no <code>op</code>, fails the same way, with <code>id</code> set to <code>null</code> when it
+  couldn't be read.
+</p>
+
+<h3 id="ordering">Ordering and timing</h3>
+
+<ul>
+  <li><b>One at a time per connection.</b> Kraken reads a line, carries the op out on the main thread, writes the reply, then reads the next line. You can send many lines at once and the replies come back in the same order.</li>
+  <li><b>Replies wait for the edit.</b> An edit answers once it has landed on the stage, usually after a few trips through the render queue, so the next request always sees it. Ops that wait on something, such as <code>open</code>, <code>save</code>, a <code>timeline</code> seek or <code>pose.between</code>, answer when it's done.</li>
+  <li><b>Several connections</b> can be open at once, each with its own thread. Their ops still run one at a time on the main thread.</li>
+  <li><b>Size.</b> A request can be up to 256 MiB, enough for large <code>mesh.write</code> payloads.</li>
+  <li><b>Numbers.</b> JSON has no NaN or infinity, so a value that isn't finite comes back as <code>null</code>.</li>
+</ul>
+
+<h3 id="units">Units</h3>
+
+<p>
+  The socket uses the same units as the Swift API: meters for locations and sizes, whatever the stage's
+  <code>metersPerUnit</code>, and degrees for angles. The exceptions are noted on each op: game ops and sculpt strokes
+  use stage units, and <code>mesh.data</code> and <code>mesh.write</code> use the mesh's own space.
+</p>
+
+<h2 id="security">Security</h2>
+
+<ul>
+  <li>The socket file is created with mode <code>0600</code>, and Kraken checks every peer's user id. Only your own user can connect.</li>
+  <li>Without <code>--script-socket</code>, Kraken also checks the connecting process's parents and turns away anything it didn't start, logging that it did.</li>
+  <li>The socket can do anything a script can, including saving over files with <code>save</code>. Only pass <code>--script-socket</code> when you mean to drive Kraken from outside.</li>
+</ul>
+
+<h2 id="from-the-shell">From the shell</h2>
+
+<p>For a quick look, <code>nc</code> is enough. Type requests and read replies interactively:</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> shell</div>
+  <button class="copy" data-copy="#code-88">copy</button>
+  <pre id="code-88" class="lang-shell"><span class="c-fn">nc</span> <span class="c-case">-U</span> <span class="c-str">"</span><span class="c-prop">${TMPDIR:-/tmp}</span><span class="c-str">"</span>/kraken-12345.sock
+{<span class="c-prop">"op"</span>:<span class="c-str">"hello"</span>}
+{<span class="c-prop">"id"</span>:<span class="c-kw">null</span>,<span class="c-prop">"ok"</span>:<span class="c-kw">true</span>,<span class="c-prop">"result"</span>:{<span class="c-prop">"version"</span>:<span class="c-str">"0.0.9"</span>,<span class="c-prop">"socket"</span>:<span class="c-str">"…/kraken-12345.sock"</span>,<span class="c-prop">"scene"</span>:<span class="c-str">"/home/you/Scenes/Kitchen.usda"</span>}}
+{<span class="c-prop">"op"</span>:<span class="c-str">"prims"</span>,<span class="c-prop">"args"</span>:{<span class="c-prop">"root"</span>:<span class="c-str">"/Kitchen"</span>}}
+{<span class="c-prop">"id"</span>:<span class="c-kw">null</span>,<span class="c-prop">"ok"</span>:<span class="c-kw">true</span>,<span class="c-prop">"result"</span>:[{<span class="c-prop">"path"</span>:<span class="c-str">"/Kitchen/Table"</span>,<span class="c-prop">"type"</span>:<span class="c-str">"Xform"</span>},{<span class="c-prop">"path"</span>:<span class="c-str">"/Kitchen/Table/Top"</span>,<span class="c-prop">"type"</span>:<span class="c-str">"Mesh"</span>}]}</pre>
+</div>
+
+<p>Or wrap it in a small function and use <code>jq</code> to read results:</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> shell</div>
+  <button class="copy" data-copy="#code-89">copy</button>
+  <pre id="code-89" class="lang-shell"><span class="c-cmt"># sends one op to the newest kraken and prints the result</span>
+<span class="c-fn">kraken</span>() {
+  <span class="c-kw">local</span> <span class="c-prop">sock</span><span class="c-op">=</span><span class="c-op">$(</span><span class="c-fn">ls</span> <span class="c-case">-t</span> <span class="c-str">"</span><span class="c-prop">${TMPDIR:-/tmp}</span><span class="c-str">"</span>/kraken-*.sock <span class="c-op">|</span> <span class="c-fn">head</span> <span class="c-case">-1</span><span class="c-op">)</span>
+  <span class="c-kw">local</span> <span class="c-prop">args</span><span class="c-op">=</span><span class="c-prop">${2:-'{}'}</span>
+  <span class="c-fn">printf</span> <span class="c-str">'{"op":"%s","args":%s}\n'</span> <span class="c-str">"</span><span class="c-prop">$1</span><span class="c-str">"</span> <span class="c-str">"</span><span class="c-prop">$args</span><span class="c-str">"</span> <span class="c-op">|</span> <span class="c-fn">nc</span> <span class="c-case">-U</span> <span class="c-case">-w</span> <span class="c-num">1</span> <span class="c-str">"</span><span class="c-prop">$sock</span><span class="c-str">"</span> <span class="c-op">|</span> <span class="c-fn">jq</span> <span class="c-str">'.result'</span>
+}
+
+<span class="c-fn">kraken</span> stats
+<span class="c-fn">kraken</span> timeline <span class="c-str">'{"frame":48}'</span>
+<span class="c-fn">kraken</span> view <span class="c-str">'{"view":"selected"}'</span></pre>
+</div>
+
+<h2 id="from-swift">From your own Swift tool</h2>
+
+<p>
+  A tool outside Kraken doesn't need the <code>Kraken</code> module. A socket, a JSON encoder and a loop that reads up to
+  the next newline is the whole client:
+</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> KrakenSocket.swift</div>
+  <button class="copy" data-copy="#code-90">copy</button>
+  <pre id="code-90" class="lang-swift"><span class="c-kw">import</span> <span class="c-type">Foundation</span>
+
+<span class="c-cmt">/// talks to a running kraken over its script socket with json lines</span>
+<span class="c-kw">final</span> <span class="c-kw">class</span> <span class="c-type">KrakenSocket</span>
+{
+  <span class="c-kw">private</span> <span class="c-kw">let</span> handle: <span class="c-type">Int32</span>
+  <span class="c-kw">private</span> <span class="c-kw">var</span> pending <span class="c-op">=</span> <span class="c-type">Data</span>()
+  <span class="c-kw">private</span> <span class="c-kw">var</span> next <span class="c-op">=</span> <span class="c-num">0</span>
+
+  <span class="c-kw">init</span><span class="c-op">?</span>(<span class="c-label">path</span>: <span class="c-type">String</span>)
+  {
+    handle <span class="c-op">=</span> <span class="c-fn">socket</span>(<span class="c-type">AF_UNIX</span>, <span class="c-type">SOCK_STREAM</span>, <span class="c-num">0</span>)
+    <span class="c-kw">var</span> address <span class="c-op">=</span> <span class="c-fn">sockaddr_un</span>()
+    address.<span class="c-prop">sun_family</span> <span class="c-op">=</span> <span class="c-fn">sa_family_t</span>(<span class="c-type">AF_UNIX</span>)
+    <span class="c-kw">let</span> bytes <span class="c-op">=</span> <span class="c-type">Array</span>(path.<span class="c-prop">utf8CString</span>)
+    <span class="c-fn">withUnsafeMutableBytes</span>(<span class="c-label">of</span>: <span class="c-op">&amp;</span>address.<span class="c-prop">sun_path</span>) { <span class="c-prop">$0</span>.<span class="c-fn">copyBytes</span>(<span class="c-label">from</span>: bytes.<span class="c-fn">prefix</span>(<span class="c-prop">$0</span>.<span class="c-prop">count</span>).<span class="c-fn">map</span> { <span class="c-type">UInt8</span>(<span class="c-label">bitPattern</span>: <span class="c-prop">$0</span>) }) }
+    <span class="c-kw">let</span> connected <span class="c-op">=</span> <span class="c-fn">withUnsafePointer</span>(<span class="c-label">to</span>: <span class="c-op">&amp;</span>address)
+    {
+      <span class="c-prop">$0</span>.<span class="c-fn">withMemoryRebound</span>(<span class="c-label">to</span>: sockaddr.<span class="c-prop">self</span>, <span class="c-label">capacity</span>: <span class="c-num">1</span>) { <span class="c-fn">connect</span>(handle, <span class="c-prop">$0</span>, <span class="c-fn">socklen_t</span>(<span class="c-type">MemoryLayout</span>&lt;sockaddr_un&gt;.<span class="c-case">size</span>)) }
+    }
+    <span class="c-kw">if</span> connected <span class="c-op">!=</span> <span class="c-num">0</span>
+    {
+      <span class="c-fn">close</span>(handle)
+      <span class="c-kw">return</span> <span class="c-kw">nil</span>
+    }
+  }
+
+  <span class="c-kw">deinit</span>
+  {
+    <span class="c-fn">close</span>(handle)
+  }
+
+  <span class="c-kw">struct</span> <span class="c-type">Failure</span>: <span class="c-type">Error</span>
+  {
+    <span class="c-kw">var</span> message: <span class="c-type">String</span>
+  }
+
+  <span class="c-cmt">/// sends one op and waits for its reply</span>
+  <span class="c-attr">@discardableResult</span>
+  <span class="c-kw">func</span> <span class="c-fn">call</span>(<span class="c-kw">_</span> <span class="c-label">op</span>: <span class="c-type">String</span>, <span class="c-kw">_</span> <span class="c-label">args</span>: [<span class="c-type">String</span>: <span class="c-type">Any</span>] <span class="c-op">=</span> [:]) <span class="c-kw">throws</span> <span class="c-op">-&gt;</span> <span class="c-type">Any</span><span class="c-op">?</span>
+  {
+    next <span class="c-op">+=</span> <span class="c-num">1</span>
+    <span class="c-kw">var</span> line <span class="c-op">=</span> <span class="c-kw">try</span> <span class="c-type">JSONSerialization</span>.<span class="c-fn">data</span>(<span class="c-label">withJSONObject</span>: [<span class="c-str">"id"</span>: next, <span class="c-str">"op"</span>: op, <span class="c-str">"args"</span>: args])
+    line.<span class="c-fn">append</span>(<span class="c-num">0x0A</span>)
+    <span class="c-kw">_</span> <span class="c-op">=</span> line.<span class="c-fn">withUnsafeBytes</span> { <span class="c-fn">write</span>(handle, <span class="c-prop">$0</span>.<span class="c-prop">baseAddress</span>, <span class="c-prop">$0</span>.<span class="c-prop">count</span>) }
+
+    <span class="c-kw">while</span> <span class="c-kw">true</span>
+    {
+      <span class="c-kw">if</span> <span class="c-kw">let</span> end <span class="c-op">=</span> pending.<span class="c-fn">firstIndex</span>(<span class="c-label">of</span>: <span class="c-num">0x0A</span>)
+      {
+        <span class="c-kw">let</span> reply <span class="c-op">=</span> <span class="c-kw">try</span> <span class="c-type">JSONSerialization</span>.<span class="c-fn">jsonObject</span>(<span class="c-label">with</span>: pending[pending.<span class="c-prop">startIndex</span> <span class="c-op">..&lt;</span> end]) <span class="c-kw">as</span><span class="c-op">?</span> [<span class="c-type">String</span>: <span class="c-type">Any</span>] <span class="c-op">??</span> [:]
+        pending.<span class="c-fn">removeSubrange</span>(pending.<span class="c-prop">startIndex</span> <span class="c-op">...</span> end)
+        <span class="c-kw">guard</span> reply[<span class="c-str">"ok"</span>] <span class="c-kw">as</span><span class="c-op">?</span> <span class="c-type">Bool</span> <span class="c-op">==</span> <span class="c-kw">true</span> <span class="c-kw">else</span> { <span class="c-kw">throw</span> <span class="c-type">Failure</span>(<span class="c-label">message</span>: reply[<span class="c-str">"error"</span>] <span class="c-kw">as</span><span class="c-op">?</span> <span class="c-type">String</span> <span class="c-op">??</span> <span class="c-str">"failed"</span>) }
+        <span class="c-kw">return</span> reply[<span class="c-str">"result"</span>]
+      }
+
+      <span class="c-kw">var</span> buffer <span class="c-op">=</span> [<span class="c-type">UInt8</span>](<span class="c-label">repeating</span>: <span class="c-num">0</span>, <span class="c-label">count</span>: <span class="c-num">65536</span>)
+      <span class="c-kw">let</span> count <span class="c-op">=</span> <span class="c-fn">read</span>(handle, <span class="c-op">&amp;</span>buffer, buffer.<span class="c-prop">count</span>)
+      <span class="c-kw">guard</span> count <span class="c-op">&gt;</span> <span class="c-num">0</span> <span class="c-kw">else</span> { <span class="c-kw">throw</span> <span class="c-type">Failure</span>(<span class="c-label">message</span>: <span class="c-str">"kraken hung up"</span>) }
+      pending.<span class="c-fn">append</span>(<span class="c-label">contentsOf</span>: buffer[<span class="c-num">0</span> <span class="c-op">..&lt;</span> count])
+    }
+  }
+
+  <span class="c-cmt">/// the socket of the newest kraken running with --script-socket</span>
+  <span class="c-kw">static</span> <span class="c-kw">func</span> <span class="c-fn">newest</span>() <span class="c-op">-&gt;</span> <span class="c-type">KrakenSocket</span><span class="c-op">?</span>
+  {
+    <span class="c-kw">let</span> folder <span class="c-op">=</span> <span class="c-type">URL</span>(<span class="c-label">fileURLWithPath</span>: <span class="c-type">NSTemporaryDirectory</span>())
+    <span class="c-kw">let</span> keys: [<span class="c-type">URLResourceKey</span>] <span class="c-op">=</span> [.<span class="c-case">contentModificationDateKey</span>]
+    <span class="c-kw">let</span> files <span class="c-op">=</span> (<span class="c-kw">try</span><span class="c-op">?</span> <span class="c-type">FileManager</span>.<span class="c-prop">default</span>.<span class="c-fn">contentsOfDirectory</span>(<span class="c-label">at</span>: folder, <span class="c-label">includingPropertiesForKeys</span>: keys)) <span class="c-op">??</span> []
+    <span class="c-kw">let</span> sockets <span class="c-op">=</span> files.<span class="c-fn">filter</span> { <span class="c-prop">$0</span>.<span class="c-prop">lastPathComponent</span>.<span class="c-fn">hasPrefix</span>(<span class="c-str">"kraken-"</span>) <span class="c-op">&amp;&amp;</span> <span class="c-prop">$0</span>.<span class="c-prop">pathExtension</span> <span class="c-op">==</span> <span class="c-str">"sock"</span> }
+      .<span class="c-fn">sorted</span>
+      {
+        <span class="c-kw">let</span> a <span class="c-op">=</span> (<span class="c-kw">try</span><span class="c-op">?</span> <span class="c-prop">$0</span>.<span class="c-fn">resourceValues</span>(<span class="c-label">forKeys</span>: <span class="c-type">Set</span>(keys)).<span class="c-prop">contentModificationDate</span>) <span class="c-op">??</span> .<span class="c-case">distantPast</span>
+        <span class="c-kw">let</span> b <span class="c-op">=</span> (<span class="c-kw">try</span><span class="c-op">?</span> <span class="c-prop">$1</span>.<span class="c-fn">resourceValues</span>(<span class="c-label">forKeys</span>: <span class="c-type">Set</span>(keys)).<span class="c-prop">contentModificationDate</span>) <span class="c-op">??</span> .<span class="c-case">distantPast</span>
+        <span class="c-kw">return</span> a <span class="c-op">&gt;</span> b
+      }
+
+    <span class="c-kw">for</span> file <span class="c-kw">in</span> sockets
+    {
+      <span class="c-kw">if</span> <span class="c-kw">let</span> socket <span class="c-op">=</span> <span class="c-type">KrakenSocket</span>(<span class="c-label">path</span>: file.<span class="c-prop">path</span>), (<span class="c-kw">try</span><span class="c-op">?</span> socket.<span class="c-fn">call</span>(<span class="c-str">"hello"</span>)) <span class="c-op">!=</span> <span class="c-kw">nil</span> { <span class="c-kw">return</span> socket }
+    }
+    <span class="c-kw">return</span> <span class="c-kw">nil</span>
+  }
+}</pre>
+</div>
+
+<p>With that, a tool reads like a script:</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+  <button class="copy" data-copy="#code-91">copy</button>
+  <pre id="code-91" class="lang-swift"><span class="c-kw">guard</span> <span class="c-kw">let</span> kraken <span class="c-op">=</span> <span class="c-type">KrakenSocket</span>.<span class="c-fn">newest</span>() <span class="c-kw">else</span> { <span class="c-fn">fatalError</span>(<span class="c-str">"start kraken with --script-socket"</span>) }
+
+<span class="c-kw">try</span> kraken.<span class="c-fn">call</span>(<span class="c-str">"open"</span>, [<span class="c-str">"path"</span>: <span class="c-str">"/home/you/Scenes/Kitchen.usda"</span>])
+<span class="c-kw">try</span> kraken.<span class="c-fn">call</span>(<span class="c-str">"shading"</span>, [<span class="c-str">"mode"</span>: <span class="c-str">"rendered"</span>])
+<span class="c-kw">let</span> stats <span class="c-op">=</span> <span class="c-kw">try</span> kraken.<span class="c-fn">call</span>(<span class="c-str">"stats"</span>) <span class="c-kw">as</span><span class="c-op">?</span> [<span class="c-type">String</span>: <span class="c-type">Any</span>]
+<span class="c-fn">print</span>(<span class="c-str">"fps"</span>, stats<span class="c-op">?</span>[<span class="c-str">"fps"</span>] <span class="c-op">??</span> <span class="c-num">0</span>)</pre>
+</div>
+
+<h2 id="from-a-script">Ops from a script</h2>
+
+<p>
+  Inside a Kraken script or the Swift console, use the Swift API. For the few parts of the app it doesn't cover, such
+  as the timeline, posing, tabs and editors, <code>Kraken.call</code> sends an op by name over the same socket, with its
+  arguments as a dictionary, and returns the result untyped. It throws a <code>KrakenError</code> when the op fails,
+  so a script can handle the failure itself instead of ending.
+</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+  <button class="copy" data-copy="#code-92">copy</button>
+  <pre id="code-92" class="lang-swift"><span class="c-kw">do</span>
+{
+  <span class="c-kw">try</span> <span class="c-type">Kraken</span>.<span class="c-fn">call</span>(<span class="c-str">"timeline"</span>, [<span class="c-str">"start"</span>: <span class="c-num">1</span>, <span class="c-str">"end"</span>: <span class="c-num">96</span>, <span class="c-str">"fps"</span>: <span class="c-num">24</span>])
+
+  <span class="c-kw">let</span> history <span class="c-op">=</span> <span class="c-kw">try</span> <span class="c-type">Kraken</span>.<span class="c-fn">call</span>(<span class="c-str">"history"</span>) <span class="c-kw">as</span><span class="c-op">?</span> [<span class="c-type">String</span>: [<span class="c-type">String</span>]]
+  <span class="c-fn">print</span>(history<span class="c-op">?</span>[<span class="c-str">"done"</span>]<span class="c-op">?</span>.<span class="c-fn">prefix</span>(<span class="c-num">5</span>) <span class="c-op">??</span> [])
+}
+<span class="c-kw">catch</span> <span class="c-kw">let</span> error <span class="c-kw">as</span> <span class="c-type">KrakenError</span>
+{
+  <span class="c-fn">print</span>(<span class="c-str">"</span><span class="c-interp">\(</span>error.<span class="c-prop">operation</span><span class="c-interp">)</span><span class="c-str"> failed: </span><span class="c-interp">\(</span>error.<span class="c-prop">message</span><span class="c-interp">)</span><span class="c-str">"</span>)
+}</pre>
+</div>
+
+<p>
+  The protocol is small enough to speak from any language that can open a Unix socket and read and write lines of JSON.
+  Follow <code>KrakenSocket.swift</code> above: connect, send one request per line, read one reply per line.
+</p>
+
+<h2 id="what-people-use-it-for">What people use it for</h2>
+
+<div class="cards c2">
+  <div class="card">
+    <h3>Interface tests</h3>
+    <p>Read where the interface is with the <a href="/docs/ops#testing-and-automation">testing and automation ops</a> and work it with the real pointer and keyboard.</p>
+  </div>
+  <div class="card">
+    <h3>Screen recordings</h3>
+    <p>Move the real pointer to bones, keys and sliders, so a recording shows the interface being used by hand. <a href="/docs/examples#recording-a-walkthrough">Example</a>.</p>
+  </div>
+  <div class="card">
+    <h3>Pipelines</h3>
+    <p>Drive a Kraken that's already open from a build system or another app, without starting a script inside it.</p>
+  </div>
+  <div class="card">
+    <h3>Other languages</h3>
+    <p>Write a client in whatever a studio's tools are written in. Every op and its replies are in the <a href="/docs/ops">op reference</a>.</p>
+  </div>
+</div>
+
+<div class="docs-pager">
+  <a class="prev" href="/docs/examples"><span>Previous</span>Examples</a>
+  <a class="next" href="/docs/ops"><span>Next</span>Op reference</a>
+</div>
+</article>
+</div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-mark"><svg class="orca" viewBox="0.17 0.19 32.95 49.61" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="m4.87,33.98S1.37,31.13.3,24.1c-.31-2.73.01-5.38,1.02-7.94,1.15-2.93,2.99-5.33,5.51-7.22.5-.38,1.05-.69,1.46-1.18.6-.71.79-1.52.68-2.42-.09-.68-.33-1.3-.59-1.92-.16-.39-.34-.77-.39-1.19-.1-.79.33-1.48,1.07-1.77.78-.31,1.59-.3,2.4-.17,1.26.21,2.48.59,3.67,1.04,2.19.81,4.27,1.85,6.25,3.09,2.3,1.44,4.41,3.11,6.27,5.1,1.34,1.44,2.51,3,3.44,4.73,1.81,3.37,2.41,6.95,1.76,10.73-.23,1.32-.62,2.58-1.3,3.74-1.22,2.09-3.05,3.12-5.46,3.16-1.32.02-2.55-.3-3.75-.81-1.13-.48-2.21-1.05-3.26-1.67-1.17-.69-9.85-6.99-12.05-7.47-1.8.32-3.36.8-4.12,2.47-3.46,3.39,1.97,9.55,1.97,9.55h0Zm17.95-8.31c0-.82-.98-1.62-1.82-1.49-.66.11-.99.67-.76,1.3.23.63.88,1.1,1.55,1.11.59.01,1.03-.38,1.03-.92h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m21.49,33.4c.27-.15-7.4,8.63-16.65.59-2.3-2-6.77-12.09.52-12.29,4.64-.13,11.83,6.48,11.83,6.48-2.9-1.96-8.72-5.94-12.24-2.8-4.78,4.27,2.44,15.66,16.53,8.02h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m14.91,35.81c1.07-.31,2.07-.81,3.09-1.24,1.07-.46,2.15-.9,3.3-1.14.71-.15,1.49-.14,1.99.01-.56.82-1.03,1.68-1.56,2.52-.21.34-.46.66-.73.95-1.19,1.26-2.65,1.79-4.28,1.81-.41,0-.83,0-1.32,0,.73.15,1.38.31,2.01.55,1.59.6,2.53,1.76,2.92,3.38.42,1.77.69,3.57,1.15,5.34.14.55.27,1.1.46,1.63.05.13.05.18-.12.16-1.76-.24-3.47-.66-5.02-1.56-1.39-.8-2.48-1.92-3.33-3.28-.8-1.27-1.36-2.65-1.97-4.01-.32-.71-.53-1.29-.95-1.92-.45-.68-1.06-1.25-1.75-1.7-2.84-1.82-4.47-3.89-4.52-3.94,0,0,2.96,3.58,8.5,3.04.73-.15,1.46-.3,2.15-.6h0Z" fill="currentColor" stroke-width="0"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".4" d="m22.82,25.67c0,.54-.44.93-1.03.92-.67-.01-1.32-.48-1.55-1.11s.1-1.19.76-1.3c.84-.14,1.83.67,1.82,1.49h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".28" d="m30.62,9.58s-.06-.02-.06-.06v-1.16s.02-.06.06-.06h.6c.27,0,.35.12.35.3v.08c0,.1-.03.17-.1.2.13.01.22.11.22.26v.38s-.02.06-.06.06h-.28s-.06-.02-.06-.06v-.27c0-.05-.02-.08-.07-.08h-.25v.35s-.02.06-.06.06h-.28Zm.34-.74h.13c.06,0,.08-.04.08-.08v-.06s-.02-.08-.08-.08h-.13v.23Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".28" d="m31.12,10.36c-.78,0-1.42-.64-1.42-1.42s.64-1.42,1.42-1.42,1.42.64,1.42,1.42-.64,1.42-1.42,1.42Zm0-2.51c-.6,0-1.09.49-1.09,1.09s.49,1.09,1.09,1.09,1.09-.49,1.09-1.09-.49-1.09-1.09-1.09Z" fill="currentColor"/></svg><strong>Wabi Foundation</strong></div>
+        <p>Akari (灯り) means light. The name is most of the pitch.</p>
+      </div>
+      <div>
+        <h5>Project</h5>
+        <a href="/akari">Rendering</a>
+        <a href="/kraken">Workspace</a>
+        <a href="/docs/">Docs</a>
+        <a href="/#quickstart">Quickstart</a>
+        <a href="/#scenes">Scenes</a>
+      </div>
+      <div>
+        <h5>Source</h5>
+        <a href="https://github.com/wabiverse/Akari">Repository</a>
+        <a href="https://github.com/wabiverse/Akari/releases">Releases</a>
+        <a href="https://github.com/wabiverse/Akari/issues">Issues</a>
+        <a href="/credits">Credits &amp; licenses</a>
+        <a href="/privacy">Privacy</a>
+      </div>
+      <div>
+        <h5>Upstream</h5>
+        <a href="https://openusd.org">OpenUSD</a>
+        <a href="https://codeberg.org/meshula/LabGL">LabGL / LabFX</a>
+        <a href="https://swift.org">Swift</a>
+        <a href="https://vimeo.com/1241690263">Demo reel</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© <span data-year>2026</span> Wabi Foundation · BSD 3-Clause</span>
+      <span>Built with OpenUSD, Hydra, LabFX and Swift</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

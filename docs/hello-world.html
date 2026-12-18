@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hello world · Kraken scripting · Wabi Foundation</title>
-<meta name="description" content="Write and run your first Kraken script in Swift: a stage, a few prims, a material and a saved USD file.">
+<title>Hello world · Kraken docs · Wabi Foundation</title>
+<meta name="description" content="A first Kraken script in Swift: a stage, a few prims, a material and a saved USD file.">
 <link rel="icon" href="../assets/img/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-<link rel="canonical" href="https://wabifoundation.com/scripting/hello-world">
+<link rel="canonical" href="https://wabifoundation.com/docs/hello-world">
 <link rel="me" href="https://mastodon.social/@furbytm">
-<meta property="og:title" content="Hello world · Kraken scripting">
-<meta property="og:description" content="Write and run your first Kraken script in Swift: a stage, a few prims, a material and a saved USD file.">
+<meta property="og:title" content="Hello world · Kraken docs">
+<meta property="og:description" content="A first Kraken script in Swift: a stage, a few prims, a material and a saved USD file.">
 <meta property="og:image" content="https://wabifoundation.com/assets/img/akari-icon.png">
 <meta name="theme-color" content="#08080b">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -32,7 +32,7 @@
     <nav class="main">
       <a href="/akari">Rendering</a>
       <a href="/kraken">Workspace</a>
-      <a href="/scripting/" class="active">Scripting</a>
+      <a href="/docs/" class="active">Docs</a>
       <a href="/#quickstart">Quickstart</a>
       <a href="/credits">Credits</a>
       <a href="https://github.com/wabiverse/Akari">GitHub</a>
@@ -47,10 +47,10 @@
 <main>
 
 <div class="wrap docs">
-<nav class="docs-nav" aria-label="Scripting docs">
+<nav class="docs-nav" aria-label="Docs">
   <h5>Start</h5>
-  <a href="/scripting/">Overview</a>
-  <a href="/scripting/hello-world" class="active" aria-current="page">Hello world</a>
+  <a href="/docs/">Overview</a>
+  <a href="/docs/hello-world" class="active" aria-current="page">Hello world</a>
   <div class="sub">
     <a href="#before-you-start">Before you start</a>
     <a href="#the-script">The script</a>
@@ -59,35 +59,34 @@
     <a href="#make-it-yours">Make it yours</a>
     <a href="#next">Next</a>
   </div>
-  <a href="/scripting/running">Running scripts</a>
+  <a href="/docs/running">Running scripts</a>
   <h5>Swift API</h5>
-  <a href="/scripting/scene">Scenes and prims</a>
-  <a href="/scripting/declarative">Declarative USD</a>
-  <a href="/scripting/modeling">Modeling</a>
-  <a href="/scripting/animation">Animation and posing</a>
-  <a href="/scripting/app">Viewport and app</a>
+  <a href="/docs/scene">Scenes and prims</a>
+  <a href="/docs/declarative">Declarative USD</a>
+  <a href="/docs/modeling">Modeling</a>
+  <a href="/docs/animation">Animation and posing</a>
+  <a href="/docs/app">Viewport and app</a>
   <h5>Games</h5>
-  <a href="/scripting/game">Game scripting</a>
-  <h5>Socket</h5>
-  <a href="/scripting/socket">The script socket</a>
-  <a href="/scripting/ops">Op reference</a>
+  <a href="/docs/game">Game scripting</a>
   <h5>Learn</h5>
-  <a href="/scripting/examples">Examples</a>
+  <a href="/docs/examples">Examples</a>
+  <h5>Low level</h5>
+  <a href="/docs/socket">The script socket</a>
+  <a href="/docs/ops">Op reference</a>
 </nav>
 
 <article class="prose">
 <span class="eyebrow"><span class="dot"></span> Start</span>
 <h1>Hello world</h1>
 <p class="lede">
-  A first script in four steps: make a stage, put something on it, look at it, and save it as a USD file you can open
-  anywhere.
+  A first script in four steps: make a stage, add a few prims, look at them, and save the stage as a USD file.
 </p>
 
 <h2 id="before-you-start">Before you start</h2>
 
 <ul>
-  <li><b>Kraken for Mac.</b> Scripts run on macOS. The iPhone and iPad builds open the stages scripts make, but can't run the Swift toolchain.</li>
-  <li><b>A Swift toolchain.</b> Xcode or the Xcode command line tools. Kraken finds <code>swiftc</code> through <code>xcrun</code>, so whichever toolchain <code>xcode-select</code> points at is the one it uses.</li>
+  <li><b>Kraken on macOS, Linux or Windows.</b> The iPhone and iPad builds open the stages scripts make, but don't run scripts, because scripts need a Swift toolchain.</li>
+  <li><b>A Swift toolchain.</b> Kraken uses the <code>swiftc</code> on your <code>PATH</code>. On macOS that can be Xcode's or the command line tools'.</li>
 </ul>
 
 <p>Check that Kraken can build its module with:</p>
@@ -95,7 +94,7 @@
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> shell</div>
   <button class="copy" data-copy="#code-3">copy</button>
-  <pre id="code-3">Kraken <span class="c-arg">--script-sdk</span></pre>
+  <pre id="code-3" class="lang-shell"><span class="c-fn">Kraken</span> <span class="c-case">--script-sdk</span></pre>
 </div>
 
 <p>
@@ -105,8 +104,8 @@
 </p>
 
 <div class="callout">
-  <code>Kraken</code> here is the app's executable,
-  <code>/Applications/Kraken.app/Contents/MacOS/Kraken</code>. Link it onto your <code>PATH</code> or use the full path.
+  <code>Kraken</code> here is the app's executable. On macOS it's <code>Kraken.app/Contents/MacOS/Kraken</code> inside
+  the app. Put it on your <code>PATH</code> or use the full path.
 </div>
 
 <h2 id="the-script">The script</h2>
@@ -116,58 +115,56 @@
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> hello.swift</div>
   <button class="copy" data-copy="#code-4">copy</button>
-  <pre id="code-4"><span class="c-kw">import</span> <span class="c-arg">Kraken</span>
-
-<span class="c-cmt">// a fresh stage with z up and nothing on it</span>
-<span class="c-arg">Scene</span>.new(up: .z)
+  <pre id="code-4" class="lang-swift"><span class="c-cmt">// a fresh stage with z up and nothing on it</span>
+<span class="c-type">Scene</span>.<span class="c-fn">new</span>(<span class="c-label">up</span>: .<span class="c-case">z</span>)
 
 <span class="c-cmt">// a floor, a cube standing on it and a light above</span>
-<span class="c-kw">let</span> floor = scene.add(.plane, <span class="c-str">"Floor"</span>, <span class="c-arg">AddOptions</span>(size: <span class="c-num">4</span>))
-<span class="c-kw">let</span> cube = scene.add(.cube, <span class="c-str">"Hello"</span>, at: [<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">0.5</span>], <span class="c-arg">AddOptions</span>(size: <span class="c-num">1</span>))
-<span class="c-kw">let</span> lamp = scene.add(.pointLight, <span class="c-str">"Lamp"</span>, at: [<span class="c-num">1.5</span>, -<span class="c-num">1.5</span>, <span class="c-num">2.5</span>]) <span class="c-kw">as</span>! <span class="c-arg">Light</span>
-lamp.intensity = <span class="c-num">60</span>
+<span class="c-kw">let</span> floor <span class="c-op">=</span> scene.<span class="c-fn">add</span>(.<span class="c-case">plane</span>, <span class="c-str">"Floor"</span>, <span class="c-type">AddOptions</span>(<span class="c-label">size</span>: <span class="c-num">4</span>))
+<span class="c-kw">let</span> cube <span class="c-op">=</span> scene.<span class="c-fn">add</span>(.<span class="c-case">cube</span>, <span class="c-str">"Hello"</span>, <span class="c-label">at</span>: [<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">0.5</span>], <span class="c-type">AddOptions</span>(<span class="c-label">size</span>: <span class="c-num">1</span>))
+<span class="c-kw">let</span> lamp <span class="c-op">=</span> scene.<span class="c-fn">add</span>(.<span class="c-case">pointLight</span>, <span class="c-str">"Lamp"</span>, <span class="c-label">at</span>: [<span class="c-num">1.5</span>, <span class="c-op">-</span><span class="c-num">1.5</span>, <span class="c-num">2.5</span>]) <span class="c-kw">as</span><span class="c-op">!</span> <span class="c-type">Light</span>
+lamp.<span class="c-prop">intensity</span> <span class="c-op">=</span> <span class="c-num">60</span>
 
 <span class="c-cmt">// a red plastic for the cube, a grey one for the floor</span>
-cube.material = scene.material(<span class="c-str">"Red"</span>).dielectric([<span class="c-num">0.8</span>, <span class="c-num">0.08</span>, <span class="c-num">0.05</span>], roughness: <span class="c-num">0.35</span>)
-floor.material = scene.material(<span class="c-str">"Grey"</span>).dielectric([<span class="c-num">0.18</span>, <span class="c-num">0.18</span>, <span class="c-num">0.2</span>], roughness: <span class="c-num">0.8</span>)
+cube.<span class="c-prop">material</span> <span class="c-op">=</span> scene.<span class="c-fn">material</span>(<span class="c-str">"Red"</span>).<span class="c-fn">dielectric</span>([<span class="c-num">0.8</span>, <span class="c-num">0.08</span>, <span class="c-num">0.05</span>], <span class="c-label">roughness</span>: <span class="c-num">0.35</span>)
+floor.<span class="c-prop">material</span> <span class="c-op">=</span> scene.<span class="c-fn">material</span>(<span class="c-str">"Grey"</span>).<span class="c-fn">dielectric</span>([<span class="c-num">0.18</span>, <span class="c-num">0.18</span>, <span class="c-num">0.2</span>], <span class="c-label">roughness</span>: <span class="c-num">0.8</span>)
 
 <span class="c-cmt">// turn it a little and look at everything</span>
-cube.rotation = [<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">30</span>]
-scene.camera(focus: [<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">0.5</span>], distance: <span class="c-num">5</span>, pitch: <span class="c-num">20</span>, yaw: <span class="c-num">35</span>)
-scene.shading = .rendered
+cube.<span class="c-prop">rotation</span> <span class="c-op">=</span> [<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">30</span>]
+scene.<span class="c-fn">camera</span>(<span class="c-label">focus</span>: [<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">0.5</span>], <span class="c-label">distance</span>: <span class="c-num">5</span>, <span class="c-label">pitch</span>: <span class="c-num">20</span>, <span class="c-label">yaw</span>: <span class="c-num">35</span>)
+scene.<span class="c-prop">shading</span> <span class="c-op">=</span> .<span class="c-case">rendered</span>
 
 <span class="c-cmt">// save beside this script</span>
-scene.save(to: <span class="c-str">"hello.usda"</span>)
-print(<span class="c-str">"saved \(scene.file ?? "</span><span class="c-str">")"</span>)</pre>
+scene.<span class="c-fn">save</span>(<span class="c-label">to</span>: <span class="c-str">"hello.usda"</span>)
+<span class="c-fn">print</span>(<span class="c-str">"saved </span><span class="c-interp">\(</span>scene.<span class="c-prop">file</span> <span class="c-op">??</span> <span class="c-str">""</span><span class="c-interp">)</span><span class="c-str">"</span>)</pre>
 </div>
 
 <h2 id="run-it">Run it</h2>
 
-<p>From a terminal:</p>
+<p>
+  In Kraken, choose <b>File &gt; Run Script…</b> and pick <code>hello.swift</code>. Kraken compiles the script and runs
+  it. The status bar shows <i>Compiling hello.swift…</i> and then <i>Running hello.swift…</i>, the cube appears, and the
+  last line the script prints shows in the status bar. Compiled scripts are cached by their source, so the second run
+  starts at once.
+</p>
+
+<p>Two other ways to run the same lines:</p>
+
+<ul>
+  <li>Open the <b>Script</b> editor under the viewport, paste the script in and run it.</li>
+  <li>Type the lines one at a time into the <b>Console</b> editor under the viewport. Each line runs against the scene as it's entered.</li>
+</ul>
+
+<p>From a terminal, the same script runs with <code>-S</code>, and what it prints goes to that terminal:</p>
 
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> shell</div>
   <button class="copy" data-copy="#code-5">copy</button>
-  <pre id="code-5">Kraken <span class="c-arg">-S</span> hello.swift</pre>
+  <pre id="code-5" class="lang-shell"><span class="c-fn">Kraken</span> <span class="c-case">-S</span> hello.swift</pre>
 </div>
-
-<p>
-  Kraken opens, compiles the script and runs it. The status bar shows <i>Compiling hello.swift…</i> and then
-  <i>Running hello.swift…</i>, the cube appears, and <code>print</code> output goes to the terminal Kraken was started
-  from. Compiled scripts are cached by their source, so the second run starts at once.
-</p>
-
-<p>Or, with Kraken already open:</p>
-
-<ul>
-  <li><b>File &gt; Run Script…</b> and pick <code>hello.swift</code>.</li>
-  <li>Open the <b>Script</b> editor under the viewport, paste the script in and run it.</li>
-  <li>Type the lines one at a time into the <b>Console</b> editor under the viewport. Each line runs as it's entered.</li>
-</ul>
 
 <h2 id="what-happened">What happened</h2>
 
-<p>Every line was one request to the running app:</p>
+<p>Every line was one edit in the running app:</p>
 
 <div class="tbl-wrap">
 <table class="tbl">
@@ -185,7 +182,7 @@ print(<span class="c-str">"saved \(scene.file ?? "</span><span class="c-str">")"
 </div>
 
 <p>
-  Press <b>⌘Z</b> and the edits come off one at a time, each under its own name in the undo history, because every call
+  Press <b>Ctrl Z</b> (<b>⌘Z</b> on macOS) and the edits come off one at a time, each under its own name in the undo history, because every call
   went through the same operation as its menu item.
 </p>
 
@@ -196,23 +193,21 @@ print(<span class="c-str">"saved \(scene.file ?? "</span><span class="c-str">")"
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> spiral.swift</div>
   <button class="copy" data-copy="#code-6">copy</button>
-  <pre id="code-6"><span class="c-kw">import</span> <span class="c-arg">Kraken</span>
+  <pre id="code-6" class="lang-swift"><span class="c-type">Scene</span>.<span class="c-fn">new</span>(<span class="c-label">up</span>: .<span class="c-case">z</span>)
+<span class="c-kw">let</span> red <span class="c-op">=</span> scene.<span class="c-fn">material</span>(<span class="c-str">"Red"</span>).<span class="c-fn">dielectric</span>([<span class="c-num">0.8</span>, <span class="c-num">0.1</span>, <span class="c-num">0.06</span>], <span class="c-label">roughness</span>: <span class="c-num">0.4</span>)
 
-<span class="c-arg">Scene</span>.new(up: .z)
-<span class="c-kw">let</span> red = scene.material(<span class="c-str">"Red"</span>).dielectric([<span class="c-num">0.8</span>, <span class="c-num">0.1</span>, <span class="c-num">0.06</span>], roughness: <span class="c-num">0.4</span>)
-
-<span class="c-kw">for</span> step <span class="c-kw">in</span> <span class="c-num">0</span> ..&lt; <span class="c-num">24</span>
+<span class="c-kw">for</span> step <span class="c-kw">in</span> <span class="c-num">0</span> <span class="c-op">..&lt;</span> <span class="c-num">24</span>
 {
-  <span class="c-kw">let</span> turn = <span class="c-arg">Double</span>(step) * <span class="c-num">15</span>
-  <span class="c-kw">let</span> radians = turn * .pi / <span class="c-num">180</span>
-  <span class="c-kw">let</span> block = scene.add(.cube, <span class="c-str">"Step\(step)"</span>,
-                        at: [cos(radians) * <span class="c-num">1.2</span>, sin(radians) * <span class="c-num">1.2</span>, <span class="c-num">0.1</span> + <span class="c-arg">Double</span>(step) * <span class="c-num">0.2</span>],
-                        <span class="c-arg">AddOptions</span>(size: <span class="c-num">0.3</span>))
-  block.rotation = [<span class="c-num">0</span>, <span class="c-num">0</span>, turn]
-  block.material = red
+  <span class="c-kw">let</span> turn <span class="c-op">=</span> <span class="c-type">Double</span>(step) <span class="c-op">*</span> <span class="c-num">15</span>
+  <span class="c-kw">let</span> radians <span class="c-op">=</span> turn <span class="c-op">*</span> .<span class="c-case">pi</span> <span class="c-op">/</span> <span class="c-num">180</span>
+  <span class="c-kw">let</span> block <span class="c-op">=</span> scene.<span class="c-fn">add</span>(.<span class="c-case">cube</span>, <span class="c-str">"Step</span><span class="c-interp">\(</span>step<span class="c-interp">)</span><span class="c-str">"</span>,
+                        <span class="c-label">at</span>: [<span class="c-fn">cos</span>(radians) <span class="c-op">*</span> <span class="c-num">1.2</span>, <span class="c-fn">sin</span>(radians) <span class="c-op">*</span> <span class="c-num">1.2</span>, <span class="c-num">0.1</span> <span class="c-op">+</span> <span class="c-type">Double</span>(step) <span class="c-op">*</span> <span class="c-num">0.2</span>],
+                        <span class="c-type">AddOptions</span>(<span class="c-label">size</span>: <span class="c-num">0.3</span>))
+  block.<span class="c-prop">rotation</span> <span class="c-op">=</span> [<span class="c-num">0</span>, <span class="c-num">0</span>, turn]
+  block.<span class="c-prop">material</span> <span class="c-op">=</span> red
 }
 
-scene.view(.all)</pre>
+scene.<span class="c-fn">view</span>(.<span class="c-case">all</span>)</pre>
 </div>
 
 <p>
@@ -223,26 +218,26 @@ scene.view(.all)</pre>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> shell</div>
   <button class="copy" data-copy="#code-7">copy</button>
-  <pre id="code-7">Kraken <span class="c-arg">-S</span> spiral.swift -- 48</pre>
+  <pre id="code-7" class="lang-shell"><span class="c-fn">Kraken</span> <span class="c-case">-S</span> spiral.swift <span class="c-case">--</span> <span class="c-num">48</span></pre>
 </div>
 
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
   <button class="copy" data-copy="#code-8">copy</button>
-  <pre id="code-8"><span class="c-kw">let</span> steps = <span class="c-arg">Int</span>(<span class="c-arg">Kraken</span>.arguments.first ?? <span class="c-str">""</span>) ?? <span class="c-num">24</span></pre>
+  <pre id="code-8" class="lang-swift"><span class="c-kw">let</span> steps <span class="c-op">=</span> <span class="c-type">Int</span>(<span class="c-type">Kraken</span>.<span class="c-prop">arguments</span>.<span class="c-prop">first</span> <span class="c-op">??</span> <span class="c-str">""</span>) <span class="c-op">??</span> <span class="c-num">24</span></pre>
 </div>
 
 <h2 id="next">Next</h2>
 
 <ul>
-  <li><a href="/scripting/running">Running scripts</a>: every launch flag, the console, the script editor and editor setup.</li>
-  <li><a href="/scripting/scene">Scenes and prims</a>: the full imperative API.</li>
-  <li><a href="/scripting/declarative">Declarative USD</a>: the same scene written as a tree.</li>
+  <li><a href="/docs/running">Running scripts</a>: Run Script, the Swift console, the Script editor and the command line.</li>
+  <li><a href="/docs/scene">Scenes and prims</a>: the full imperative API.</li>
+  <li><a href="/docs/declarative">Declarative USD</a>: the same scene written as a tree.</li>
 </ul>
 
 <div class="docs-pager">
-  <a class="prev" href="/scripting/"><span>Previous</span>Overview</a>
-  <a class="next" href="/scripting/running"><span>Next</span>Running scripts</a>
+  <a class="prev" href="/docs/"><span>Previous</span>Overview</a>
+  <a class="next" href="/docs/running"><span>Next</span>Running scripts</a>
 </div>
 </article>
 </div>
@@ -260,7 +255,7 @@ scene.view(.all)</pre>
         <h5>Project</h5>
         <a href="/akari">Rendering</a>
         <a href="/kraken">Workspace</a>
-        <a href="/scripting/">Scripting</a>
+        <a href="/docs/">Docs</a>
         <a href="/#quickstart">Quickstart</a>
         <a href="/#scenes">Scenes</a>
       </div>

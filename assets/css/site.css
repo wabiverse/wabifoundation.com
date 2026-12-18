@@ -792,7 +792,7 @@ section.tight { padding: 64px 0; }
   color: var(--text);
 }
 
-.code .c-cmt { color: var(--faint); }
+.code .c-cmt { color: var(--faint); font-style: italic; }
 .code .c-fn { color: var(--pink); }
 .code .c-arg { color: #6ea8fe; }
 .code .c-str { color: #7fd1a4; }
@@ -803,6 +803,62 @@ html[data-theme="light"] .code .c-arg { color: #2457c5; }
 html[data-theme="light"] .code .c-str { color: #1d7a4f; }
 html[data-theme="light"] .code .c-kw { color: #7b3fe4; }
 html[data-theme="light"] .code .c-num { color: #a06a00; }
+
+/* swift and usda blocks, colored the way an editor colors them */
+.code pre.lang-swift, .code pre.lang-usda { color: #d9d7e6; }
+.code .lang-swift .c-kw, .code .lang-usda .c-kw { color: #ff6fb1; font-weight: 600; }
+.code .lang-swift .c-type, .code .lang-usda .c-type { color: #5fd3f5; }
+.code .lang-swift .c-fn { color: #a99dff; }
+.code .lang-swift .c-prop, .code .lang-usda .c-prop { color: #7fe0c2; }
+.code .lang-swift .c-case { color: #ffab6e; }
+.code .lang-swift .c-label, .code .lang-usda .c-label { color: #b9b3d8; }
+.code .lang-swift .c-str, .code .lang-usda .c-str { color: #ff8a7a; }
+.code .lang-swift .c-interp { color: #ff6fb1; }
+.code .lang-swift .c-num, .code .lang-usda .c-num { color: #e2cf76; }
+.code .lang-swift .c-op, .code .lang-usda .c-op { color: #f4a3cf; }
+.code .lang-swift .c-attr { color: #e8a35d; }
+.code .lang-usda .c-vtype { color: #c3a6ff; }
+.code .lang-usda .c-name { color: #ffcf8a; }
+.code .lang-usda .c-path { color: #ffab6e; }
+.code .lang-usda .c-asset { color: #7fd1a4; }
+
+html[data-theme="light"] .code pre.lang-swift, html[data-theme="light"] .code pre.lang-usda { color: #24232f; }
+html[data-theme="light"] .code .lang-swift .c-kw, html[data-theme="light"] .code .lang-usda .c-kw { color: #ad2f8f; }
+html[data-theme="light"] .code .lang-swift .c-type, html[data-theme="light"] .code .lang-usda .c-type { color: #0e6a9c; }
+html[data-theme="light"] .code .lang-swift .c-fn { color: #5a3fd1; }
+html[data-theme="light"] .code .lang-swift .c-prop, html[data-theme="light"] .code .lang-usda .c-prop { color: #127a5f; }
+html[data-theme="light"] .code .lang-swift .c-case { color: #b2510a; }
+html[data-theme="light"] .code .lang-swift .c-label, html[data-theme="light"] .code .lang-usda .c-label { color: #5b5677; }
+html[data-theme="light"] .code .lang-swift .c-str, html[data-theme="light"] .code .lang-usda .c-str { color: #c2281b; }
+html[data-theme="light"] .code .lang-swift .c-interp { color: #ad2f8f; }
+html[data-theme="light"] .code .lang-swift .c-num, html[data-theme="light"] .code .lang-usda .c-num { color: #7a5c00; }
+html[data-theme="light"] .code .lang-swift .c-op, html[data-theme="light"] .code .lang-usda .c-op { color: #a0306f; }
+html[data-theme="light"] .code .lang-swift .c-attr { color: #94530d; }
+html[data-theme="light"] .code .lang-usda .c-vtype { color: #6b3fc9; }
+html[data-theme="light"] .code .lang-usda .c-name { color: #9a5a00; }
+html[data-theme="light"] .code .lang-usda .c-path { color: #b2510a; }
+html[data-theme="light"] .code .lang-usda .c-asset { color: #1d7a4f; }
+
+/* shell blocks share the same colors */
+.code pre.lang-shell { color: #d9d7e6; }
+.code .lang-shell .c-kw { color: #ff6fb1; font-weight: 600; }
+.code .lang-shell .c-fn { color: #a99dff; }
+.code .lang-shell .c-prop { color: #7fe0c2; }
+.code .lang-shell .c-case { color: #ffab6e; }
+.code .lang-shell .c-str { color: #ff8a7a; }
+.code .lang-shell .c-num { color: #e2cf76; }
+.code .lang-shell .c-op { color: #f4a3cf; }
+.code .lang-shell .c-attr { color: #e8a35d; }
+
+html[data-theme="light"] .code pre.lang-shell { color: #24232f; }
+html[data-theme="light"] .code .lang-shell .c-kw { color: #ad2f8f; }
+html[data-theme="light"] .code .lang-shell .c-fn { color: #5a3fd1; }
+html[data-theme="light"] .code .lang-shell .c-prop { color: #127a5f; }
+html[data-theme="light"] .code .lang-shell .c-case { color: #b2510a; }
+html[data-theme="light"] .code .lang-shell .c-str { color: #c2281b; }
+html[data-theme="light"] .code .lang-shell .c-num { color: #7a5c00; }
+html[data-theme="light"] .code .lang-shell .c-op { color: #a0306f; }
+html[data-theme="light"] .code .lang-shell .c-attr { color: #94530d; }
 
 .copy {
   position: absolute;
