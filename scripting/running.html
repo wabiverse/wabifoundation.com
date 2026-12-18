@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running scripts · Kraken scripting · Wabi Foundation</title>
+<meta name="description" content="How Kraken compiles and runs Swift scripts: launch flags, the Swift console, the script editor, batch runs, script arguments and editor setup.">
+<link rel="icon" href="../assets/img/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="canonical" href="https://wabifoundation.com/scripting/running">
+<link rel="me" href="https://mastodon.social/@furbytm">
+<meta property="og:title" content="Running scripts · Kraken scripting">
+<meta property="og:description" content="How Kraken compiles and runs Swift scripts: launch flags, the Swift console, the script editor, batch runs, script arguments and editor setup.">
+<meta property="og:image" content="https://wabifoundation.com/assets/img/akari-icon.png">
+<meta name="theme-color" content="#08080b">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  try { var t = localStorage.getItem("wabi-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+</script>
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grid-veil" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Wabi Foundation">
+      <svg class="orca" viewBox="0.17 0.19 32.95 49.61" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="m4.87,33.98S1.37,31.13.3,24.1c-.31-2.73.01-5.38,1.02-7.94,1.15-2.93,2.99-5.33,5.51-7.22.5-.38,1.05-.69,1.46-1.18.6-.71.79-1.52.68-2.42-.09-.68-.33-1.3-.59-1.92-.16-.39-.34-.77-.39-1.19-.1-.79.33-1.48,1.07-1.77.78-.31,1.59-.3,2.4-.17,1.26.21,2.48.59,3.67,1.04,2.19.81,4.27,1.85,6.25,3.09,2.3,1.44,4.41,3.11,6.27,5.1,1.34,1.44,2.51,3,3.44,4.73,1.81,3.37,2.41,6.95,1.76,10.73-.23,1.32-.62,2.58-1.3,3.74-1.22,2.09-3.05,3.12-5.46,3.16-1.32.02-2.55-.3-3.75-.81-1.13-.48-2.21-1.05-3.26-1.67-1.17-.69-9.85-6.99-12.05-7.47-1.8.32-3.36.8-4.12,2.47-3.46,3.39,1.97,9.55,1.97,9.55h0Zm17.95-8.31c0-.82-.98-1.62-1.82-1.49-.66.11-.99.67-.76,1.3.23.63.88,1.1,1.55,1.11.59.01,1.03-.38,1.03-.92h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m21.49,33.4c.27-.15-7.4,8.63-16.65.59-2.3-2-6.77-12.09.52-12.29,4.64-.13,11.83,6.48,11.83,6.48-2.9-1.96-8.72-5.94-12.24-2.8-4.78,4.27,2.44,15.66,16.53,8.02h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m14.91,35.81c1.07-.31,2.07-.81,3.09-1.24,1.07-.46,2.15-.9,3.3-1.14.71-.15,1.49-.14,1.99.01-.56.82-1.03,1.68-1.56,2.52-.21.34-.46.66-.73.95-1.19,1.26-2.65,1.79-4.28,1.81-.41,0-.83,0-1.32,0,.73.15,1.38.31,2.01.55,1.59.6,2.53,1.76,2.92,3.38.42,1.77.69,3.57,1.15,5.34.14.55.27,1.1.46,1.63.05.13.05.18-.12.16-1.76-.24-3.47-.66-5.02-1.56-1.39-.8-2.48-1.92-3.33-3.28-.8-1.27-1.36-2.65-1.97-4.01-.32-.71-.53-1.29-.95-1.92-.45-.68-1.06-1.25-1.75-1.7-2.84-1.82-4.47-3.89-4.52-3.94,0,0,2.96,3.58,8.5,3.04.73-.15,1.46-.3,2.15-.6h0Z" fill="currentColor" stroke-width="0"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".4" d="m22.82,25.67c0,.54-.44.93-1.03.92-.67-.01-1.32-.48-1.55-1.11s.1-1.19.76-1.3c.84-.14,1.83.67,1.82,1.49h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".28" d="m30.62,9.58s-.06-.02-.06-.06v-1.16s.02-.06.06-.06h.6c.27,0,.35.12.35.3v.08c0,.1-.03.17-.1.2.13.01.22.11.22.26v.38s-.02.06-.06.06h-.28s-.06-.02-.06-.06v-.27c0-.05-.02-.08-.07-.08h-.25v.35s-.02.06-.06.06h-.28Zm.34-.74h.13c.06,0,.08-.04.08-.08v-.06s-.02-.08-.08-.08h-.13v.23Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".28" d="m31.12,10.36c-.78,0-1.42-.64-1.42-1.42s.64-1.42,1.42-1.42,1.42.64,1.42,1.42-.64,1.42-1.42,1.42Zm0-2.51c-.6,0-1.09.49-1.09,1.09s.49,1.09,1.09,1.09,1.09-.49,1.09-1.09-.49-1.09-1.09-1.09Z" fill="currentColor"/></svg>
+    </a>
+    <nav class="main">
+      <a href="/akari">Rendering</a>
+      <a href="/kraken">Workspace</a>
+      <a href="/scripting/" class="active">Scripting</a>
+      <a href="/#quickstart">Quickstart</a>
+      <a href="/credits">Credits</a>
+      <a href="https://github.com/wabiverse/Akari">GitHub</a>
+    </nav>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle color theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<div class="wrap docs">
+<nav class="docs-nav" aria-label="Scripting docs">
+  <h5>Start</h5>
+  <a href="/scripting/">Overview</a>
+  <a href="/scripting/hello-world">Hello world</a>
+  <a href="/scripting/running" class="active" aria-current="page">Running scripts</a>
+  <div class="sub">
+    <a href="#from-the-command-line">From the command line</a>
+    <a href="#what-happens">What happens when a script runs</a>
+    <a href="#the-swift-console">The Swift console</a>
+    <a href="#the-script-editor">The script editor</a>
+    <a href="#editor-setup">Editing scripts in your own editor</a>
+    <a href="#batch-runs">Batch runs</a>
+  </div>
+  <h5>Swift API</h5>
+  <a href="/scripting/scene">Scenes and prims</a>
+  <a href="/scripting/declarative">Declarative USD</a>
+  <a href="/scripting/modeling">Modeling</a>
+  <a href="/scripting/animation">Animation and posing</a>
+  <a href="/scripting/app">Viewport and app</a>
+  <h5>Games</h5>
+  <a href="/scripting/game">Game scripting</a>
+  <h5>Socket</h5>
+  <a href="/scripting/socket">The script socket</a>
+  <a href="/scripting/ops">Op reference</a>
+  <h5>Learn</h5>
+  <a href="/scripting/examples">Examples</a>
+</nav>
+
+<article class="prose">
+<span class="eyebrow"><span class="dot"></span> Start</span>
+<h1>Running scripts</h1>
+<p class="lede">
+  The launch flags, the Swift console, the script editor and what happens between saving a file and the first call
+  reaching the app.
+</p>
+
+<h2 id="from-the-command-line">From the command line</h2>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> shell</div>
+  <button class="copy" data-copy="#code-9">copy</button>
+  <pre id="code-9"><span class="c-cmt"># open a scene, then run a script against it</span>
+Kraken <span class="c-arg">--usd</span> Scenes/Kitchen.usda <span class="c-arg">-S</span> dress-the-set.swift
+
+<span class="c-cmt"># a bare .usda opens and a bare .swift runs, so this is the same</span>
+Kraken Scenes/Kitchen.usda dress-the-set.swift
+
+<span class="c-cmt"># several scripts run in order, each once the one before has finished</span>
+Kraken <span class="c-arg">-S</span> build.swift <span class="c-arg">-S</span> light.swift <span class="c-arg">-S</span> check.swift
+
+<span class="c-cmt"># anything after -- goes to the scripts</span>
+Kraken <span class="c-arg">-S</span> stack.swift -- 48 blue</pre>
+</div>
+
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Flag</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>-S</code>, <code>--swift</code>, <code>--script &lt;file&gt;</code></td><td>Runs a <code>.swift</code> script once the scene is up. Repeat it to run several in order.</td></tr>
+    <tr><td><code>--swift-expr &lt;code&gt;</code></td><td>Runs Swift statements as a script, with <code>import Kraken</code> added for you.</td></tr>
+    <tr><td><code>--usd &lt;file&gt;</code></td><td>Opens a <code>.usd</code>, <code>.usda</code>, <code>.usdc</code> or <code>.usdz</code> stage first.</td></tr>
+    <tr><td><code>--follow</code></td><td>The view frames whatever the scripts build after each add, parent, transform or mesh edit.</td></tr>
+    <tr><td><code>--pace &lt;seconds&gt;</code></td><td>Waits after each edit so you can watch a script build. Reads never wait.</td></tr>
+    <tr><td><code>-b</code>, <code>--background</code></td><td>With scripts and nothing to render, runs the scripts and quits when they finish.</td></tr>
+    <tr><td><code>--script-exit-code &lt;code&gt;</code></td><td>Quits after the scripts, exiting with this code if any of them failed.</td></tr>
+    <tr><td><code>--script-socket</code></td><td>Opens the <a href="/scripting/socket">script socket</a> at launch, so tools Kraken didn't start can connect.</td></tr>
+    <tr><td><code>--script-sdk</code></td><td>Builds the <code>Kraken</code> module, prints the flags an editor or <code>swiftc</code> needs, and exits.</td></tr>
+    <tr><td><code>--</code></td><td>Everything after it is passed to the scripts. Read it from <code>Kraken.arguments</code>.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  Kraken checks file types before it launches: a <code>.swift</code> given to <code>--usd</code>, or a <code>.usda</code>
+  given to <code>-S</code>, stops with exit code 2 and says which flag was meant.
+</p>
+
+<h3 id="one-liners">One liners</h3>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> shell</div>
+  <button class="copy" data-copy="#code-10">copy</button>
+  <pre id="code-10">Kraken <span class="c-arg">--usd</span> Scenes/Kitchen.usda <span class="c-arg">--swift-expr</span> <span class="c-str">'print(scene.prims.count, "prims")'</span></pre>
+</div>
+
+<h2 id="what-happens">What happens when a script runs</h2>
+
+<ol>
+  <li><b>Build the module.</b> The ScriptKit sources ship inside the app. The first run on a toolchain compiles them into <code>libKraken</code> in <code>~/Library/Caches/Kraken/Scripts/</code>. Later runs reuse it until the app or the compiler changes.</li>
+  <li><b>Compile the script.</b> Your file is compiled with <code>swiftc</code> against the module. The binary is cached by the script's source and path, so an unchanged script starts at once. A file with <code>@main</code> is compiled as a library entry point, everything else as top level code.</li>
+  <li><b>Start it.</b> The script runs as a child process of Kraken, in its own folder, so relative paths start there. What it prints goes to the terminal Kraken was started from, and its latest line shows in the status bar.</li>
+  <li><b>Connect.</b> The child reads <code>KRAKEN_SOCKET</code> from its environment and connects back. Every API call is one request, answered once the edit has landed.</li>
+  <li><b>Finish.</b> The status bar says <i>Ran hello.swift</i>, or <i>hello.swift failed with exit code 1</i> and the error is in the console.</li>
+</ol>
+
+<div class="callout">
+  A compile error shows in the console with the file, line and column, the same as <code>swiftc</code> prints it.
+</div>
+
+<h3 id="environment">The environment a script gets</h3>
+
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Variable</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>KRAKEN_SOCKET</code></td><td>The socket to connect to. Set for every script Kraken starts.</td></tr>
+    <tr><td><code>KRAKEN_SCRIPT</code></td><td>The script's own path, which <code>Kraken.scriptPath</code> returns.</td></tr>
+    <tr><td><code>KRAKEN_FOLLOW</code></td><td><code>1</code> when launched with <code>--follow</code>.</td></tr>
+    <tr><td><code>KRAKEN_PACE</code></td><td>The seconds from <code>--pace</code>.</td></tr>
+    <tr><td><code>KRAKEN_INTERACTIVE</code></td><td><code>1</code> inside the Swift console, where a failed call reports and carries on.</td></tr>
+    <tr><td><code>NO_COLOR</code>, <code>AKARI_COLOR</code></td><td>Whether errors are printed in color. <code>NO_COLOR</code> always wins.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="failures">When a call fails</h3>
+
+<p>
+  A call Kraken can't carry out, such as <code>scene["/Nope"]!.location</code> or extruding with nothing selected, prints
+  the operation and the reason and ends the script with exit code 1:
+</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> shell</div>
+  <button class="copy" data-copy="#code-11">copy</button>
+  <pre id="code-11">kraken error: transform: /Nope isn't on the stage</pre>
+</div>
+
+<p>To handle a failure yourself, use <code>Kraken.call</code>, which throws a <code>KrakenError</code>:</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+  <button class="copy" data-copy="#code-12">copy</button>
+  <pre id="code-12"><span class="c-kw">do</span>
+{
+  <span class="c-kw">try</span> <span class="c-arg">Kraken</span>.call(<span class="c-str">"asset.place"</span>, [<span class="c-str">"name"</span>: <span class="c-str">"Lantern"</span>])
+}
+<span class="c-kw">catch</span> <span class="c-kw">let</span> error <span class="c-kw">as</span> <span class="c-arg">KrakenError</span>
+{
+  print(<span class="c-str">"couldn't place it: \(error.message)"</span>)
+}</pre>
+</div>
+
+<h2 id="the-swift-console">The Swift console</h2>
+
+<p>
+  The <b>Console</b> editor under the viewport is a live Swift session over the open scene, with the <code>Kraken</code>
+  module already imported. It uses the same socket, module and environment as a script, so anything a script can do works
+  one cell at a time.
+</p>
+
+<ul>
+  <li>Each cell runs as a whole, so a brace on its own line or a chain that starts with a dot works as it does in a file.</li>
+  <li>Names you declare stay for the rest of the session, and redeclaring one is allowed.</li>
+  <li>A failed call reports the error and returns <code>NSNull</code>, and a trap stops only the cell. The session and its names stay.</li>
+  <li>A cell that starts with a colon goes to the debugger as a command. <code>:help</code> lists them.</li>
+  <li>Completions and diagnostics come from SourceKit-LSP, which sees every cell that ran before the one you're typing.</li>
+  <li>The history and the cells are kept between launches, and the session can be saved as a script that <b>Run Script</b> runs again.</li>
+</ul>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+  <button class="copy" data-copy="#code-13">copy</button>
+  <pre id="code-13"><span class="c-cmt">// in the console</span>
+<span class="c-kw">let</span> lamps = scene.prims.compactMap { $<span class="c-num">0</span> <span class="c-kw">as</span>? <span class="c-arg">Light</span> }
+lamps.count
+<span class="c-kw">for</span> lamp <span class="c-kw">in</span> lamps { lamp.exposure += <span class="c-num">1</span> }</pre>
+</div>
+
+<h2 id="the-script-editor">The script editor</h2>
+
+<p>
+  The <b>Script</b> editor under the viewport edits and runs a <code>.swift</code> file. It saves before it runs, and its
+  stop button ends the script and any game it started, even one that loops forever.
+</p>
+
+<p>
+  A script that sits beside a stage under the same name, such as <code>Arena.swift</code> next to
+  <code>Arena.usda</code>, belongs to that stage. The editor opens it with the stage, and pressing play in the Game tab
+  runs it. See <a href="/scripting/game#the-script-beside-the-stage">Game scripting</a>.
+</p>
+
+<h2 id="editor-setup">Editing scripts in your own editor</h2>
+
+<p><code>--script-sdk</code> builds the module and prints the compiler flags that import it:</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> shell</div>
+  <button class="copy" data-copy="#code-14">copy</button>
+  <pre id="code-14">Kraken <span class="c-arg">--script-sdk</span>
+<span class="c-cmt"># the script module is built in ~/Library/Caches/Kraken/Scripts/&lt;hash&gt;</span>
+<span class="c-cmt"># compile a script against it with</span>
+<span class="c-cmt">#   swiftc script.swift -I &lt;module&gt; -L &lt;module&gt; -lKraken -Xlinker -rpath -Xlinker &lt;module&gt;</span></pre>
+</div>
+
+<p>
+  Give the <code>-I</code> folder to SourceKit-LSP, or to your editor's Swift settings, and completions, documentation
+  and type checking work against the real API. The same flags let you type check a script before you run it:
+</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> shell</div>
+  <button class="copy" data-copy="#code-15">copy</button>
+  <pre id="code-15">swiftc <span class="c-arg">-typecheck</span> hello.swift <span class="c-arg">-I</span> <span class="c-str">"$MODULE"</span></pre>
+</div>
+
+<h2 id="batch-runs">Batch runs</h2>
+
+<p>
+  For a build step or a scheduled job, run the scripts and quit, and let the exit code say whether they worked:
+</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> shell</div>
+  <button class="copy" data-copy="#code-16">copy</button>
+  <pre id="code-16">Kraken <span class="c-arg">--usd</span> Scenes/Kitchen.usda <span class="c-arg">-S</span> export-props.swift <span class="c-arg">--script-exit-code</span> 3
+echo $?   <span class="c-cmt"># 0 when every script ran, 3 when one failed</span></pre>
+</div>
+
+<p>
+  A script ends with a failure by exiting with a nonzero code, which <code>exit(1)</code> from Foundation does. A failed
+  API call does the same on its own.
+</p>
+
+<div class="docs-pager">
+  <a class="prev" href="/scripting/hello-world"><span>Previous</span>Hello world</a>
+  <a class="next" href="/scripting/scene"><span>Next</span>Scenes and prims</a>
+</div>
+</article>
+</div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-mark"><svg class="orca" viewBox="0.17 0.19 32.95 49.61" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="m4.87,33.98S1.37,31.13.3,24.1c-.31-2.73.01-5.38,1.02-7.94,1.15-2.93,2.99-5.33,5.51-7.22.5-.38,1.05-.69,1.46-1.18.6-.71.79-1.52.68-2.42-.09-.68-.33-1.3-.59-1.92-.16-.39-.34-.77-.39-1.19-.1-.79.33-1.48,1.07-1.77.78-.31,1.59-.3,2.4-.17,1.26.21,2.48.59,3.67,1.04,2.19.81,4.27,1.85,6.25,3.09,2.3,1.44,4.41,3.11,6.27,5.1,1.34,1.44,2.51,3,3.44,4.73,1.81,3.37,2.41,6.95,1.76,10.73-.23,1.32-.62,2.58-1.3,3.74-1.22,2.09-3.05,3.12-5.46,3.16-1.32.02-2.55-.3-3.75-.81-1.13-.48-2.21-1.05-3.26-1.67-1.17-.69-9.85-6.99-12.05-7.47-1.8.32-3.36.8-4.12,2.47-3.46,3.39,1.97,9.55,1.97,9.55h0Zm17.95-8.31c0-.82-.98-1.62-1.82-1.49-.66.11-.99.67-.76,1.3.23.63.88,1.1,1.55,1.11.59.01,1.03-.38,1.03-.92h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m21.49,33.4c.27-.15-7.4,8.63-16.65.59-2.3-2-6.77-12.09.52-12.29,4.64-.13,11.83,6.48,11.83,6.48-2.9-1.96-8.72-5.94-12.24-2.8-4.78,4.27,2.44,15.66,16.53,8.02h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m14.91,35.81c1.07-.31,2.07-.81,3.09-1.24,1.07-.46,2.15-.9,3.3-1.14.71-.15,1.49-.14,1.99.01-.56.82-1.03,1.68-1.56,2.52-.21.34-.46.66-.73.95-1.19,1.26-2.65,1.79-4.28,1.81-.41,0-.83,0-1.32,0,.73.15,1.38.31,2.01.55,1.59.6,2.53,1.76,2.92,3.38.42,1.77.69,3.57,1.15,5.34.14.55.27,1.1.46,1.63.05.13.05.18-.12.16-1.76-.24-3.47-.66-5.02-1.56-1.39-.8-2.48-1.92-3.33-3.28-.8-1.27-1.36-2.65-1.97-4.01-.32-.71-.53-1.29-.95-1.92-.45-.68-1.06-1.25-1.75-1.7-2.84-1.82-4.47-3.89-4.52-3.94,0,0,2.96,3.58,8.5,3.04.73-.15,1.46-.3,2.15-.6h0Z" fill="currentColor" stroke-width="0"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".4" d="m22.82,25.67c0,.54-.44.93-1.03.92-.67-.01-1.32-.48-1.55-1.11s.1-1.19.76-1.3c.84-.14,1.83.67,1.82,1.49h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".28" d="m30.62,9.58s-.06-.02-.06-.06v-1.16s.02-.06.06-.06h.6c.27,0,.35.12.35.3v.08c0,.1-.03.17-.1.2.13.01.22.11.22.26v.38s-.02.06-.06.06h-.28s-.06-.02-.06-.06v-.27c0-.05-.02-.08-.07-.08h-.25v.35s-.02.06-.06.06h-.28Zm.34-.74h.13c.06,0,.08-.04.08-.08v-.06s-.02-.08-.08-.08h-.13v.23Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".28" d="m31.12,10.36c-.78,0-1.42-.64-1.42-1.42s.64-1.42,1.42-1.42,1.42.64,1.42,1.42-.64,1.42-1.42,1.42Zm0-2.51c-.6,0-1.09.49-1.09,1.09s.49,1.09,1.09,1.09,1.09-.49,1.09-1.09-.49-1.09-1.09-1.09Z" fill="currentColor"/></svg><strong>Wabi Foundation</strong></div>
+        <p>Akari (灯り) means light. The name is most of the pitch.</p>
+      </div>
+      <div>
+        <h5>Project</h5>
+        <a href="/akari">Rendering</a>
+        <a href="/kraken">Workspace</a>
+        <a href="/scripting/">Scripting</a>
+        <a href="/#quickstart">Quickstart</a>
+        <a href="/#scenes">Scenes</a>
+      </div>
+      <div>
+        <h5>Source</h5>
+        <a href="https://github.com/wabiverse/Akari">Repository</a>
+        <a href="https://github.com/wabiverse/Akari/releases">Releases</a>
+        <a href="https://github.com/wabiverse/Akari/issues">Issues</a>
+        <a href="/credits">Credits &amp; licenses</a>
+        <a href="/privacy">Privacy</a>
+      </div>
+      <div>
+        <h5>Upstream</h5>
+        <a href="https://openusd.org">OpenUSD</a>
+        <a href="https://codeberg.org/meshula/LabGL">LabGL / LabFX</a>
+        <a href="https://swift.org">Swift</a>
+        <a href="https://vimeo.com/1241690263">Demo reel</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© <span data-year>2026</span> Wabi Foundation · BSD 3-Clause</span>
+      <span>Built with OpenUSD, Hydra, LabFX and Swift</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

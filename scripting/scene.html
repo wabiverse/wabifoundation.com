@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scenes and prims · Kraken scripting · Wabi Foundation</title>
+<meta name="description" content="The Kraken Swift API for stages, prims, transforms, attributes, materials, lights, variant sets, selection and the session layer.">
+<link rel="icon" href="../assets/img/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="canonical" href="https://wabifoundation.com/scripting/scene">
+<link rel="me" href="https://mastodon.social/@furbytm">
+<meta property="og:title" content="Scenes and prims · Kraken scripting">
+<meta property="og:description" content="The Kraken Swift API for stages, prims, transforms, attributes, materials, lights, variant sets, selection and the session layer.">
+<meta property="og:image" content="https://wabifoundation.com/assets/img/akari-icon.png">
+<meta name="theme-color" content="#08080b">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  try { var t = localStorage.getItem("wabi-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+</script>
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grid-veil" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Wabi Foundation">
+      <svg class="orca" viewBox="0.17 0.19 32.95 49.61" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="m4.87,33.98S1.37,31.13.3,24.1c-.31-2.73.01-5.38,1.02-7.94,1.15-2.93,2.99-5.33,5.51-7.22.5-.38,1.05-.69,1.46-1.18.6-.71.79-1.52.68-2.42-.09-.68-.33-1.3-.59-1.92-.16-.39-.34-.77-.39-1.19-.1-.79.33-1.48,1.07-1.77.78-.31,1.59-.3,2.4-.17,1.26.21,2.48.59,3.67,1.04,2.19.81,4.27,1.85,6.25,3.09,2.3,1.44,4.41,3.11,6.27,5.1,1.34,1.44,2.51,3,3.44,4.73,1.81,3.37,2.41,6.95,1.76,10.73-.23,1.32-.62,2.58-1.3,3.74-1.22,2.09-3.05,3.12-5.46,3.16-1.32.02-2.55-.3-3.75-.81-1.13-.48-2.21-1.05-3.26-1.67-1.17-.69-9.85-6.99-12.05-7.47-1.8.32-3.36.8-4.12,2.47-3.46,3.39,1.97,9.55,1.97,9.55h0Zm17.95-8.31c0-.82-.98-1.62-1.82-1.49-.66.11-.99.67-.76,1.3.23.63.88,1.1,1.55,1.11.59.01,1.03-.38,1.03-.92h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m21.49,33.4c.27-.15-7.4,8.63-16.65.59-2.3-2-6.77-12.09.52-12.29,4.64-.13,11.83,6.48,11.83,6.48-2.9-1.96-8.72-5.94-12.24-2.8-4.78,4.27,2.44,15.66,16.53,8.02h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m14.91,35.81c1.07-.31,2.07-.81,3.09-1.24,1.07-.46,2.15-.9,3.3-1.14.71-.15,1.49-.14,1.99.01-.56.82-1.03,1.68-1.56,2.52-.21.34-.46.66-.73.95-1.19,1.26-2.65,1.79-4.28,1.81-.41,0-.83,0-1.32,0,.73.15,1.38.31,2.01.55,1.59.6,2.53,1.76,2.92,3.38.42,1.77.69,3.57,1.15,5.34.14.55.27,1.1.46,1.63.05.13.05.18-.12.16-1.76-.24-3.47-.66-5.02-1.56-1.39-.8-2.48-1.92-3.33-3.28-.8-1.27-1.36-2.65-1.97-4.01-.32-.71-.53-1.29-.95-1.92-.45-.68-1.06-1.25-1.75-1.7-2.84-1.82-4.47-3.89-4.52-3.94,0,0,2.96,3.58,8.5,3.04.73-.15,1.46-.3,2.15-.6h0Z" fill="currentColor" stroke-width="0"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".4" d="m22.82,25.67c0,.54-.44.93-1.03.92-.67-.01-1.32-.48-1.55-1.11s.1-1.19.76-1.3c.84-.14,1.83.67,1.82,1.49h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".28" d="m30.62,9.58s-.06-.02-.06-.06v-1.16s.02-.06.06-.06h.6c.27,0,.35.12.35.3v.08c0,.1-.03.17-.1.2.13.01.22.11.22.26v.38s-.02.06-.06.06h-.28s-.06-.02-.06-.06v-.27c0-.05-.02-.08-.07-.08h-.25v.35s-.02.06-.06.06h-.28Zm.34-.74h.13c.06,0,.08-.04.08-.08v-.06s-.02-.08-.08-.08h-.13v.23Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".28" d="m31.12,10.36c-.78,0-1.42-.64-1.42-1.42s.64-1.42,1.42-1.42,1.42.64,1.42,1.42-.64,1.42-1.42,1.42Zm0-2.51c-.6,0-1.09.49-1.09,1.09s.49,1.09,1.09,1.09,1.09-.49,1.09-1.09-.49-1.09-1.09-1.09Z" fill="currentColor"/></svg>
+    </a>
+    <nav class="main">
+      <a href="/akari">Rendering</a>
+      <a href="/kraken">Workspace</a>
+      <a href="/scripting/" class="active">Scripting</a>
+      <a href="/#quickstart">Quickstart</a>
+      <a href="/credits">Credits</a>
+      <a href="https://github.com/wabiverse/Akari">GitHub</a>
+    </nav>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle color theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<div class="wrap docs">
+<nav class="docs-nav" aria-label="Scripting docs">
+  <h5>Start</h5>
+  <a href="/scripting/">Overview</a>
+  <a href="/scripting/hello-world">Hello world</a>
+  <a href="/scripting/running">Running scripts</a>
+  <h5>Swift API</h5>
+  <a href="/scripting/scene" class="active" aria-current="page">Scenes and prims</a>
+  <div class="sub">
+    <a href="#the-scene">The scene</a>
+    <a href="#adding-prims">Adding prims</a>
+    <a href="#prims">Prims</a>
+    <a href="#attributes">Attributes and values</a>
+    <a href="#materials">Materials</a>
+    <a href="#lights">Lights</a>
+    <a href="#variants">Variant sets</a>
+    <a href="#session-layer">The session layer</a>
+    <a href="#selection-and-history">Selection and history</a>
+    <a href="#math">Vectors and axes</a>
+  </div>
+  <a href="/scripting/declarative">Declarative USD</a>
+  <a href="/scripting/modeling">Modeling</a>
+  <a href="/scripting/animation">Animation and posing</a>
+  <a href="/scripting/app">Viewport and app</a>
+  <h5>Games</h5>
+  <a href="/scripting/game">Game scripting</a>
+  <h5>Socket</h5>
+  <a href="/scripting/socket">The script socket</a>
+  <a href="/scripting/ops">Op reference</a>
+  <h5>Learn</h5>
+  <a href="/scripting/examples">Examples</a>
+</nav>
+
+<article class="prose">
+<span class="eyebrow"><span class="dot"></span> Swift API</span>
+<h1>Scenes and prims</h1>
+<p class="lede">
+  The imperative API: the open stage as <code>scene</code>, and every prim on it as a <code>Prim</code> object you can
+  move, rename, reparent, give attributes and bind materials to.
+</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+  <button class="copy" data-copy="#code-17">copy</button>
+  <pre id="code-17"><span class="c-kw">import</span> <span class="c-arg">Kraken</span>
+
+<span class="c-kw">let</span> table = scene[<span class="c-str">"/Kitchen/Table"</span>]!
+table.location.z += <span class="c-num">0.02</span>
+table.material = scene.material(named: <span class="c-str">"Oak"</span>)
+print(table.children.map(\.name))</pre>
+</div>
+
+<h2 id="the-scene">The scene</h2>
+
+<p>
+  <code>scene</code> is the stage open in Kraken right now. There is always exactly one, so it's a global rather than
+  something you create. <code>Scene.new</code> and <code>Scene.open</code> replace what's open without asking to save.
+</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+  <button class="copy" data-copy="#code-18">copy</button>
+  <pre id="code-18"><span class="c-arg">Scene</span>.new(up: .z)                       <span class="c-cmt">// file new, starter prims removed</span>
+<span class="c-arg">Scene</span>.new(up: .y, keepStarter: <span class="c-kw">true</span>)    <span class="c-cmt">// file new, keeping the default cube, light and camera</span>
+<span class="c-arg">Scene</span>.<span class="c-kw">open</span>(<span class="c-str">"Scenes/Kitchen.usda"</span>)       <span class="c-cmt">// relative paths start at the script's folder</span>
+
+scene.save()                            <span class="c-cmt">// file save</span>
+scene.save(to: <span class="c-str">"Kitchen v2.usda"</span>)       <span class="c-cmt">// file save as</span></pre>
+</div>
+
+<h3 id="scene-reference">Scene</h3>
+
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Member</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>static func new(up: Axis = .z, keepStarter: Bool = false) -&gt; Scene</code></td><td>A new untitled stage. Without <code>keepStarter</code> the starter prims are removed.</td></tr>
+    <tr><td><code>static func open(_ path: String) -&gt; Scene</code></td><td>Opens a USD file in place of the current stage.</td></tr>
+    <tr><td><code>func save(to path: String? = nil)</code></td><td>Saves, or saves as. An untitled stage needs a path.</td></tr>
+    <tr><td><code>var file: String?</code></td><td>The open file, <code>nil</code> while untitled.</td></tr>
+    <tr><td><code>var up: Axis</code></td><td>The stage's up axis, <code>.y</code> or <code>.z</code>. Settable.</td></tr>
+    <tr><td><code>var metersPerUnit: Double</code></td><td>How many meters one stage unit is.</td></tr>
+    <tr><td><code>var defaultPrim: Prim?</code></td><td>The prim a reference to this file brings in. Settable.</td></tr>
+    <tr><td><code>var documentation: String</code></td><td>The layer's <code>doc</code> string. Setting it writes it.</td></tr>
+    <tr><td><code>subscript(path: String) -&gt; Prim?</code></td><td>The prim at a path, as the right subclass, or <code>nil</code>.</td></tr>
+    <tr><td><code>var prims: [Prim]</code></td><td>Every prim on the stage, in traversal order.</td></tr>
+    <tr><td><code>var materials: [Material]</code></td><td>Every material.</td></tr>
+    <tr><td><code>func material(named: String) -&gt; Material?</code></td><td>A material by its prim name.</td></tr>
+    <tr><td><code>var cursor: Vec3</code></td><td>The 3D cursor, in meters. Settable.</td></tr>
+    <tr><td><code>var follow: Bool</code></td><td>When true, the view frames what the script builds after each edit.</td></tr>
+    <tr><td><code>func select(_ prims: Prim...)</code></td><td>Replaces the selection.</td></tr>
+    <tr><td><code>func remove(_ prims: Prim...)</code></td><td>Deletes prims, as <b>X</b> does.</td></tr>
+    <tr><td><code>func session(_ body: () -&gt; Void)</code></td><td>Runs <code>body</code> with edits going to the session layer, which is never saved.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>The camera, shading, sun and render feature members are on <a href="/scripting/app">Viewport and app</a>.</p>
+
+<h2 id="adding-prims">Adding prims</h2>
+
+<p>
+  <code>scene.add</code> is the <b>Add</b> menu. It takes a <code>Kind</code>, an optional name, a parent, a location in
+  meters and the same options the add panel shows. It returns the new prim, already selected.
+</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+  <button class="copy" data-copy="#code-19">copy</button>
+  <pre id="code-19"><span class="c-kw">let</span> ball = scene.add(.uvSphere, <span class="c-str">"Ball"</span>, at: [<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">0.25</span>], <span class="c-arg">AddOptions</span>(radius: <span class="c-num">0.25</span>, vertices: <span class="c-num">48</span>, rings: <span class="c-num">24</span>))
+<span class="c-kw">let</span> rig = scene.add(.empty, <span class="c-str">"Rig"</span>)
+<span class="c-kw">let</span> key = scene.add(.areaLight, <span class="c-str">"Key"</span>, <span class="c-kw">in</span>: rig, at: [<span class="c-num">2</span>, -<span class="c-num">2</span>, <span class="c-num">3</span>])
+
+<span class="c-cmt">// a cylinder between two heights, often easier than a center and a depth</span>
+<span class="c-kw">let</span> post = scene.cylinder(<span class="c-str">"Post"</span>, radius: <span class="c-num">0.05</span>, z: <span class="c-num">0</span> ... <span class="c-num">1.2</span>)</pre>
+</div>
+
+<h3 id="kinds">Kinds</h3>
+
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Kind</th><th>Makes</th><th>Options it reads</th></tr></thead>
+  <tbody>
+    <tr><td><code>.plane</code>, <code>.cube</code>, <code>.grid</code></td><td>Mesh</td><td><code>size</code>, and <code>cuts</code> for a grid</td></tr>
+    <tr><td><code>.circle</code></td><td>Mesh</td><td><code>radius</code>, <code>vertices</code></td></tr>
+    <tr><td><code>.uvSphere</code></td><td>Mesh</td><td><code>radius</code>, <code>vertices</code>, <code>rings</code></td></tr>
+    <tr><td><code>.icoSphere</code></td><td>Mesh</td><td><code>radius</code>, <code>subdivisions</code></td></tr>
+    <tr><td><code>.cylinder</code>, <code>.cone</code></td><td>Mesh along z</td><td><code>radius</code>, <code>depth</code>, <code>vertices</code></td></tr>
+    <tr><td><code>.torus</code></td><td>Mesh</td><td><code>majorRadius</code>, <code>minorRadius</code>, <code>majorSegments</code>, <code>minorSegments</code></td></tr>
+    <tr><td><code>.pointLight</code>, <code>.sunLight</code>, <code>.spotLight</code>, <code>.areaLight</code>, <code>.cylinderLight</code></td><td>Light</td><td></td></tr>
+    <tr><td><code>.camera</code></td><td>Camera</td><td></td></tr>
+    <tr><td><code>.empty</code></td><td>Xform with no geometry</td><td></td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  Sizes in <code>AddOptions</code> are meters. Anything you leave out keeps the add panel's default: a 2 m cube or plane,
+  a 1 m radius, a 2 m depth, 32 vertices round and 16 rings.
+</p>
+
+<h2 id="prims">Prims</h2>
+
+<p>
+  A <code>Prim</code> is a handle to a path. Reading a property asks Kraken for the current value, and setting one is an
+  edit, so a prim object never goes stale as long as its path still exists. Renaming or reparenting it through the object
+  updates its path for you.
+</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+  <button class="copy" data-copy="#code-20">copy</button>
+  <pre id="code-20"><span class="c-kw">let</span> crate = scene[<span class="c-str">"/Props/Crate"</span>]!
+
+crate.location = [<span class="c-num">1</span>, <span class="c-num">0</span>, <span class="c-num">0</span>]
+crate.rotation.z = <span class="c-num">45</span>
+crate.scale = [<span class="c-num">1</span>, <span class="c-num">1</span>, <span class="c-num">1.5</span>]
+
+<span class="c-cmt">// several parts at once, one undo step</span>
+crate.transform(location: [<span class="c-num">1</span>, <span class="c-num">0</span>, <span class="c-num">0</span>], rotation: [<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">45</span>])
+
+crate.name = <span class="c-str">"CrateA"</span>           <span class="c-cmt">// renames, fixing what points at it</span>
+crate.parent = scene[<span class="c-str">"/Props/Stack"</span>]   <span class="c-cmt">// reparents, keeping where it stands in the world</span>
+crate.parent = <span class="c-kw">nil</span>              <span class="c-cmt">// moves it to the root</span></pre>
+</div>
+
+<h3 id="prim-reference">Prim</h3>
+
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Member</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>var path: String</code></td><td>The prim path. Updated when the prim is renamed or reparented.</td></tr>
+    <tr><td><code>let type: String</code></td><td>The USD type name, such as <code>Mesh</code>, <code>Xform</code> or <code>SphereLight</code>.</td></tr>
+    <tr><td><code>var name: String</code></td><td>The last path component. Setting it renames the prim.</td></tr>
+    <tr><td><code>var parent: Prim?</code></td><td>The parent, <code>nil</code> at the root. Setting it reparents.</td></tr>
+    <tr><td><code>var children: [Prim]</code></td><td>The prims directly under it.</td></tr>
+    <tr><td><code>var location: Vec3</code></td><td>Local translation in meters.</td></tr>
+    <tr><td><code>var rotation: Vec3</code></td><td>Local rotation in degrees, about x then y then z.</td></tr>
+    <tr><td><code>var scale: Vec3</code></td><td>Local scale.</td></tr>
+    <tr><td><code>func transform(location:rotation:scale:) -&gt; Self</code></td><td>Sets any of the three at once, keeping the rest.</td></tr>
+    <tr><td><code>var material: Material?</code></td><td>The bound material. Setting it binds one.</td></tr>
+    <tr><td><code>subscript(attribute: String) -&gt; Value</code></td><td>Reads or writes an attribute on the current frame.</td></tr>
+    <tr><td><code>func set(_ attribute: String, _ value: Value) -&gt; Self</code></td><td>Writes an attribute and returns the prim, for chaining.</td></tr>
+    <tr><td><code>func joint(_ name: String? = nil) -&gt; Vec3?</code></td><td>Where a joint of the character this prim belongs to stands in the world on this frame, in meters.</td></tr>
+    <tr><td><code>func variantSet(_ name: String) -&gt; VariantSet</code></td><td>A variant set by name, made when first given a variant.</td></tr>
+    <tr><td><code>var variantSets: [VariantSet]</code></td><td>The variant sets authored on the prim.</td></tr>
+    <tr><td><code>func select()</code>, <code>func remove()</code></td><td>Selects it alone, or deletes it.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  Prims compare and hash by path, so they work in sets and as dictionary keys. Their <code>description</code> is the type
+  and path, such as <code>Mesh /Props/Crate</code>.
+</p>
+
+<h3 id="subclasses">Subclasses</h3>
+
+<p>
+  <code>scene[path]</code>, <code>scene.prims</code> and <code>scene.add</code> hand back the subclass that matches the
+  prim's type, so you can cast to reach its own API:
+</p>
+
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Class</th><th>For</th><th>Adds</th></tr></thead>
+  <tbody>
+    <tr><td><code>Mesh</code></td><td><code>Mesh</code> prims</td><td><code>edit { }</code>, <code>subdivision(_:)</code>, <code>data</code>, <code>remesh(_:)</code>. See <a href="/scripting/modeling">Modeling</a>.</td></tr>
+    <tr><td><code>Light</code></td><td>any type ending in <code>Light</code></td><td><code>intensity</code>, <code>exposure</code>, <code>color</code>, <code>radius</code>, <code>length</code>, <code>width</code>, <code>height</code></td></tr>
+    <tr><td><code>Material</code></td><td><code>Material</code> prims</td><td><code>input</code>, <code>metal</code>, <code>dielectric</code>, <code>emission</code>, <code>opacity</code></td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+  <button class="copy" data-copy="#code-21">copy</button>
+  <pre id="code-21"><span class="c-cmt">// every light in the scene a stop brighter</span>
+<span class="c-kw">for</span> <span class="c-kw">case</span> <span class="c-kw">let</span> light <span class="c-kw">as</span> <span class="c-arg">Light</span> <span class="c-kw">in</span> scene.prims
+{
+  light.exposure += <span class="c-num">1</span>
+}</pre>
+</div>
+
+<h2 id="attributes">Attributes and values</h2>
+
+<p>
+  Any USD attribute can be read or written by name with a subscript. The value is a <code>Value</code>, which you can
+  write as a literal:
+</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+  <button class="copy" data-copy="#code-22">copy</button>
+  <pre id="code-22"><span class="c-kw">let</span> lamp = scene[<span class="c-str">"/Rig/Key"</span>]!
+lamp[<span class="c-str">"inputs:intensity"</span>] = <span class="c-num">40</span>              <span class="c-cmt">// a number</span>
+lamp[<span class="c-str">"inputs:color"</span>] = [<span class="c-num">1</span>, <span class="c-num">0.85</span>, <span class="c-num">0.7</span>]      <span class="c-cmt">// three numbers</span>
+lamp[<span class="c-str">"visibility"</span>] = <span class="c-str">"invisible"</span>           <span class="c-cmt">// a token</span>
+scene[<span class="c-str">"/Props/Crate"</span>]![<span class="c-str">"doubleSided"</span>] = <span class="c-kw">true</span>
+
+<span class="c-kw">let</span> intensity = lamp[<span class="c-str">"inputs:intensity"</span>].number ?? <span class="c-num">0</span>
+<span class="c-kw">let</span> tint = lamp[<span class="c-str">"inputs:color"</span>].vector ?? [<span class="c-num">1</span>, <span class="c-num">1</span>, <span class="c-num">1</span>]</pre>
+</div>
+
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Value</th><th>Literal</th><th>Written as</th></tr></thead>
+  <tbody>
+    <tr><td><code>.number(Double)</code></td><td><code>40</code>, <code>0.5</code></td><td>a <code>float</code></td></tr>
+    <tr><td><code>.numbers([Double])</code></td><td><code>[1, 0.85, 0.7]</code></td><td>a <code>float3</code> when there are three</td></tr>
+    <tr><td><code>.flag(Bool)</code></td><td><code>true</code></td><td>1 or 0</td></tr>
+    <tr><td><code>.token(String)</code></td><td><code>"invisible"</code></td><td>a <code>token</code></td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>
+  <code>Value.vector(v)</code> turns a <code>Vec3</code> into a value, and <code>.number</code> and <code>.vector</code>
+  read one back. Reads happen on the current frame, so an animated attribute returns its value at the playhead.
+</p>
+
+<h2 id="materials">Materials</h2>
+
+<p>
+  <code>scene.material(_:)</code> makes a material with a PxrSurface shader and a UsdPreviewSurface that follows it.
+  Its setters return the material, so a look reads as one chain:
+</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+  <button class="copy" data-copy="#code-23">copy</button>
+  <pre id="code-23"><span class="c-kw">let</span> gold = scene.material(<span class="c-str">"Gold"</span>).metal([<span class="c-num">1.0</span>, <span class="c-num">0.77</span>, <span class="c-num">0.34</span>], roughness: <span class="c-num">0.25</span>)
+<span class="c-kw">let</span> paint = scene.material(<span class="c-str">"Paint"</span>).dielectric([<span class="c-num">0.05</span>, <span class="c-num">0.2</span>, <span class="c-num">0.6</span>], roughness: <span class="c-num">0.45</span>)
+<span class="c-kw">let</span> neon = scene.material(<span class="c-str">"Neon"</span>).dielectric(.zero, roughness: <span class="c-num">1</span>).emission([<span class="c-num">1</span>, <span class="c-num">0.2</span>, <span class="c-num">0.6</span>], strength: <span class="c-num">12</span>)
+<span class="c-kw">let</span> glass = scene.material(<span class="c-str">"Haze"</span>).dielectric([<span class="c-num">1</span>, <span class="c-num">1</span>, <span class="c-num">1</span>], roughness: <span class="c-num">0.1</span>).opacity(<span class="c-num">0.2</span>)
+
+<span class="c-cmt">// any pxrsurface input by name</span>
+paint.input(<span class="c-str">"clearcoatFaceColor"</span>, [<span class="c-num">0.04</span>, <span class="c-num">0.04</span>, <span class="c-num">0.04</span>]).input(<span class="c-str">"clearcoatRoughness"</span>, <span class="c-num">0.05</span>)
+
+scene[<span class="c-str">"/Props/Crate"</span>]!.material = paint</pre>
+</div>
+
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Member</th><th>Sets</th></tr></thead>
+  <tbody>
+    <tr><td><code>input(_ name: String, _ value: Value)</code></td><td>Any PxrSurface input, with or without the <code>inputs:</code> prefix. Three numbers are written as a color.</td></tr>
+    <tr><td><code>metal(_ color: Vec3, roughness:)</code></td><td>No diffuse, the color as the specular face color, white edges.</td></tr>
+    <tr><td><code>dielectric(_ color: Vec3, roughness:)</code></td><td>The color as diffuse, with a 4% specular face, for paint, plastic, wood or stone.</td></tr>
+    <tr><td><code>emission(_ color: Vec3, strength:)</code></td><td>Glow color and gain.</td></tr>
+    <tr><td><code>opacity(_ presence: Double)</code></td><td>1 is solid, 0 is gone.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>Pass <code>in:</code> a prim, such as a <code>Looks</code> scope, to make the material under it.</p>
+
+<h2 id="lights">Lights</h2>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+  <button class="copy" data-copy="#code-24">copy</button>
+  <pre id="code-24"><span class="c-kw">let</span> key = scene.add(.areaLight, <span class="c-str">"Key"</span>, at: [<span class="c-num">2</span>, -<span class="c-num">2</span>, <span class="c-num">3</span>]) <span class="c-kw">as</span>! <span class="c-arg">Light</span>
+key.width = <span class="c-num">1.5</span>
+key.height = <span class="c-num">1</span>
+key.intensity = <span class="c-num">30</span>
+key.color = [<span class="c-num">1</span>, <span class="c-num">0.92</span>, <span class="c-num">0.82</span>]
+key.rotation = [<span class="c-num">50</span>, <span class="c-num">0</span>, <span class="c-num">45</span>]
+
+<span class="c-kw">let</span> sun = scene.add(.sunLight, <span class="c-str">"Sun"</span>) <span class="c-kw">as</span>! <span class="c-arg">Light</span>
+sun.exposure = <span class="c-num">2</span></pre>
+</div>
+
+<p>
+  <code>radius</code> applies to sphere, disk and cylinder lights, <code>length</code> to cylinder lights, and
+  <code>width</code> and <code>height</code> to rect lights. Each is the light's <code>inputs:</code> attribute of the
+  same name.
+</p>
+
+<h2 id="variants">Variant sets</h2>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+  <button class="copy" data-copy="#code-25">copy</button>
+  <pre id="code-25"><span class="c-kw">let</span> lamp = scene[<span class="c-str">"/Props/Lamp"</span>]!
+<span class="c-kw">let</span> state = lamp.variantSet(<span class="c-str">"state"</span>)
+
+state.add(<span class="c-str">"off"</span>, <span class="c-str">"on"</span>)
+state.edit(<span class="c-str">"on"</span>)
+{
+  <span class="c-cmt">// edits in here are authored inside the "on" variant</span>
+  lamp[<span class="c-str">"inputs:intensity"</span>] = <span class="c-num">25</span>
+}
+
+state.selection = <span class="c-str">"on"</span>
+print(state.variants, state.selection ?? <span class="c-str">"none"</span>)</pre>
+</div>
+
+<p>
+  <code>edit(_:_:)</code> adds the variant if it's missing, points the edit target inside it for the body, and puts the
+  edit target back after. The <a href="/scripting/declarative#variants">declarative builder</a> has
+  <code>Variant</code> and <code>SelectVariant</code> for the same thing inside a tree.
+</p>
+
+<h2 id="session-layer">The session layer</h2>
+
+<p>
+  Edits made inside <code>scene.session { }</code> go to the stage's session layer, which the viewport shows but saving
+  never writes. Use it for backdrops, guides, helper lights and anything else that should frame the work without becoming
+  part of it.
+</p>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+  <button class="copy" data-copy="#code-26">copy</button>
+  <pre id="code-26">scene.session
+{
+  <span class="c-kw">let</span> backdrop = scene.add(.plane, <span class="c-str">"Backdrop"</span>, at: [<span class="c-num">0</span>, <span class="c-num">3</span>, <span class="c-num">2</span>], <span class="c-arg">AddOptions</span>(size: <span class="c-num">8</span>))
+  backdrop.rotation = [<span class="c-num">90</span>, <span class="c-num">0</span>, <span class="c-num">0</span>]
+  backdrop.material = scene.material(<span class="c-str">"Backdrop"</span>).dielectric([<span class="c-num">0.03</span>, <span class="c-num">0.03</span>, <span class="c-num">0.035</span>], roughness: <span class="c-num">0.7</span>)
+}</pre>
+</div>
+
+<h2 id="selection-and-history">Selection and history</h2>
+
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+  <button class="copy" data-copy="#code-27">copy</button>
+  <pre id="code-27">scene.select(scene[<span class="c-str">"/Props/Crate"</span>]!, scene[<span class="c-str">"/Props/Barrel"</span>]!)
+scene.remove(scene[<span class="c-str">"/Props/Old"</span>]!)
+
+<span class="c-arg">Kraken</span>.undo()
+<span class="c-arg">Kraken</span>.redo()
+<span class="c-arg">Kraken</span>.status(<span class="c-str">"props tidied"</span>)   <span class="c-cmt">// text in the status bar</span></pre>
+</div>
+
+<p>
+  To read the undo history, join meshes, select a whole hierarchy or retype a prim, use the matching
+  <a href="/scripting/ops#scene-and-prims">ops</a> through <code>Kraken.call</code>.
+</p>
+
+<h2 id="math">Vectors and axes</h2>
+
+<p><code>Vec3</code> is <code>SIMD3&lt;Double&gt;</code>, so it has arithmetic and array literals built in. ScriptKit adds:</p>
+
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Member</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>.up</code>, <code>.down</code>, <code>.right</code>, <code>.left</code>, <code>.forward</code>, <code>.back</code></td><td>Unit vectors for a z up stage: up is +z, forward is +y.</td></tr>
+    <tr><td><code>length</code>, <code>normalized</code></td><td>Length, and the vector scaled to length 1.</td></tr>
+    <tr><td><code>dot(_:)</code>, <code>cross(_:)</code>, <code>distance(to:)</code></td><td>The usual.</td></tr>
+    <tr><td><code>radial</code></td><td>Distance from the z axis.</td></tr>
+    <tr><td><code>azimuth</code></td><td>Degrees around z from +x, 0 to 360.</td></tr>
+    <tr><td><code>Axis.x</code>, <code>.y</code>, <code>.z</code></td><td>An axis, with <code>.vector</code> for its unit vector.</td></tr>
+    <tr><td><code>ClosedRange&lt;Double&gt;.middle</code>, <code>.span</code></td><td>The midpoint and length of a range, handy for <code>z: 0 ... 1.2</code>.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="docs-pager">
+  <a class="prev" href="/scripting/running"><span>Previous</span>Running scripts</a>
+  <a class="next" href="/scripting/declarative"><span>Next</span>Declarative USD</a>
+</div>
+</article>
+</div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-mark"><svg class="orca" viewBox="0.17 0.19 32.95 49.61" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="m4.87,33.98S1.37,31.13.3,24.1c-.31-2.73.01-5.38,1.02-7.94,1.15-2.93,2.99-5.33,5.51-7.22.5-.38,1.05-.69,1.46-1.18.6-.71.79-1.52.68-2.42-.09-.68-.33-1.3-.59-1.92-.16-.39-.34-.77-.39-1.19-.1-.79.33-1.48,1.07-1.77.78-.31,1.59-.3,2.4-.17,1.26.21,2.48.59,3.67,1.04,2.19.81,4.27,1.85,6.25,3.09,2.3,1.44,4.41,3.11,6.27,5.1,1.34,1.44,2.51,3,3.44,4.73,1.81,3.37,2.41,6.95,1.76,10.73-.23,1.32-.62,2.58-1.3,3.74-1.22,2.09-3.05,3.12-5.46,3.16-1.32.02-2.55-.3-3.75-.81-1.13-.48-2.21-1.05-3.26-1.67-1.17-.69-9.85-6.99-12.05-7.47-1.8.32-3.36.8-4.12,2.47-3.46,3.39,1.97,9.55,1.97,9.55h0Zm17.95-8.31c0-.82-.98-1.62-1.82-1.49-.66.11-.99.67-.76,1.3.23.63.88,1.1,1.55,1.11.59.01,1.03-.38,1.03-.92h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m21.49,33.4c.27-.15-7.4,8.63-16.65.59-2.3-2-6.77-12.09.52-12.29,4.64-.13,11.83,6.48,11.83,6.48-2.9-1.96-8.72-5.94-12.24-2.8-4.78,4.27,2.44,15.66,16.53,8.02h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m14.91,35.81c1.07-.31,2.07-.81,3.09-1.24,1.07-.46,2.15-.9,3.3-1.14.71-.15,1.49-.14,1.99.01-.56.82-1.03,1.68-1.56,2.52-.21.34-.46.66-.73.95-1.19,1.26-2.65,1.79-4.28,1.81-.41,0-.83,0-1.32,0,.73.15,1.38.31,2.01.55,1.59.6,2.53,1.76,2.92,3.38.42,1.77.69,3.57,1.15,5.34.14.55.27,1.1.46,1.63.05.13.05.18-.12.16-1.76-.24-3.47-.66-5.02-1.56-1.39-.8-2.48-1.92-3.33-3.28-.8-1.27-1.36-2.65-1.97-4.01-.32-.71-.53-1.29-.95-1.92-.45-.68-1.06-1.25-1.75-1.7-2.84-1.82-4.47-3.89-4.52-3.94,0,0,2.96,3.58,8.5,3.04.73-.15,1.46-.3,2.15-.6h0Z" fill="currentColor" stroke-width="0"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".4" d="m22.82,25.67c0,.54-.44.93-1.03.92-.67-.01-1.32-.48-1.55-1.11s.1-1.19.76-1.3c.84-.14,1.83.67,1.82,1.49h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".28" d="m30.62,9.58s-.06-.02-.06-.06v-1.16s.02-.06.06-.06h.6c.27,0,.35.12.35.3v.08c0,.1-.03.17-.1.2.13.01.22.11.22.26v.38s-.02.06-.06.06h-.28s-.06-.02-.06-.06v-.27c0-.05-.02-.08-.07-.08h-.25v.35s-.02.06-.06.06h-.28Zm.34-.74h.13c.06,0,.08-.04.08-.08v-.06s-.02-.08-.08-.08h-.13v.23Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".28" d="m31.12,10.36c-.78,0-1.42-.64-1.42-1.42s.64-1.42,1.42-1.42,1.42.64,1.42,1.42-.64,1.42-1.42,1.42Zm0-2.51c-.6,0-1.09.49-1.09,1.09s.49,1.09,1.09,1.09,1.09-.49,1.09-1.09-.49-1.09-1.09-1.09Z" fill="currentColor"/></svg><strong>Wabi Foundation</strong></div>
+        <p>Akari (灯り) means light. The name is most of the pitch.</p>
+      </div>
+      <div>
+        <h5>Project</h5>
+        <a href="/akari">Rendering</a>
+        <a href="/kraken">Workspace</a>
+        <a href="/scripting/">Scripting</a>
+        <a href="/#quickstart">Quickstart</a>
+        <a href="/#scenes">Scenes</a>
+      </div>
+      <div>
+        <h5>Source</h5>
+        <a href="https://github.com/wabiverse/Akari">Repository</a>
+        <a href="https://github.com/wabiverse/Akari/releases">Releases</a>
+        <a href="https://github.com/wabiverse/Akari/issues">Issues</a>
+        <a href="/credits">Credits &amp; licenses</a>
+        <a href="/privacy">Privacy</a>
+      </div>
+      <div>
+        <h5>Upstream</h5>
+        <a href="https://openusd.org">OpenUSD</a>
+        <a href="https://codeberg.org/meshula/LabGL">LabGL / LabFX</a>
+        <a href="https://swift.org">Swift</a>
+        <a href="https://vimeo.com/1241690263">Demo reel</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© <span data-year>2026</span> Wabi Foundation · BSD 3-Clause</span>
+      <span>Built with OpenUSD, Hydra, LabFX and Swift</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
