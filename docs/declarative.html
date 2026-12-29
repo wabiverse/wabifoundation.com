@@ -52,7 +52,7 @@
   <a href="/docs/">Overview</a>
   <a href="/docs/hello-world">Hello world</a>
   <a href="/docs/running">Running scripts</a>
-  <h5>Swift API</h5>
+  <h5>Build</h5>
   <a href="/docs/scene">Scenes and prims</a>
   <a href="/docs/declarative" class="active" aria-current="page">Declarative USD</a>
   <div class="sub">
@@ -65,11 +65,22 @@
     <a href="#a-whole-prop">A whole prop</a>
     <a href="#mixing-styles">Mixing the two styles</a>
   </div>
+  <a href="/docs/look">Materials, lights and cameras</a>
   <a href="/docs/modeling">Modeling</a>
+  <a href="/docs/sculpting">Sculpting</a>
+  <a href="/docs/cloth">Cloth</a>
+  <h5>Nodes</h5>
+  <a href="/docs/nodes">Node graphs</a>
+  <a href="/docs/node-language">The node language</a>
+  <h5>Animate</h5>
   <a href="/docs/animation">Animation and posing</a>
+  <a href="/docs/rigging">Rigging</a>
+  <h5>App</h5>
   <a href="/docs/app">Viewport and app</a>
+  <a href="/docs/render">Rendering and pictures</a>
   <h5>Games</h5>
   <a href="/docs/game">Game scripting</a>
+  <a href="/docs/game-graphs">Game graphs</a>
   <h5>Learn</h5>
   <a href="/docs/examples">Examples</a>
   <h5>Low level</h5>
@@ -78,22 +89,24 @@
 </nav>
 
 <article class="prose">
-<span class="eyebrow"><span class="dot"></span> Swift API</span>
+<span class="eyebrow"><span class="dot"></span> Build</span>
 <h1>Declarative USD</h1>
 <p class="lede">
-  A <code>.usda</code> file is a tree: prims inside prims, each with a type, a name and its attributes. The scene
-  builder lets you write that tree in Swift, with the same nesting, plus the things a text file can't do: loops,
-  functions, math and mesh edits.
+  A <code>.usda</code> file is a tree: prims inside prims, each with a type, a name and its attributes. The
+  scene builder lets you write that tree in Swift, with the same nesting, plus the things a text file can't
+  do: loops, functions, math and mesh edits.
 </p>
 
 <h2 id="a-tree-of-prims">A tree of prims</h2>
 
-<p>Here is a small table, as a <code>.usda</code> file would lay it out, with the mesh data left out:</p>
+<p>
+  Here is a small table, as a <code>.usda</code> file would lay it out, with the mesh data left out:
+</p>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> the shape of the stage</div>
-  <button class="copy" data-copy="#code-29">copy</button>
-  <pre id="code-29" class="lang-usda"><span class="c-kw">def</span> <span class="c-type">Xform</span> <span class="c-name">"Table"</span>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> the shape of the stage</div>
+<button class="copy" data-copy="#code-1">copy</button>
+<pre id="code-1" class="lang-usda"><span class="c-kw">def</span> <span class="c-type">Xform</span> <span class="c-name">"Table"</span>
 {
     <span class="c-kw">def</span> <span class="c-type">Scope</span> <span class="c-name">"Looks"</span>
     {
@@ -109,12 +122,14 @@
 }</pre>
 </div>
 
-<p>And here is the script that builds it:</p>
+<p>
+  And here is the script that builds it:
+</p>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> table.swift</div>
-  <button class="copy" data-copy="#code-30">copy</button>
-  <pre id="code-30" class="lang-swift"><span class="c-type">Scene</span>.<span class="c-fn">new</span>(<span class="c-label">up</span>: .<span class="c-case">z</span>)
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> table.swift</div>
+<button class="copy" data-copy="#code-2">copy</button>
+<pre id="code-2" class="lang-swift"><span class="c-type">Scene</span>.<span class="c-fn">new</span>(<span class="c-label">up</span>: .<span class="c-case">z</span>)
 
 <span class="c-kw">let</span> corners: [(<span class="c-label">x</span>: <span class="c-type">Double</span>, <span class="c-label">y</span>: <span class="c-type">Double</span>)] <span class="c-op">=</span> [(<span class="c-op">-</span><span class="c-num">0.72</span>, <span class="c-op">-</span><span class="c-num">0.37</span>), (<span class="c-num">0.72</span>, <span class="c-op">-</span><span class="c-num">0.37</span>), (<span class="c-op">-</span><span class="c-num">0.72</span>, <span class="c-num">0.37</span>), (<span class="c-num">0.72</span>, <span class="c-num">0.37</span>)]
 
@@ -145,32 +160,40 @@ scene.<span class="c-fn">save</span>(<span class="c-label">to</span>: <span clas
 </div>
 
 <p>
-  The braces are the hierarchy. A node's children go in its trailing closure, and the builder makes them under it in the
-  order they're written. When the script runs, every node becomes the same edit the interface would make, so the result is
-  a plain USD stage: open <code>Table.usda</code> in any USD tool and it's all there.
+  The braces are the hierarchy. A node's children go in its trailing closure, and the builder makes them under
+  it in the order they're written. When the script runs, every node becomes the same edit the interface would
+  make, so the result is a plain USD stage: open <code>Table.usda</code> in any USD tool and it's all there.
 </p>
 
 <h2 id="how-it-builds">How a tree builds</h2>
 
-<p><code>scene.build { }</code> walks the tree top to bottom. For each node it:</p>
+<p>
+  <code>scene.build { }</code> walks the tree top to bottom. For each node it:
+</p>
 
-<ol>
+<ul>
   <li>makes the prim under its parent, or at the root of the stage for the outermost nodes,</li>
   <li>builds its children under it,</li>
-  <li>runs the node's modifiers, such as <code>.material</code> or <code>.edit</code>, in the order they were chained,</li>
+  <li>runs the node's modifiers, such as <code>.material</code> or <code>.edit</code>, in the order they were
+    chained,</li>
   <li>runs anything that has to come last, such as the crease pass of <code>.subdivision(creasing:)</code>.</li>
-</ol>
+</ul>
 
 <p>
-  Because children are made before a node's modifiers run, a modifier can use what its children made. Because siblings are
-  made in order, a <code>.material("Oak")</code> on a later sibling finds the <code>Oak</code> made by an earlier one.
-  <code>build</code> returns the top level prims it made.
+  With no parent given, the tree goes inside the selected group when a single group is selected, the same as
+  <a href="/docs/scene#where-it-goes"><code>scene.add</code></a>. Pass <code>in:</code> to say where it goes.
+</p>
+
+<p>
+  Because children are made before a node's modifiers run, a modifier can use what its children made. Because
+  siblings are made in order, a <code>.material("Oak")</code> on a later sibling finds the <code>Oak</code>
+  made by an earlier one. <code>build</code> returns the top level prims it made.
 </p>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-31">copy</button>
-  <pre id="code-31" class="lang-swift"><span class="c-kw">let</span> made <span class="c-op">=</span> scene.<span class="c-fn">build</span>(<span class="c-kw">in</span>: scene[<span class="c-str">"/Set"</span>])
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-3">copy</button>
+<pre id="code-3" class="lang-swift"><span class="c-kw">let</span> made <span class="c-op">=</span> scene.<span class="c-fn">build</span>(<span class="c-label">in</span>: scene[<span class="c-str">"/Set"</span>])
 {
   <span class="c-type">Sphere</span>(<span class="c-str">"Moon"</span>, <span class="c-label">radius</span>: <span class="c-num">0.4</span>, <span class="c-label">at</span>: [<span class="c-num">3</span>, <span class="c-num">2</span>, <span class="c-num">4</span>])
 }
@@ -183,12 +206,12 @@ scene.<span class="c-fn">save</span>(<span class="c-label">to</span>: <span clas
 
 <div class="tbl-wrap">
 <table class="tbl">
-  <thead><tr><th>Node</th><th>Makes</th></tr></thead>
-  <tbody>
-    <tr><td><code>Xform(_ name) { … }</code></td><td>An <code>Xform</code> with a transform, holding its children.</td></tr>
-    <tr><td><code>Scope(_ name) { … }</code></td><td>A <code>Scope</code>, a group with no transform, such as a <code>Looks</code> folder for materials.</td></tr>
-    <tr><td><code>Within(_ name) { … }</code></td><td>Nothing new. Builds its children inside an existing child of the current parent.</td></tr>
-  </tbody>
+<thead><tr><th>Node</th><th>Makes</th></tr></thead>
+<tbody>
+<tr><td><code>Xform(_ name) { … }</code></td><td>An <code>Xform</code> with a transform, holding its children.</td></tr>
+<tr><td><code>Scope(_ name) { … }</code></td><td>A <code>Scope</code>, a group with no transform, such as a <code>Looks</code> folder for materials.</td></tr>
+<tr><td><code>Within(_ name) { … }</code></td><td>Nothing new. Builds its children inside an existing child of the current parent.</td></tr>
+</tbody>
 </table>
 </div>
 
@@ -196,16 +219,17 @@ scene.<span class="c-fn">save</span>(<span class="c-label">to</span>: <span clas
 
 <div class="tbl-wrap">
 <table class="tbl">
-  <thead><tr><th>Node</th><th>Makes</th></tr></thead>
-  <tbody>
-    <tr><td><code>Cube(_ name, size:, at:)</code></td><td>A cube <code>size</code> meters on each side.</td></tr>
-    <tr><td><code>Plane(_ name, size:, at:)</code></td><td>A square plane facing up.</td></tr>
-    <tr><td><code>Sphere(_ name, radius:, at:, segments: 32, rings: 16)</code></td><td>A UV sphere.</td></tr>
-    <tr><td><code>Cylinder(_ name, radius:, z:, center: (0, 0), vertices: 32)</code></td><td>A cylinder standing between two heights, such as <code>z: 0 ... 0.72</code>.</td></tr>
-    <tr><td><code>Cone(_ name, radius:, z:, center: (0, 0), vertices: 32)</code></td><td>A cone between two heights.</td></tr>
-    <tr><td><code>Torus(_ name, radius:, thickness:, at:, segments: 48, sides: 12)</code></td><td>A ring of the given radius, with a tube this thick.</td></tr>
-    <tr><td><code>Primitive(_ kind, _ name, at:, _ options)</code></td><td>Any <a href="/docs/scene#kinds">kind</a> the <b>Add</b> menu has, with full <code>AddOptions</code>.</td></tr>
-  </tbody>
+<thead><tr><th>Node</th><th>Makes</th></tr></thead>
+<tbody>
+<tr><td><code>Cube(_ name, size:, at:)</code></td><td>A cube <code>size</code> meters on each side.</td></tr>
+<tr><td><code>Plane(_ name, size:, at:)</code></td><td>A square plane facing up.</td></tr>
+<tr><td><code>Sphere(_ name, radius:, at:, segments: 32, rings: 16)</code></td><td>A UV sphere.</td></tr>
+<tr><td><code>Cylinder(_ name, radius:, z:, center: (0, 0), vertices: 32)</code></td><td>A cylinder standing between two heights, such as <code>z: 0 ... 0.72</code>.</td></tr>
+<tr><td><code>Cone(_ name, radius:, z:, center: (0, 0), vertices: 32)</code></td><td>A cone between two heights.</td></tr>
+<tr><td><code>Torus(_ name, radius:, thickness:, at:, segments: 48, sides: 12)</code></td><td>A ring of the given radius, with a tube this thick.</td></tr>
+<tr><td><code>Primitive(_ kind, _ name, at:, _ options)</code></td><td>Any <a href="/docs/scene#kinds">kind</a> the <b>Add</b> menu has, with full <code>AddOptions</code>.</td></tr>
+<tr><td><code>Asset(_ name)</code></td><td>A model from the asset library, such as <code>Asset("Ashen Wayfarer")</code>.</td></tr>
+</tbody>
 </table>
 </div>
 
@@ -213,41 +237,43 @@ scene.<span class="c-fn">save</span>(<span class="c-label">to</span>: <span clas
 
 <div class="tbl-wrap">
 <table class="tbl">
-  <thead><tr><th>Node</th><th>Makes</th></tr></thead>
-  <tbody>
-    <tr><td><code>PointLight(_ name, at:, radius:, intensity:, color:)</code></td><td>A sphere light.</td></tr>
-    <tr><td><code>AreaLight(_ name, at:, width:, height:, intensity:, color:)</code></td><td>A rect light.</td></tr>
-    <tr><td><code>CylinderLight(_ name, at:, radius:, length:, intensity:, color:)</code></td><td>A tube of light along x.</td></tr>
-    <tr><td><code>SunLight(_ name, intensity:, color:)</code></td><td>A distant light.</td></tr>
-  </tbody>
+<thead><tr><th>Node</th><th>Makes</th></tr></thead>
+<tbody>
+<tr><td><code>PointLight(_ name, at:, radius:, intensity:, color:)</code></td><td>A sphere light.</td></tr>
+<tr><td><code>AreaLight(_ name, at:, width:, height:, intensity:, color:)</code></td><td>A rect light.</td></tr>
+<tr><td><code>CylinderLight(_ name, at:, radius:, length:, intensity:, color:)</code></td><td>A tube of light along x.</td></tr>
+<tr><td><code>SunLight(_ name, intensity:, color:)</code></td><td>A distant light.</td></tr>
+</tbody>
 </table>
 </div>
 
-<p>Every light argument is optional. Anything left out keeps Kraken's default for that light.</p>
+<p>
+  Every light argument is optional. Anything left out keeps Kraken's default for that light.
+</p>
 
 <h3 id="materials">Materials</h3>
 
 <p>
-  <code>Surface(_ name, _ look)</code> makes a material under the current parent and gives it a <code>Look</code>. Other
-  nodes bind it by name with <code>.material(_:)</code>.
+  <code>Surface(_ name, _ look)</code> makes a material under the current parent and gives it a
+  <code>Look</code>. Other nodes bind it by name with <code>.material(_:)</code>.
 </p>
 
 <div class="tbl-wrap">
 <table class="tbl">
-  <thead><tr><th>Look</th><th>For</th></tr></thead>
-  <tbody>
-    <tr><td><code>.metal(_ color, roughness:)</code></td><td>Bare metal, the color tinting its reflection.</td></tr>
-    <tr><td><code>.dielectric(_ color, roughness:)</code></td><td>Paint, plastic, wood, stone, cloth.</td></tr>
-    <tr><td><code>.emissive(_ color, strength:, opacity: 1)</code></td><td>Something that glows, optionally see through.</td></tr>
-    <tr><td><code>Look { material in … }</code></td><td>Your own, with any <a href="/docs/scene#materials">material</a> calls.</td></tr>
-  </tbody>
+<thead><tr><th>Look</th><th>For</th></tr></thead>
+<tbody>
+<tr><td><code>.metal(_ color, roughness:)</code></td><td>Bare metal, the color tinting its reflection.</td></tr>
+<tr><td><code>.dielectric(_ color, roughness:)</code></td><td>Paint, plastic, wood, stone, cloth.</td></tr>
+<tr><td><code>.emissive(_ color, strength:, opacity: 1)</code></td><td>Something that glows, optionally see through.</td></tr>
+<tr><td><code>Look { material in … }</code></td><td>Your own, with any <a href="/docs/look#materials">material</a> calls.</td></tr>
+</tbody>
 </table>
 </div>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-32">copy</button>
-  <pre id="code-32" class="lang-swift"><span class="c-kw">extension</span> <span class="c-type">Look</span>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-4">copy</button>
+<pre id="code-4" class="lang-swift"><span class="c-kw">extension</span> <span class="c-type">Look</span>
 {
   <span class="c-cmt">// a satin car paint with a clear coat over it</span>
   <span class="c-kw">static</span> <span class="c-kw">func</span> <span class="c-fn">carPaint</span>(<span class="c-kw">_</span> <span class="c-label">color</span>: <span class="c-type">Vec3</span>) <span class="c-op">-&gt;</span> <span class="c-type">Look</span>
@@ -264,26 +290,28 @@ scene.<span class="c-fn">save</span>(<span class="c-label">to</span>: <span clas
 
 <h2 id="modifiers">Modifiers</h2>
 
-<p>Modifiers chain onto any node and run once it, and its children, are built:</p>
+<p>
+  Modifiers chain onto any node and run once it, and its children, are built:
+</p>
 
 <div class="tbl-wrap">
 <table class="tbl">
-  <thead><tr><th>Modifier</th><th>Does</th></tr></thead>
-  <tbody>
-    <tr><td><code>.transform(location:rotation:scale:)</code></td><td>Sets the local transform, meters and degrees.</td></tr>
-    <tr><td><code>.material(_ name)</code></td><td>Binds a material by name. Stops the script if there's no such material.</td></tr>
-    <tr><td><code>.set(_ attribute, _ value)</code></td><td>Writes any attribute, such as <code>.set("doubleSided", true)</code>.</td></tr>
-    <tr><td><code>.edit { mesh in … }</code></td><td>Opens the mesh in edit mode and runs your <a href="/docs/modeling">edits</a>, then leaves edit mode.</td></tr>
-    <tr><td><code>.subdivision(_ scheme = .catmullClark, creasing: angle)</code></td><td>Subdivides the mesh as it renders. With <code>creasing</code>, every edge sharper than the angle is creased hard, after all other edits.</td></tr>
-    <tr><td><code>.then { prim in … }</code></td><td>Runs any code with the built prim.</td></tr>
-  </tbody>
+<thead><tr><th>Modifier</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td><code>.transform(location:rotation:scale:)</code></td><td>Sets the local transform, meters and degrees.</td></tr>
+<tr><td><code>.material(_ name)</code></td><td>Binds a material by name. Stops the script if there's no such material.</td></tr>
+<tr><td><code>.set(_ attribute, _ value)</code></td><td>Writes any attribute, such as <code>.set("doubleSided", true)</code>.</td></tr>
+<tr><td><code>.edit { mesh in … }</code></td><td>Opens the mesh in edit mode and runs your <a href="/docs/modeling">edits</a>, then leaves edit mode.</td></tr>
+<tr><td><code>.subdivision(_ scheme = .catmullClark, creasing: angle)</code></td><td>Subdivides the mesh as it renders. With <code>creasing</code>, every edge sharper than the angle is creased hard, after all other edits.</td></tr>
+<tr><td><code>.then { prim in … }</code></td><td>Runs any code with the built prim.</td></tr>
+</tbody>
 </table>
 </div>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-33">copy</button>
-  <pre id="code-33" class="lang-swift"><span class="c-type">Cylinder</span>(<span class="c-str">"Mug"</span>, <span class="c-label">radius</span>: <span class="c-num">0.045</span>, <span class="c-label">z</span>: <span class="c-num">0.76</span> <span class="c-op">...</span> <span class="c-num">0.86</span>)
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-5">copy</button>
+<pre id="code-5" class="lang-swift"><span class="c-type">Cylinder</span>(<span class="c-str">"Mug"</span>, <span class="c-label">radius</span>: <span class="c-num">0.045</span>, <span class="c-label">z</span>: <span class="c-num">0.76</span> <span class="c-op">...</span> <span class="c-num">0.86</span>)
   .<span class="c-fn">edit</span>
   { mesh <span class="c-kw">in</span>
     <span class="c-cmt">// hollow the top</span>
@@ -297,12 +325,14 @@ scene.<span class="c-fn">save</span>(<span class="c-label">to</span>: <span clas
 
 <h2 id="swift-in-the-tree">Swift in the tree</h2>
 
-<p>The builder is a Swift result builder, so a tree can branch and loop:</p>
+<p>
+  The builder is a Swift result builder, so a tree can branch and loop:
+</p>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-34">copy</button>
-  <pre id="code-34" class="lang-swift"><span class="c-kw">let</span> lit <span class="c-op">=</span> <span class="c-kw">true</span>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-6">copy</button>
+<pre id="code-6" class="lang-swift"><span class="c-kw">let</span> lit <span class="c-op">=</span> <span class="c-kw">true</span>
 
 scene.<span class="c-fn">build</span>
 {
@@ -322,14 +352,14 @@ scene.<span class="c-fn">build</span>
 </div>
 
 <p>
-  Parts you use more than once go in functions. A function that returns a single <code>Node</code> can be used anywhere
-  a node can, and one marked <code>@SceneBuilder</code> returns a whole group of them:
+  Parts you use more than once go in functions. A function that returns a single <code>Node</code> can be used
+  anywhere a node can, and one marked <code>@SceneBuilder</code> returns a whole group of them:
 </p>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-35">copy</button>
-  <pre id="code-35" class="lang-swift"><span class="c-cmt">// a mesh that's smooth, two sided and wearing a material</span>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-7">copy</button>
+<pre id="code-7" class="lang-swift"><span class="c-cmt">// a mesh that's smooth, two sided and wearing a material</span>
 <span class="c-kw">func</span> <span class="c-fn">part</span>(<span class="c-kw">_</span> <span class="c-label">node</span>: <span class="c-type">Node</span>, <span class="c-kw">_</span> <span class="c-label">material</span>: <span class="c-type">String</span>) <span class="c-op">-&gt;</span> <span class="c-type">Node</span>
 {
   node.<span class="c-fn">set</span>(<span class="c-str">"doubleSided"</span>, <span class="c-kw">true</span>).<span class="c-fn">subdivision</span>(<span class="c-label">creasing</span>: <span class="c-num">30</span>).<span class="c-fn">material</span>(material)
@@ -337,7 +367,7 @@ scene.<span class="c-fn">build</span>
 
 <span class="c-cmt">// a bulb and the light inside it</span>
 <span class="c-attr">@SceneBuilder</span>
-<span class="c-kw">func</span> <span class="c-fn">bulb</span>(<span class="c-kw">_</span> <span class="c-label">name</span>: <span class="c-type">String</span>, <span class="c-label">at</span> <span class="c-label">spot</span>: <span class="c-type">Vec3</span>, <span class="c-label">color</span>: <span class="c-type">Vec3</span>) <span class="c-op">-&gt;</span> [<span class="c-type">Node</span>]
+<span class="c-kw">func</span> <span class="c-fn">bulb</span>(<span class="c-kw">_</span> <span class="c-label">name</span>: <span class="c-type">String</span>, at spot: <span class="c-type">Vec3</span>, <span class="c-label">color</span>: <span class="c-type">Vec3</span>) <span class="c-op">-&gt;</span> [<span class="c-type">Node</span>]
 {
   <span class="c-fn">part</span>(<span class="c-type">Sphere</span>(<span class="c-str">"</span><span class="c-interp">\(</span>name<span class="c-interp">)</span><span class="c-str">Glass"</span>, <span class="c-label">radius</span>: <span class="c-num">0.06</span>, <span class="c-label">at</span>: spot), <span class="c-str">"Glass"</span>)
   <span class="c-type">PointLight</span>(<span class="c-str">"</span><span class="c-interp">\(</span>name<span class="c-interp">)</span><span class="c-str">Light"</span>, <span class="c-label">at</span>: spot, <span class="c-label">radius</span>: <span class="c-num">0.04</span>, <span class="c-label">intensity</span>: <span class="c-num">15</span>, <span class="c-label">color</span>: color)
@@ -348,14 +378,14 @@ scene.<span class="c-fn">build</span>
 
 <p>
   <code>Variant(set, variant) { … }</code> builds its children inside a variant of the parent prim, and
-  <code>SelectVariant(set, variant)</code> picks which one the stage shows. Inside a variant, <code>Within</code> reaches
-  back into prims made outside it, so a variant can add to them:
+  <code>SelectVariant(set, variant)</code> picks which one the stage shows. Inside a variant,
+  <code>Within</code> reaches back into prims made outside it, so a variant can add to them:
 </p>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-36">copy</button>
-  <pre id="code-36" class="lang-swift">scene.<span class="c-fn">build</span>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-8">copy</button>
+<pre id="code-8" class="lang-swift">scene.<span class="c-fn">build</span>
 {
   <span class="c-type">Xform</span>(<span class="c-str">"Lantern"</span>)
   {
@@ -388,14 +418,14 @@ scene.<span class="c-fn">build</span>
 <h2 id="a-whole-prop">A whole prop</h2>
 
 <p>
-  The lightsaber that ships with Kraken, <code>Scenes/Lightsaber.swift</code>, is built this way: a hilt of a dozen
-  turned parts, each a cylinder shaped in edit mode, and a blade with a dark and a light variant. This is its outline:
+  The lightsaber in Kraken's asset library is built this way: a hilt of a dozen turned parts, each a cylinder
+  shaped in edit mode, and a blade with a dark and a light variant. This is its outline:
 </p>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-37">copy</button>
-  <pre id="code-37" class="lang-swift">scene.<span class="c-fn">build</span>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-9">copy</button>
+<pre id="code-9" class="lang-swift">scene.<span class="c-fn">build</span>
 {
   <span class="c-type">Xform</span>(<span class="c-str">"saber"</span>)
   {
@@ -456,20 +486,24 @@ scene.<span class="c-fn">build</span>
 }</pre>
 </div>
 
-<p>Run the full script with <code>Kraken -S Scenes/Lightsaber.swift</code> and watch the hilt being turned part by part.</p>
+<p>
+  The full script ships with Kraken, as <code>Props/Lightsaber.swift</code> in the asset library.
+  <code>print(Kraken.assetLibrary)</code> in the console says where that folder is. Run the script with
+  <code>--pace 0.2</code> to watch the hilt being turned part by part.
+</p>
 
 <h2 id="mixing-styles">Mixing the two styles</h2>
 
 <p>
-  The builder and the <a href="/docs/scene">imperative API</a> are the same calls underneath, so mix them freely:
-  build the bulk as a tree, then reach in with <code>scene[path]</code> for the odd fix, or compute positions with plain
-  Swift before the tree is written.
+  The builder and the <a href="/docs/scene">imperative API</a> are the same calls underneath, so mix them
+  freely: build the bulk as a tree, then reach in with <code>scene[path]</code> for the odd fix, or compute
+  positions with plain Swift before the tree is written.
 </p>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-38">copy</button>
-  <pre id="code-38" class="lang-swift">scene.<span class="c-fn">build</span>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-10">copy</button>
+<pre id="code-10" class="lang-swift">scene.<span class="c-fn">build</span>
 {
   <span class="c-type">Xform</span>(<span class="c-str">"Shelf"</span>)
   {
@@ -483,7 +517,7 @@ scene[<span class="c-str">"/Shelf/Board"</span>]<span class="c-op">!</span>.<spa
 
 <div class="docs-pager">
   <a class="prev" href="/docs/scene"><span>Previous</span>Scenes and prims</a>
-  <a class="next" href="/docs/modeling"><span>Next</span>Modeling</a>
+  <a class="next" href="/docs/look"><span>Next</span>Materials, lights and cameras</a>
 </div>
 </article>
 </div>

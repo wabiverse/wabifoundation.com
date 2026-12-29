@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game graphs · Kraken docs · Wabi Foundation</title>
+<meta name="description" content="Kraken&#x27;s game graphs: game logic built out of nodes, by hand or from a script, with every event, action, value and logic node.">
+<link rel="icon" href="../assets/img/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="canonical" href="https://wabifoundation.com/docs/game-graphs">
+<link rel="me" href="https://mastodon.social/@furbytm">
+<meta property="og:title" content="Game graphs · Kraken docs">
+<meta property="og:description" content="Kraken&#x27;s game graphs: game logic built out of nodes, by hand or from a script, with every event, action, value and logic node.">
+<meta property="og:image" content="https://wabifoundation.com/assets/img/akari-icon.png">
+<meta name="theme-color" content="#08080b">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  try { var t = localStorage.getItem("wabi-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+</script>
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grid-veil" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Wabi Foundation">
+      <svg class="orca" viewBox="0.17 0.19 32.95 49.61" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="m4.87,33.98S1.37,31.13.3,24.1c-.31-2.73.01-5.38,1.02-7.94,1.15-2.93,2.99-5.33,5.51-7.22.5-.38,1.05-.69,1.46-1.18.6-.71.79-1.52.68-2.42-.09-.68-.33-1.3-.59-1.92-.16-.39-.34-.77-.39-1.19-.1-.79.33-1.48,1.07-1.77.78-.31,1.59-.3,2.4-.17,1.26.21,2.48.59,3.67,1.04,2.19.81,4.27,1.85,6.25,3.09,2.3,1.44,4.41,3.11,6.27,5.1,1.34,1.44,2.51,3,3.44,4.73,1.81,3.37,2.41,6.95,1.76,10.73-.23,1.32-.62,2.58-1.3,3.74-1.22,2.09-3.05,3.12-5.46,3.16-1.32.02-2.55-.3-3.75-.81-1.13-.48-2.21-1.05-3.26-1.67-1.17-.69-9.85-6.99-12.05-7.47-1.8.32-3.36.8-4.12,2.47-3.46,3.39,1.97,9.55,1.97,9.55h0Zm17.95-8.31c0-.82-.98-1.62-1.82-1.49-.66.11-.99.67-.76,1.3.23.63.88,1.1,1.55,1.11.59.01,1.03-.38,1.03-.92h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m21.49,33.4c.27-.15-7.4,8.63-16.65.59-2.3-2-6.77-12.09.52-12.29,4.64-.13,11.83,6.48,11.83,6.48-2.9-1.96-8.72-5.94-12.24-2.8-4.78,4.27,2.44,15.66,16.53,8.02h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m14.91,35.81c1.07-.31,2.07-.81,3.09-1.24,1.07-.46,2.15-.9,3.3-1.14.71-.15,1.49-.14,1.99.01-.56.82-1.03,1.68-1.56,2.52-.21.34-.46.66-.73.95-1.19,1.26-2.65,1.79-4.28,1.81-.41,0-.83,0-1.32,0,.73.15,1.38.31,2.01.55,1.59.6,2.53,1.76,2.92,3.38.42,1.77.69,3.57,1.15,5.34.14.55.27,1.1.46,1.63.05.13.05.18-.12.16-1.76-.24-3.47-.66-5.02-1.56-1.39-.8-2.48-1.92-3.33-3.28-.8-1.27-1.36-2.65-1.97-4.01-.32-.71-.53-1.29-.95-1.92-.45-.68-1.06-1.25-1.75-1.7-2.84-1.82-4.47-3.89-4.52-3.94,0,0,2.96,3.58,8.5,3.04.73-.15,1.46-.3,2.15-.6h0Z" fill="currentColor" stroke-width="0"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".4" d="m22.82,25.67c0,.54-.44.93-1.03.92-.67-.01-1.32-.48-1.55-1.11s.1-1.19.76-1.3c.84-.14,1.83.67,1.82,1.49h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".28" d="m30.62,9.58s-.06-.02-.06-.06v-1.16s.02-.06.06-.06h.6c.27,0,.35.12.35.3v.08c0,.1-.03.17-.1.2.13.01.22.11.22.26v.38s-.02.06-.06.06h-.28s-.06-.02-.06-.06v-.27c0-.05-.02-.08-.07-.08h-.25v.35s-.02.06-.06.06h-.28Zm.34-.74h.13c.06,0,.08-.04.08-.08v-.06s-.02-.08-.08-.08h-.13v.23Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".28" d="m31.12,10.36c-.78,0-1.42-.64-1.42-1.42s.64-1.42,1.42-1.42,1.42.64,1.42,1.42-.64,1.42-1.42,1.42Zm0-2.51c-.6,0-1.09.49-1.09,1.09s.49,1.09,1.09,1.09,1.09-.49,1.09-1.09-.49-1.09-1.09-1.09Z" fill="currentColor"/></svg>
+    </a>
+    <nav class="main">
+      <a href="/akari">Rendering</a>
+      <a href="/kraken">Workspace</a>
+      <a href="/docs/" class="active">Docs</a>
+      <a href="/#quickstart">Quickstart</a>
+      <a href="/credits">Credits</a>
+      <a href="https://github.com/wabiverse/Akari">GitHub</a>
+    </nav>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle color theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<div class="wrap docs">
+<nav class="docs-nav" aria-label="Docs">
+  <h5>Start</h5>
+  <a href="/docs/">Overview</a>
+  <a href="/docs/hello-world">Hello world</a>
+  <a href="/docs/running">Running scripts</a>
+  <h5>Build</h5>
+  <a href="/docs/scene">Scenes and prims</a>
+  <a href="/docs/declarative">Declarative USD</a>
+  <a href="/docs/look">Materials, lights and cameras</a>
+  <a href="/docs/modeling">Modeling</a>
+  <a href="/docs/sculpting">Sculpting</a>
+  <a href="/docs/cloth">Cloth</a>
+  <h5>Nodes</h5>
+  <a href="/docs/nodes">Node graphs</a>
+  <a href="/docs/node-language">The node language</a>
+  <h5>Animate</h5>
+  <a href="/docs/animation">Animation and posing</a>
+  <a href="/docs/rigging">Rigging</a>
+  <h5>App</h5>
+  <a href="/docs/app">Viewport and app</a>
+  <a href="/docs/render">Rendering and pictures</a>
+  <h5>Games</h5>
+  <a href="/docs/game">Game scripting</a>
+  <a href="/docs/game-graphs" class="active" aria-current="page">Game graphs</a>
+  <div class="sub">
+    <a href="#how-it-works">How a graph runs</a>
+    <a href="#a-small-game">A small game</a>
+    <a href="#every-node">Every game node</a>
+    <a href="#graphs-and-scripts">Graphs and scripts</a>
+  </div>
+  <h5>Learn</h5>
+  <a href="/docs/examples">Examples</a>
+  <h5>Low level</h5>
+  <a href="/docs/socket">The script socket</a>
+  <a href="/docs/ops">Op reference</a>
+</nav>
+
+<article class="prose">
+<span class="eyebrow"><span class="dot"></span> Games</span>
+<h1>Game graphs</h1>
+<p class="lede">
+  A game graph is game logic made of nodes. Something happens, such as a key going down, and a wire carries on
+  to what should happen next. No code needed, and it plays in the same game as your scripts.
+</p>
+
+<div class="code">
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> spinning-door.swift</div>
+<button class="copy" data-copy="#code-1">copy</button>
+<pre id="code-1" class="lang-swift"><span class="c-type">Scene</span>.<span class="c-fn">new</span>(<span class="c-label">up</span>: .<span class="c-case">y</span>)
+<span class="c-kw">let</span> door <span class="c-op">=</span> scene.<span class="c-fn">add</span>(.<span class="c-case">cube</span>, <span class="c-str">"Door"</span>, <span class="c-label">at</span>: [<span class="c-num">0</span>, <span class="c-num">1</span>, <span class="c-num">0</span>], <span class="c-type">AddOptions</span>(<span class="c-label">size</span>: <span class="c-num">1</span>))
+door.<span class="c-prop">scale</span> <span class="c-op">=</span> [<span class="c-num">1</span>, <span class="c-num">2</span>, <span class="c-num">0.1</span>]
+
+<span class="c-cmt">// press E, and the door turns for as long as the game plays</span>
+<span class="c-kw">let</span> graph <span class="c-op">=</span> door.<span class="c-fn">logic</span>()
+<span class="c-kw">let</span> pressed <span class="c-op">=</span> graph.<span class="c-fn">add</span>(<span class="c-str">"Key Pressed"</span>, [<span class="c-str">"key"</span>: <span class="c-str">"E"</span>])
+<span class="c-kw">let</span> turn <span class="c-op">=</span> graph.<span class="c-fn">add</span>(<span class="c-str">"Turn By"</span>, [<span class="c-str">"speed"</span>: [<span class="c-num">0</span>, <span class="c-num">45</span>, <span class="c-num">0</span>]])
+graph.<span class="c-fn">wire</span>(pressed[<span class="c-str">"then"</span>], <span class="c-label">to</span>: turn[<span class="c-str">"run"</span>])
+graph.<span class="c-fn">tidy</span>()</pre>
+</div>
+
+<p>
+  Run that, then press play in the <b>Game</b> tab. Every graph on the stage runs. To make one by hand, use
+  <b>New Game Logic</b> in the <b>Nodes</b> tab of the properties panel.
+</p>
+
+<h2 id="how-it-works">How a graph runs</h2>
+
+<p>
+  There are two kinds of wire.
+</p>
+
+<ul>
+  <li><b>Flow</b> wires say when. They start at an event, such as <b>On Start</b> or <b>Key Pressed</b>, and run
+    through each node in turn, from <b>Then</b> to <b>Run</b>.</li>
+  <li><b>Value</b> wires say what. They carry numbers, vectors, switches and things in the scene, such as the
+    distance to the player.</li>
+</ul>
+
+<p>
+  A graph belongs to the prim it's on. Where a node asks what to act on, leaving it empty means that prim. To
+  act on something else, wire in <b>Something Else</b> with its path.
+</p>
+
+<h3 id="steady-motion">Moving over time</h3>
+
+<p>
+  <b>Move By</b>, <b>Turn By</b> and <b>Walk Toward</b> take a speed. After <b>Every Frame</b> or <b>Key
+  Held</b>, they move for as long as the flow runs. After an event that happens once, such as <b>On Start</b>
+  or <b>Key Pressed</b>, they start moving and keep going. A speed of zero stops them again.
+</p>
+
+<h2 id="a-small-game">A small game</h2>
+
+<p>
+  A ball you steer with WASD, and three coins that spin and count up when the ball touches them. The script
+  builds the scene, then puts the same graph on each coin. Run it, press play, and steer with the keys:
+</p>
+
+<div class="code">
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> coins.swift</div>
+<button class="copy" data-copy="#code-2">copy</button>
+<pre id="code-2" class="lang-swift"><span class="c-type">Scene</span>.<span class="c-fn">new</span>(<span class="c-label">up</span>: .<span class="c-case">y</span>)
+<span class="c-kw">let</span> ball <span class="c-op">=</span> scene.<span class="c-fn">add</span>(.<span class="c-case">uvSphere</span>, <span class="c-str">"Ball"</span>, <span class="c-label">at</span>: [<span class="c-num">0</span>, <span class="c-num">0.5</span>, <span class="c-num">0</span>], <span class="c-type">AddOptions</span>(<span class="c-label">radius</span>: <span class="c-num">0.5</span>))
+ball.<span class="c-prop">isSolid</span> <span class="c-op">=</span> <span class="c-kw">true</span>
+ball.<span class="c-prop">gameMotion</span> <span class="c-op">=</span> .<span class="c-case">guided</span>
+
+<span class="c-cmt">// the keys give a direction one unit long, so multiply it to go faster</span>
+<span class="c-kw">let</span> steer <span class="c-op">=</span> ball.<span class="c-fn">logic</span>()
+<span class="c-kw">let</span> always <span class="c-op">=</span> steer.<span class="c-fn">add</span>(<span class="c-str">"Every Frame"</span>)
+<span class="c-kw">let</span> keys <span class="c-op">=</span> steer.<span class="c-fn">add</span>(<span class="c-str">"Move Keys"</span>)
+<span class="c-kw">let</span> faster <span class="c-op">=</span> steer.<span class="c-fn">add</span>(<span class="c-str">"Vector Math"</span>, [<span class="c-str">"operation"</span>: <span class="c-str">"multiply"</span>, <span class="c-str">"b"</span>: [<span class="c-num">4</span>, <span class="c-num">4</span>, <span class="c-num">4</span>]])
+<span class="c-kw">let</span> move <span class="c-op">=</span> steer.<span class="c-fn">add</span>(<span class="c-str">"Move By"</span>)
+steer.<span class="c-fn">wire</span>(always[<span class="c-str">"then"</span>], <span class="c-label">to</span>: move[<span class="c-str">"run"</span>])
+steer.<span class="c-fn">wire</span>(keys[<span class="c-str">"vector"</span>], <span class="c-label">to</span>: faster[<span class="c-str">"a"</span>])
+steer.<span class="c-fn">wire</span>(faster[<span class="c-str">"vector"</span>], <span class="c-label">to</span>: move[<span class="c-str">"speed"</span>])
+steer.<span class="c-fn">tidy</span>()
+
+<span class="c-kw">for</span> x <span class="c-kw">in</span> [<span class="c-op">-</span><span class="c-num">3.0</span>, <span class="c-num">3</span>, <span class="c-num">6</span>]
+{
+  <span class="c-kw">let</span> coin <span class="c-op">=</span> scene.<span class="c-fn">add</span>(.<span class="c-case">torus</span>, <span class="c-str">"Coin"</span>, <span class="c-label">at</span>: [x, <span class="c-num">0.5</span>, <span class="c-num">0</span>], <span class="c-type">AddOptions</span>(<span class="c-label">radius</span>: <span class="c-num">0.3</span>))
+  coin.<span class="c-prop">rotation</span> <span class="c-op">=</span> [<span class="c-num">90</span>, <span class="c-num">0</span>, <span class="c-num">0</span>]
+  coin.<span class="c-prop">isSolid</span> <span class="c-op">=</span> <span class="c-kw">true</span>
+  <span class="c-kw">let</span> graph <span class="c-op">=</span> coin.<span class="c-fn">logic</span>()
+
+  <span class="c-cmt">// spin for as long as the game plays</span>
+  <span class="c-kw">let</span> start <span class="c-op">=</span> graph.<span class="c-fn">add</span>(<span class="c-str">"On Start"</span>)
+  <span class="c-kw">let</span> spin <span class="c-op">=</span> graph.<span class="c-fn">add</span>(<span class="c-str">"Turn By"</span>, [<span class="c-str">"speed"</span>: [<span class="c-num">0</span>, <span class="c-num">180</span>, <span class="c-num">0</span>]])
+  graph.<span class="c-fn">wire</span>(start[<span class="c-str">"then"</span>], <span class="c-label">to</span>: spin[<span class="c-str">"run"</span>])
+
+  <span class="c-cmt">// the first touch by the ball is worth a point, and the coin is gone</span>
+  <span class="c-kw">let</span> other <span class="c-op">=</span> graph.<span class="c-fn">add</span>(<span class="c-str">"Something Else"</span>, [<span class="c-str">"path"</span>: ball.<span class="c-prop">path</span>])
+  <span class="c-kw">let</span> touch <span class="c-op">=</span> graph.<span class="c-fn">add</span>(<span class="c-str">"On Touch"</span>)
+  <span class="c-kw">let</span> once <span class="c-op">=</span> graph.<span class="c-fn">add</span>(<span class="c-str">"Only Once"</span>)
+  <span class="c-kw">let</span> score <span class="c-op">=</span> graph.<span class="c-fn">add</span>(<span class="c-str">"Add to Value"</span>, [<span class="c-str">"name"</span>: <span class="c-str">"coins"</span>, <span class="c-str">"value"</span>: <span class="c-num">1</span>])
+  <span class="c-kw">let</span> hide <span class="c-op">=</span> graph.<span class="c-fn">add</span>(<span class="c-str">"Show or Hide"</span>, [<span class="c-str">"shown"</span>: <span class="c-kw">false</span>])
+  graph.<span class="c-fn">wire</span>(other[<span class="c-str">"entity"</span>], <span class="c-label">to</span>: touch[<span class="c-str">"other"</span>])
+  graph.<span class="c-fn">wire</span>(touch[<span class="c-str">"then"</span>], <span class="c-label">to</span>: once[<span class="c-str">"run"</span>])
+  graph.<span class="c-fn">wire</span>(once[<span class="c-str">"then"</span>], <span class="c-label">to</span>: score[<span class="c-str">"run"</span>])
+  graph.<span class="c-fn">wire</span>(score[<span class="c-str">"then"</span>], <span class="c-label">to</span>: hide[<span class="c-str">"run"</span>])
+  graph.<span class="c-fn">tidy</span>()
+}</pre>
+</div>
+
+<p>
+  Values such as <code>coins</code> belong to the whole game, so every graph can read and change them. A
+  script reads the same ones from <code>game.values</code>.
+</p>
+
+<h2 id="every-node">Every game node</h2>
+
+<p>
+  Type the name from the first column into <code>add</code>. The names in code style are the sockets, with
+  outputs after the arrow.
+</p>
+
+<h3 id="game-events">Events</h3>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Node</th><th>What it does</th><th>Sockets</th></tr></thead>
+<tbody>
+<tr><td><b>On Start</b></td><td>Once, when the game begins</td><td>→ <code>then</code></td></tr>
+<tr><td><b>Every Frame</b></td><td>Again and again, once for each frame</td><td>→ <code>then</code></td></tr>
+<tr><td><b>Key Pressed</b></td><td>The moment a key goes down</td><td><code>key</code> → <code>then</code></td></tr>
+<tr><td><b>Key Held</b></td><td>Every frame that a key is down</td><td><code>key</code> → <code>then</code></td></tr>
+<tr><td><b>On Touch</b></td><td>The moment it touches the thing you pick, or touches anything if you pick nothing</td><td><code>entity</code>, <code>other</code> → <code>then</code></td></tr>
+<tr><td><b>Every So Often</b></td><td>Again each time some seconds have passed</td><td><code>seconds</code> → <code>then</code></td></tr>
+<tr><td><b>During Clip Event</b></td><td>While a clip passes a named stretch, such as a swing that can hit</td><td><code>entity</code>, <code>event</code> → <code>then</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="game-logic">Logic</h3>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Node</th><th>What it does</th><th>Sockets</th></tr></thead>
+<tbody>
+<tr><td><b>Branch</b></td><td>Goes one way or the other</td><td><code>run</code>, <code>condition</code> → <code>yes</code>, <code>no</code></td></tr>
+<tr><td><b>Sequence</b></td><td>Does one thing, then the next</td><td><code>run</code> → <code>first</code>, <code>second</code>, <code>third</code></td></tr>
+<tr><td><b>Only Once</b></td><td>Lets the flow through a single time</td><td><code>run</code> → <code>then</code></td></tr>
+<tr><td><b>Cooldown</b></td><td>Lets the flow through again only after a rest</td><td><code>run</code>, <code>seconds</code> → <code>then</code></td></tr>
+<tr><td><b>Wait</b></td><td>Carries on after some seconds</td><td><code>run</code>, <code>seconds</code> → <code>then</code></td></tr>
+<tr><td><b>Repeat</b></td><td>Does something a number of times at once</td><td><code>run</code>, <code>count</code> → <code>each</code>, <code>then</code></td></tr>
+<tr><td><b>And / Or</b></td><td>Puts two conditions together</td><td><code>operation</code>, <code>a</code>, <code>b</code> → <code>flag</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="game-actions">Actions</h3>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Node</th><th>What it does</th><th>Sockets</th></tr></thead>
+<tbody>
+<tr><td><b>Set Position</b></td><td>Puts something somewhere at once</td><td><code>run</code>, <code>entity</code>, <code>position</code> → <code>then</code></td></tr>
+<tr><td><b>Move By</b></td><td>Moves something at a steady speed, and after On Start or a key press it keeps moving</td><td><code>run</code>, <code>entity</code>, <code>speed</code> → <code>then</code></td></tr>
+<tr><td><b>Turn By</b></td><td>Spins something at a steady speed in degrees a second, and after On Start or a key press it keeps spinning</td><td><code>run</code>, <code>entity</code>, <code>speed</code> → <code>then</code></td></tr>
+<tr><td><b>Set Velocity</b></td><td>Sends a body off at a speed</td><td><code>run</code>, <code>entity</code>, <code>velocity</code> → <code>then</code></td></tr>
+<tr><td><b>Push</b></td><td>Knocks a body</td><td><code>run</code>, <code>entity</code>, <code>impulse</code> → <code>then</code></td></tr>
+<tr><td><b>Walk Toward</b></td><td>Walks something along the ground to a place at a speed, and stops there</td><td><code>run</code>, <code>entity</code>, <code>place</code>, <code>speed</code> → <code>then</code></td></tr>
+<tr><td><b>Show or Hide</b></td><td>Shows something or takes it out of sight</td><td><code>run</code>, <code>entity</code>, <code>shown</code> → <code>then</code></td></tr>
+<tr><td><b>Play Clip</b></td><td>Plays one of a character's clips</td><td><code>run</code>, <code>entity</code>, <code>clip</code>, <code>fade</code>, <code>speed</code>, <code>loop</code> → <code>then</code></td></tr>
+<tr><td><b>Go Limp</b></td><td>Lets a character fall like a doll</td><td><code>run</code>, <code>entity</code>, <code>push</code> → <code>then</code></td></tr>
+<tr><td><b>Play Sound</b></td><td>Plays a sound, from a place in the world when it is given one</td><td><code>run</code>, <code>file</code>, <code>from</code>, <code>volume</code>, <code>pitch</code> → <code>then</code></td></tr>
+<tr><td><b>Play Music</b></td><td>Plays music until something else does</td><td><code>run</code>, <code>file</code>, <code>volume</code>, <code>fade</code> → <code>then</code></td></tr>
+<tr><td><b>Hit Stop</b></td><td>Holds time for a blink, so a hit is felt</td><td><code>run</code>, <code>seconds</code> → <code>then</code></td></tr>
+<tr><td><b>Shake Camera</b></td><td>Shakes the camera</td><td><code>run</code>, <code>amount</code> → <code>then</code></td></tr>
+<tr><td><b>Lightning</b></td><td>Lets lightning strike</td><td><code>run</code> → <code>then</code></td></tr>
+<tr><td><b>Flash Screen</b></td><td>Tints the edges of the screen for a moment</td><td><code>run</code>, <code>color</code>, <code>amount</code> → <code>then</code></td></tr>
+<tr><td><b>Show Text</b></td><td>Shows a line of text at the top left of the screen</td><td><code>run</code>, <code>text</code> → <code>then</code></td></tr>
+<tr><td><b>End Game</b></td><td>Stops the game</td><td><code>run</code> → <code>then</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="game-state">Values</h3>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Node</th><th>What it does</th><th>Sockets</th></tr></thead>
+<tbody>
+<tr><td><b>This One</b></td><td>What the graph is on</td><td>→ <code>entity</code></td></tr>
+<tr><td><b>Something Else</b></td><td>Anything in the scene, by its path</td><td><code>path</code> → <code>entity</code></td></tr>
+<tr><td><b>Position Of</b></td><td>Where something is</td><td><code>entity</code> → <code>vector</code></td></tr>
+<tr><td><b>Velocity Of</b></td><td>How fast something goes, and which way</td><td><code>entity</code> → <code>vector</code></td></tr>
+<tr><td><b>Distance</b></td><td>How far apart two things are</td><td><code>a</code>, <code>b</code> → <code>number</code></td></tr>
+<tr><td><b>Touches</b></td><td>Whether two things touch right now</td><td><code>a</code>, <code>b</code> → <code>flag</code></td></tr>
+<tr><td><b>Clip Is Done</b></td><td>Whether a character's clip has played to its end</td><td><code>entity</code> → <code>flag</code></td></tr>
+<tr><td><b>Key Is Down</b></td><td>Whether a key is down right now</td><td><code>key</code> → <code>flag</code></td></tr>
+<tr><td><b>Move Keys</b></td><td>Which way the player steers, from WASD or the left stick</td><td>→ <code>vector</code></td></tr>
+<tr><td><b>Game Time</b></td><td>Seconds since the game began</td><td>→ <code>number</code></td></tr>
+<tr><td><b>Chance</b></td><td>A new number by chance each time</td><td><code>low</code>, <code>high</code> → <code>number</code></td></tr>
+<tr><td><b>Get Value</b></td><td>A number the game remembers by name</td><td><code>name</code> → <code>number</code></td></tr>
+<tr><td><b>Set Value</b></td><td>Remembers a number by name, which every graph can read</td><td><code>run</code>, <code>name</code>, <code>value</code> → <code>then</code></td></tr>
+<tr><td><b>Add to Value</b></td><td>Adds to a number the game remembers</td><td><code>run</code>, <code>name</code>, <code>value</code> → <code>then</code></td></tr>
+<tr><td><b>Show Bar</b></td><td>Shows a number as a bar at the top of the screen</td><td><code>run</code>, <code>label</code>, <code>value</code>, <code>color</code> → <code>then</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="game-math">Math</h3>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Node</th><th>What it does</th><th>Sockets</th></tr></thead>
+<tbody>
+<tr><td><b>Math</b></td><td>Works two numbers into one</td><td><code>operation</code>, <code>a</code>, <code>b</code> → <code>number</code></td></tr>
+<tr><td><b>Vector Math</b></td><td>Works two vectors into one</td><td><code>operation</code>, <code>a</code>, <code>b</code> → <code>vector</code>, <code>number</code></td></tr>
+<tr><td><b>Compare</b></td><td>One where it holds, zero where it doesn't</td><td><code>operation</code>, <code>a</code>, <code>b</code>, <code>slack</code> → <code>flag</code></td></tr>
+<tr><td><b>Combine</b></td><td>Makes a vector from three numbers</td><td><code>x</code>, <code>y</code>, <code>z</code> → <code>vector</code></td></tr>
+<tr><td><b>Separate</b></td><td>Takes a vector apart into its three numbers</td><td><code>vector</code> → <code>x</code>, <code>y</code>, <code>z</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="graphs-and-scripts">Graphs and scripts</h2>
+
+<p>
+  When you press play, Kraken writes the graphs on the stage out as Swift and runs that. Each graph becomes a
+  class, and each event a part of its <code>update</code>. You can read the result, which is a good way to see
+  how something is done in a script: it's in <code>~/Library/Caches/Kraken/Graphs/</code>, named after the
+  scene.
+</p>
+
+<p>
+  A stage with a <a href="/docs/game#the-script-beside-the-stage">script of its own beside it</a> plays that
+  script instead, and its graphs don't run by themselves. The same goes for a script that calls
+  <code>game.play()</code>: it drives the game itself. Use graphs for a game made of small, separate
+  behaviors, and a script when the pieces have to know about each other.
+</p>
+
+<div class="docs-pager">
+  <a class="prev" href="/docs/game"><span>Previous</span>Game scripting</a>
+  <a class="next" href="/docs/examples"><span>Next</span>Examples</a>
+</div>
+</article>
+</div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-mark"><svg class="orca" viewBox="0.17 0.19 32.95 49.61" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="m4.87,33.98S1.37,31.13.3,24.1c-.31-2.73.01-5.38,1.02-7.94,1.15-2.93,2.99-5.33,5.51-7.22.5-.38,1.05-.69,1.46-1.18.6-.71.79-1.52.68-2.42-.09-.68-.33-1.3-.59-1.92-.16-.39-.34-.77-.39-1.19-.1-.79.33-1.48,1.07-1.77.78-.31,1.59-.3,2.4-.17,1.26.21,2.48.59,3.67,1.04,2.19.81,4.27,1.85,6.25,3.09,2.3,1.44,4.41,3.11,6.27,5.1,1.34,1.44,2.51,3,3.44,4.73,1.81,3.37,2.41,6.95,1.76,10.73-.23,1.32-.62,2.58-1.3,3.74-1.22,2.09-3.05,3.12-5.46,3.16-1.32.02-2.55-.3-3.75-.81-1.13-.48-2.21-1.05-3.26-1.67-1.17-.69-9.85-6.99-12.05-7.47-1.8.32-3.36.8-4.12,2.47-3.46,3.39,1.97,9.55,1.97,9.55h0Zm17.95-8.31c0-.82-.98-1.62-1.82-1.49-.66.11-.99.67-.76,1.3.23.63.88,1.1,1.55,1.11.59.01,1.03-.38,1.03-.92h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m21.49,33.4c.27-.15-7.4,8.63-16.65.59-2.3-2-6.77-12.09.52-12.29,4.64-.13,11.83,6.48,11.83,6.48-2.9-1.96-8.72-5.94-12.24-2.8-4.78,4.27,2.44,15.66,16.53,8.02h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m14.91,35.81c1.07-.31,2.07-.81,3.09-1.24,1.07-.46,2.15-.9,3.3-1.14.71-.15,1.49-.14,1.99.01-.56.82-1.03,1.68-1.56,2.52-.21.34-.46.66-.73.95-1.19,1.26-2.65,1.79-4.28,1.81-.41,0-.83,0-1.32,0,.73.15,1.38.31,2.01.55,1.59.6,2.53,1.76,2.92,3.38.42,1.77.69,3.57,1.15,5.34.14.55.27,1.1.46,1.63.05.13.05.18-.12.16-1.76-.24-3.47-.66-5.02-1.56-1.39-.8-2.48-1.92-3.33-3.28-.8-1.27-1.36-2.65-1.97-4.01-.32-.71-.53-1.29-.95-1.92-.45-.68-1.06-1.25-1.75-1.7-2.84-1.82-4.47-3.89-4.52-3.94,0,0,2.96,3.58,8.5,3.04.73-.15,1.46-.3,2.15-.6h0Z" fill="currentColor" stroke-width="0"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".4" d="m22.82,25.67c0,.54-.44.93-1.03.92-.67-.01-1.32-.48-1.55-1.11s.1-1.19.76-1.3c.84-.14,1.83.67,1.82,1.49h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".28" d="m30.62,9.58s-.06-.02-.06-.06v-1.16s.02-.06.06-.06h.6c.27,0,.35.12.35.3v.08c0,.1-.03.17-.1.2.13.01.22.11.22.26v.38s-.02.06-.06.06h-.28s-.06-.02-.06-.06v-.27c0-.05-.02-.08-.07-.08h-.25v.35s-.02.06-.06.06h-.28Zm.34-.74h.13c.06,0,.08-.04.08-.08v-.06s-.02-.08-.08-.08h-.13v.23Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".28" d="m31.12,10.36c-.78,0-1.42-.64-1.42-1.42s.64-1.42,1.42-1.42,1.42.64,1.42,1.42-.64,1.42-1.42,1.42Zm0-2.51c-.6,0-1.09.49-1.09,1.09s.49,1.09,1.09,1.09,1.09-.49,1.09-1.09-.49-1.09-1.09-1.09Z" fill="currentColor"/></svg><strong>Wabi Foundation</strong></div>
+        <p>Akari (灯り) means light. The name is most of the pitch.</p>
+      </div>
+      <div>
+        <h5>Project</h5>
+        <a href="/akari">Rendering</a>
+        <a href="/kraken">Workspace</a>
+        <a href="/docs/">Docs</a>
+        <a href="/#quickstart">Quickstart</a>
+        <a href="/#scenes">Scenes</a>
+      </div>
+      <div>
+        <h5>Source</h5>
+        <a href="https://github.com/wabiverse/Akari">Repository</a>
+        <a href="https://github.com/wabiverse/Akari/releases">Releases</a>
+        <a href="https://github.com/wabiverse/Akari/issues">Issues</a>
+        <a href="/credits">Credits &amp; licenses</a>
+        <a href="/privacy">Privacy</a>
+      </div>
+      <div>
+        <h5>Upstream</h5>
+        <a href="https://openusd.org">OpenUSD</a>
+        <a href="https://codeberg.org/meshula/LabGL">LabGL / LabFX</a>
+        <a href="https://swift.org">Swift</a>
+        <a href="https://vimeo.com/1241690263">Demo reel</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© <span data-year>2026</span> Wabi Foundation · BSD 3-Clause</span>
+      <span>Built with OpenUSD, Hydra, LabFX and Swift</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

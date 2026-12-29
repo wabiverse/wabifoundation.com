@@ -52,21 +52,33 @@
   <a href="/docs/">Overview</a>
   <a href="/docs/hello-world">Hello world</a>
   <a href="/docs/running">Running scripts</a>
-  <h5>Swift API</h5>
+  <h5>Build</h5>
   <a href="/docs/scene">Scenes and prims</a>
   <a href="/docs/declarative">Declarative USD</a>
+  <a href="/docs/look">Materials, lights and cameras</a>
   <a href="/docs/modeling">Modeling</a>
+  <a href="/docs/sculpting">Sculpting</a>
+  <a href="/docs/cloth">Cloth</a>
+  <h5>Nodes</h5>
+  <a href="/docs/nodes">Node graphs</a>
+  <a href="/docs/node-language">The node language</a>
+  <h5>Animate</h5>
   <a href="/docs/animation">Animation and posing</a>
+  <a href="/docs/rigging">Rigging</a>
+  <h5>App</h5>
   <a href="/docs/app" class="active" aria-current="page">Viewport and app</a>
   <div class="sub">
     <a href="#the-view-camera">The view camera</a>
     <a href="#drawing">How the viewport draws</a>
-    <a href="#frame-timing">Frame timing</a>
+    <a href="#frame-timing">Frame rate</a>
     <a href="#the-app">The app</a>
     <a href="#tabs-and-editors">Tabs and editors</a>
+    <a href="#preferences">Preferences</a>
   </div>
+  <a href="/docs/render">Rendering and pictures</a>
   <h5>Games</h5>
   <a href="/docs/game">Game scripting</a>
+  <a href="/docs/game-graphs">Game graphs</a>
   <h5>Learn</h5>
   <a href="/docs/examples">Examples</a>
   <h5>Low level</h5>
@@ -75,25 +87,25 @@
 </nav>
 
 <article class="prose">
-<span class="eyebrow"><span class="dot"></span> Swift API</span>
+<span class="eyebrow"><span class="dot"></span> App</span>
 <h1>Viewport and app</h1>
 <p class="lede">
-  Everything around the stage: where the view looks and how it draws, which tab and editors are open, what's in the undo
-  history and the log, and how long each frame takes.
+  Everything around the stage: where the view looks and how it draws, which tab and editors are open, what's
+  in the undo history and the log, and how long each frame takes.
 </p>
 
 <h2 id="the-view-camera">The view camera</h2>
 
 <p>
-  The viewport's own view orbits a focus point. <code>scene.camera</code> sets any of its focus, distance, pitch and
-  yaw, keeps the rest, and answers with where the view ended up. The view isn't part of the stage, so none of this is
-  saved or undoable.
+  The viewport's own view orbits a focus point. <code>scene.camera</code> sets any of its focus, distance,
+  pitch and yaw, keeps the rest, and answers with where the view ended up. The view isn't part of the stage,
+  so none of this is saved or undoable.
 </p>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-61">copy</button>
-  <pre id="code-61" class="lang-swift"><span class="c-cmt">// look at the table from a little above, a few meters back</span>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-1">copy</button>
+<pre id="code-1" class="lang-swift"><span class="c-cmt">// look at the table from a little above, a few meters back</span>
 <span class="c-kw">let</span> view <span class="c-op">=</span> scene.<span class="c-fn">camera</span>(<span class="c-label">focus</span>: [<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">0.75</span>], <span class="c-label">distance</span>: <span class="c-num">3.5</span>, <span class="c-label">pitch</span>: <span class="c-num">18</span>, <span class="c-label">yaw</span>: <span class="c-num">30</span>)
 
 <span class="c-fn">print</span>(view.<span class="c-prop">eye</span>)       <span class="c-cmt">// where the eye is, meters</span>
@@ -109,17 +121,17 @@
 </div>
 
 <p>
-  While the viewport looks through a stage camera, a focus on its own moves that camera by the same amount, keeping its
-  rotation, and <code>through</code> names the camera. The move is for the view only and goes when you leave the camera. A
-  distance, pitch or yaw aims the viewport's own view instead.
+  While the viewport looks through a stage camera, a focus on its own moves that camera by the same amount,
+  keeping its rotation, and <code>through</code> names the camera. The move is for the view only and goes when
+  you leave the camera. A distance, pitch or yaw aims the viewport's own view instead.
 </p>
 
 <h3 id="views">Views</h3>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-62">copy</button>
-  <pre id="code-62" class="lang-swift">scene.<span class="c-fn">view</span>(.<span class="c-case">front</span>)          <span class="c-cmt">// numpad views: front, back, top, bottom, right, left</span>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-2">copy</button>
+<pre id="code-2" class="lang-swift">scene.<span class="c-fn">view</span>(.<span class="c-case">front</span>)          <span class="c-cmt">// numpad views: front, back, top, bottom, right, left</span>
 scene.<span class="c-fn">view</span>(.<span class="c-case">all</span>)            <span class="c-cmt">// frame everything</span>
 scene.<span class="c-fn">view</span>(.<span class="c-case">selected</span>)       <span class="c-cmt">// frame the selection</span>
 scene.<span class="c-fn">view</span>(.<span class="c-case">camera</span>)         <span class="c-cmt">// look through the scene camera, or back out</span>
@@ -129,9 +141,9 @@ scene.<span class="c-fn">view</span>(.<span class="c-case">orthographic</span>) 
 <h2 id="drawing">How the viewport draws</h2>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-63">copy</button>
-  <pre id="code-63" class="lang-swift">scene.<span class="c-prop">shading</span> <span class="c-op">=</span> .<span class="c-case">rendered</span>             <span class="c-cmt">// .wireframe, .solid, .material, .rendered</span>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-3">copy</button>
+<pre id="code-3" class="lang-swift">scene.<span class="c-prop">shading</span> <span class="c-op">=</span> .<span class="c-case">rendered</span>             <span class="c-cmt">// .wireframe, .solid, .material, .rendered</span>
 scene.<span class="c-fn">feature</span>(.<span class="c-case">depthOfField</span>, <span class="c-kw">false</span>)
 scene.<span class="c-fn">feature</span>(.<span class="c-case">rayTracing</span>)
 scene.<span class="c-fn">sky</span>(<span class="c-kw">false</span>)                      <span class="c-cmt">// hide the sky behind the scene</span>
@@ -142,45 +154,46 @@ scene.<span class="c-fn">depthOfFieldOff</span>()</pre>
 
 <div class="tbl-wrap">
 <table class="tbl">
-  <thead><tr><th>Feature</th><th>Name on the socket</th></tr></thead>
-  <tbody>
-    <tr><td><code>.imageBasedLighting</code></td><td><code>ibl</code></td></tr>
-    <tr><td><code>.lightProbes</code></td><td><code>probes</code></td></tr>
-    <tr><td><code>.shadows</code></td><td><code>shadows</code></td></tr>
-    <tr><td><code>.reflections</code></td><td><code>ssr</code></td></tr>
-    <tr><td><code>.globalIllumination</code></td><td><code>ssgi</code></td></tr>
-    <tr><td><code>.temporalAA</code></td><td><code>taa</code></td></tr>
-    <tr><td><code>.bloom</code></td><td><code>bloom</code></td></tr>
-    <tr><td><code>.depthOfField</code></td><td><code>dof</code></td></tr>
-    <tr><td><code>.volumes</code></td><td><code>volumes</code></td></tr>
-    <tr><td><code>.rayTracing</code></td><td><code>raytracing</code></td></tr>
-    <tr><td><code>.dynamicResolution</code></td><td><code>dynamic</code></td></tr>
-    <tr><td><code>.motionBlur</code></td><td><code>motionblur</code></td></tr>
-  </tbody>
+<thead><tr><th>Feature</th><th>Name on the socket</th></tr></thead>
+<tbody>
+<tr><td><code>.imageBasedLighting</code></td><td><code>ibl</code></td></tr>
+<tr><td><code>.lightProbes</code></td><td><code>probes</code></td></tr>
+<tr><td><code>.shadows</code></td><td><code>shadows</code></td></tr>
+<tr><td><code>.reflections</code></td><td><code>ssr</code></td></tr>
+<tr><td><code>.globalIllumination</code></td><td><code>ssgi</code></td></tr>
+<tr><td><code>.temporalAA</code></td><td><code>taa</code></td></tr>
+<tr><td><code>.bloom</code></td><td><code>bloom</code></td></tr>
+<tr><td><code>.depthOfField</code></td><td><code>dof</code></td></tr>
+<tr><td><code>.volumes</code></td><td><code>volumes</code></td></tr>
+<tr><td><code>.rayTracing</code></td><td><code>raytracing</code></td></tr>
+<tr><td><code>.dynamicResolution</code></td><td><code>dynamic</code></td></tr>
+<tr><td><code>.motionBlur</code></td><td><code>motionblur</code></td></tr>
+</tbody>
 </table>
 </div>
 
 <p>
-  These are the viewport's render settings, the same toggles as in the render properties. <code>depthOfField</code>
-  overrides the camera's own lens: focus on a prim's center, or pass <code>distance</code> in meters, with an f-stop and
-  an optional largest blur size.
+  These are the viewport's render settings, the same toggles as in the render properties.
+  <code>depthOfField</code> overrides the camera's own lens: focus on a prim's center, or pass
+  <code>distance</code> in meters, with an f-stop and an optional largest blur size.
 </p>
 
 <p>
-  The <code>renderer</code> and <code>upscaler</code> ops pick the Hydra renderer and the upscaler the viewport uses, and
-  <code>sun</code> also takes the sun's angle and azimuth. See the <a href="/docs/ops#viewport-and-rendering">op
-  reference</a>.
+  The <code>renderer</code> and <code>upscaler</code> ops pick the Hydra renderer and the upscaler the
+  viewport uses, and <code>sun</code> also takes the sun's angle and azimuth. See the
+  <a href="/docs/ops#viewport-and-rendering">op reference</a>.
 </p>
 
-<h2 id="frame-timing">Frame timing</h2>
+<h2 id="frame-timing">Frame rate</h2>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-64">copy</button>
-  <pre id="code-64" class="lang-swift"><span class="c-kw">let</span> stats <span class="c-op">=</span> scene.<span class="c-prop">stats</span>
-<span class="c-fn">print</span>(stats.<span class="c-prop">fps</span>, stats.<span class="c-prop">milliseconds</span>, stats.<span class="c-prop">gpuMilliseconds</span>)
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-4">copy</button>
+<pre id="code-4" class="lang-swift"><span class="c-kw">let</span> stats <span class="c-op">=</span> scene.<span class="c-prop">stats</span>
+<span class="c-fn">print</span>(stats.<span class="c-prop">fps</span>, <span class="c-str">"frames per second"</span>)
+<span class="c-fn">print</span>(<span class="c-num">1000</span> <span class="c-op">/</span> stats.<span class="c-prop">gpuMilliseconds</span>, <span class="c-str">"is what the gpu alone could reach"</span>)
 
-<span class="c-cmt">// gpu time per render pass over the last second, longest first</span>
+<span class="c-cmt">// which render passes take the most of a frame, longest first</span>
 <span class="c-kw">for</span> pass <span class="c-kw">in</span> scene.<span class="c-prop">passTimes</span>.<span class="c-fn">prefix</span>(<span class="c-num">5</span>)
 {
   <span class="c-fn">print</span>(pass.<span class="c-prop">name</span>, pass.<span class="c-prop">milliseconds</span>)
@@ -189,9 +202,9 @@ scene.<span class="c-fn">stopPassTiming</span>()</pre>
 </div>
 
 <p>
-  <code>stats</code> is what the fps counter shows, averaged over the last second. The <code>stats</code> op also
-  reports the render scale, the instance detail level and whether light probes are still baking. Asking for pass times
-  turns per pass GPU timing on, so the first read waits a moment for frames, and
+  <code>stats</code> is what the fps counter shows, averaged over the last second. The <code>stats</code> op
+  also reports the render scale, the instance detail level and whether light probes are still baking. Asking
+  for pass times turns per pass GPU timing on, so the first read waits a moment for frames, and
   <code>stopPassTiming</code> turns it off again.
 </p>
 
@@ -199,24 +212,25 @@ scene.<span class="c-fn">stopPassTiming</span>()</pre>
 
 <div class="tbl-wrap">
 <table class="tbl">
-  <thead><tr><th>Member</th><th>Description</th></tr></thead>
-  <tbody>
-    <tr><td><code>Kraken.version</code></td><td>The app's version.</td></tr>
-    <tr><td><code>Kraken.status(_:)</code></td><td>Shows text in the status bar.</td></tr>
-    <tr><td><code>Kraken.undo()</code>, <code>Kraken.redo()</code></td><td>Ctrl Z and Ctrl Shift Z, or ⌘Z and ⇧⌘Z on macOS.</td></tr>
-    <tr><td><code>Kraken.pace</code></td><td>Seconds to wait after each edit, to watch a script build. Reads never wait.</td></tr>
-    <tr><td><code>Kraken.arguments</code></td><td>The script's own arguments, from after <code>--</code>.</td></tr>
-    <tr><td><code>Kraken.scriptPath</code></td><td>This script's file.</td></tr>
-  </tbody>
+<thead><tr><th>Member</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>Kraken.version</code></td><td>The app's version.</td></tr>
+<tr><td><code>Kraken.status(_:)</code></td><td>Shows text in the status bar.</td></tr>
+<tr><td><code>Kraken.undo()</code>, <code>Kraken.redo()</code></td><td>Ctrl Z and Ctrl Shift Z, or ⌘Z and ⇧⌘Z on macOS.</td></tr>
+<tr><td><code>Kraken.pace</code></td><td>Seconds to wait after each edit, to watch a script build. Reads never wait.</td></tr>
+<tr><td><code>Kraken.arguments</code></td><td>The script's own arguments, from after <code>--</code>.</td></tr>
+<tr><td><code>Kraken.scriptPath</code></td><td>This script's file.</td></tr>
+<tr><td><code>Kraken.assetLibrary</code></td><td>The folder of the asset library that ships with Kraken.</td></tr>
+</tbody>
 </table>
 </div>
 
 <h2 id="tabs-and-editors">Tabs and editors</h2>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-65">copy</button>
-  <pre id="code-65" class="lang-swift"><span class="c-type">Kraken</span>.<span class="c-fn">open</span>(.<span class="c-case">animation</span>)
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-5">copy</button>
+<pre id="code-5" class="lang-swift"><span class="c-type">Kraken</span>.<span class="c-fn">open</span>(.<span class="c-case">animation</span>)
 <span class="c-type">Kraken</span>.<span class="c-fn">show</span>(.<span class="c-case">dopeSheet</span>)
 
 <span class="c-cmt">// the same, declaratively</span>
@@ -229,25 +243,26 @@ scene.<span class="c-fn">stopPassTiming</span>()</pre>
 
 <div class="tbl-wrap">
 <table class="tbl">
-  <thead><tr><th>Type</th><th>Values</th></tr></thead>
-  <tbody>
-    <tr><td><code>Kraken.Tab</code></td><td><code>.layout</code>, <code>.assets</code>, <code>.modeling</code>, <code>.shading</code>, <code>.sculpting</code>, <code>.animation</code>, <code>.game</code></td></tr>
-    <tr><td><code>Kraken.Editor</code></td><td><code>.ruler</code>, <code>.dopeSheet</code>, <code>.splines</code>, <code>.console</code>, <code>.script</code>, shown under the viewport with room made for it</td></tr>
-  </tbody>
+<thead><tr><th>Type</th><th>Values</th></tr></thead>
+<tbody>
+<tr><td><code>Kraken.Tab</code></td><td><code>.layout</code>, <code>.assets</code>, <code>.modeling</code>, <code>.shading</code>, <code>.sculpting</code>, <code>.animation</code>, <code>.game</code></td></tr>
+<tr><td><code>Kraken.Editor</code></td><td><code>.ruler</code>, <code>.dopeSheet</code>, <code>.splines</code>, <code>.console</code>, <code>.script</code>, shown under the viewport with room made for it</td></tr>
+</tbody>
 </table>
 </div>
 
 <p>
-  <code>Kraken.workspace</code> runs the same steps as <a href="/docs/animation#steps"><code>scene.animate</code></a>, so
-  <code>Frames</code> and <code>Playhead</code> work in it too.
+  <code>Kraken.workspace</code> runs the same steps as
+  <a href="/docs/animation#steps"><code>scene.animate</code></a>, so <code>Frames</code> and
+  <code>Playhead</code> work in it too.
 </p>
 
 <h3 id="history-and-log">History and the log</h3>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-66">copy</button>
-  <pre id="code-66" class="lang-swift"><span class="c-type">Kraken</span>.<span class="c-fn">undo</span>()
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-6">copy</button>
+<pre id="code-6" class="lang-swift"><span class="c-type">Kraken</span>.<span class="c-fn">undo</span>()
 <span class="c-type">Kraken</span>.<span class="c-fn">redo</span>()
 
 <span class="c-fn">print</span>(<span class="c-type">Kraken</span>.<span class="c-prop">history</span>.<span class="c-prop">done</span>.<span class="c-fn">prefix</span>(<span class="c-num">5</span>))   <span class="c-cmt">// newest first: ["Transform", "Bind Material", ...]</span>
@@ -259,10 +274,11 @@ scene.<span class="c-fn">stopPassTiming</span>()</pre>
 </div>
 
 <p>
-  <code>Kraken.history</code> waits until every queued edit has landed, then lists the action names on both sides of
-  undo, <code>done</code> and <code>undone</code>. <code>Kraken.log</code> returns the newest reports on Kraken's message
-  bus, USD's own diagnostics included, optionally only those at <code>.warning</code> or <code>.error</code>. Each
-  <code>Report</code> has its <code>topic</code>, <code>level</code>, <code>text</code> and how many times it repeated.
+  <code>Kraken.history</code> waits until every queued edit has landed, then lists the action names on both
+  sides of undo, <code>done</code> and <code>undone</code>. <code>Kraken.log</code> returns the newest reports
+  on Kraken's message bus, USD's own diagnostics included, optionally only those at <code>.warning</code> or
+  <code>.error</code>. Each <code>Report</code> has its <code>topic</code>, <code>level</code>,
+  <code>text</code> and how many times it repeated.
 </p>
 
 <p>
@@ -270,9 +286,45 @@ scene.<span class="c-fn">stopPassTiming</span>()</pre>
   <a href="/docs/ops#testing-and-automation">testing and automation ops</a>.
 </p>
 
+<h2 id="preferences">Preferences</h2>
+
+<p>
+  <code>preferences</code> is the Preferences window. A change applies at once and is saved:
+</p>
+
+<div class="code">
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-7">copy</button>
+<pre id="code-7" class="lang-swift">preferences.<span class="c-prop">volume</span> <span class="c-op">=</span> <span class="c-num">0.6</span>
+preferences.<span class="c-prop">musicVolume</span> <span class="c-op">=</span> <span class="c-num">0.4</span>
+preferences.<span class="c-prop">splashScreen</span> <span class="c-op">=</span> <span class="c-kw">false</span></pre>
+</div>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Member</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>splashScreen</code></td><td>Whether the splash screen shows when Kraken starts.</td></tr>
+<tr><td><code>userTooltips</code>, <code>swiftTooltips</code></td><td>Whether a property's tooltip explains it, and whether it also shows the Swift that reads and writes it.</td></tr>
+<tr><td><code>isMuted</code>, <code>volume</code>, <code>effectsVolume</code>, <code>musicVolume</code></td><td>Sound in games and soundtracks, from 0 to 1.</td></tr>
+<tr><td><code>vibrates</code></td><td>Whether a controller shakes along with the game.</td></tr>
+<tr><td><code>recoveryInterval</code>, <code>recoveryLongest</code></td><td>How often unsaved work is checked for a recovery copy, and the longest edits go without one, in seconds.</td></tr>
+<tr><td><code>keepsShadowPages</code>, <code>shadowCacheSize</code>, <code>shadowCacheScenes</code>, <code>shadowCacheDays</code></td><td>The shadow cache on disk: whether it's kept, its size in gigabytes, and how many scenes and days it holds.</td></tr>
+<tr><td><code>sculptCacheSize</code>, <code>sculptCacheVolumes</code>, <code>sculptCacheDays</code></td><td>The same for the sculpt cache.</td></tr>
+<tr><td><code>autoSave</code>, <code>hasUnsavedChanges</code>, <code>save()</code>, <code>revert()</code></td><td>With <code>autoSave</code> off, changes last until Kraken quits unless you save them.</td></tr>
+<tr><td><code>loadFactory()</code></td><td>Sets every preference back to what a fresh install starts with.</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>
+  The tooltips are a quick way to learn the API. Turn on <code>swiftTooltips</code>, hover over a setting, and
+  it shows the line of Swift for it.
+</p>
+
 <div class="docs-pager">
-  <a class="prev" href="/docs/animation"><span>Previous</span>Animation and posing</a>
-  <a class="next" href="/docs/game"><span>Next</span>Game scripting</a>
+  <a class="prev" href="/docs/rigging"><span>Previous</span>Rigging</a>
+  <a class="next" href="/docs/render"><span>Next</span>Rendering and pictures</a>
 </div>
 </article>
 </div>

@@ -1245,6 +1245,8 @@ footer.site {
   .op .pair { grid-template-columns: 1fr; }
   .docs-pager { grid-template-columns: 1fr; }
   .prose .tbl td:first-child { white-space: normal; }
+  .prose .tbl td { min-width: 9ch; }
+  .prose .tbl td code { overflow-wrap: break-word; }
 }
 
 /* ---------- reveal ---------- */

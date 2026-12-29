@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Overview · Kraken docs · Wabi Foundation</title>
-<meta name="description" content="How to script Kraken in Swift: building and editing USD stages, modeling, animation and posing, the viewport and the app, and games.">
+<meta name="description" content="How to script Kraken in Swift: building USD stages, modeling, sculpting, cloth, node graphs, animation, rendering and games, from a first script to the full reference.">
 <link rel="icon" href="../assets/img/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="canonical" href="https://wabifoundation.com/docs/">
 <link rel="me" href="https://mastodon.social/@furbytm">
 <meta property="og:title" content="Overview · Kraken docs">
-<meta property="og:description" content="How to script Kraken in Swift: building and editing USD stages, modeling, animation and posing, the viewport and the app, and games.">
+<meta property="og:description" content="How to script Kraken in Swift: building USD stages, modeling, sculpting, cloth, node graphs, animation, rendering and games, from a first script to the full reference.">
 <meta property="og:image" content="https://wabifoundation.com/assets/img/akari-icon.png">
 <meta name="theme-color" content="#08080b">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -51,21 +51,33 @@
   <h5>Start</h5>
   <a href="/docs/" class="active" aria-current="page">Overview</a>
   <div class="sub">
+    <a href="#where-to-start">Where to start</a>
     <a href="#what-you-can-script">What you can script</a>
-    <a href="#three-ways-in">Three ways to run it</a>
-    <a href="#how-it-fits">Declarative and imperative</a>
+    <a href="#two-ways-to-write">Two ways to write a scene</a>
     <a href="#conventions">Conventions</a>
+    <a href="#under-the-hood">Under the hood</a>
   </div>
   <a href="/docs/hello-world">Hello world</a>
   <a href="/docs/running">Running scripts</a>
-  <h5>Swift API</h5>
+  <h5>Build</h5>
   <a href="/docs/scene">Scenes and prims</a>
   <a href="/docs/declarative">Declarative USD</a>
+  <a href="/docs/look">Materials, lights and cameras</a>
   <a href="/docs/modeling">Modeling</a>
+  <a href="/docs/sculpting">Sculpting</a>
+  <a href="/docs/cloth">Cloth</a>
+  <h5>Nodes</h5>
+  <a href="/docs/nodes">Node graphs</a>
+  <a href="/docs/node-language">The node language</a>
+  <h5>Animate</h5>
   <a href="/docs/animation">Animation and posing</a>
+  <a href="/docs/rigging">Rigging</a>
+  <h5>App</h5>
   <a href="/docs/app">Viewport and app</a>
+  <a href="/docs/render">Rendering and pictures</a>
   <h5>Games</h5>
   <a href="/docs/game">Game scripting</a>
+  <a href="/docs/game-graphs">Game graphs</a>
   <h5>Learn</h5>
   <a href="/docs/examples">Examples</a>
   <h5>Low level</h5>
@@ -77,19 +89,14 @@
 <span class="eyebrow"><span class="dot"></span> Kraken · Docs</span>
 <h1>Kraken docs</h1>
 <p class="lede">
-  Kraken runs Swift scripts against the open USD stage. A script can build and edit the stage, model and sculpt meshes, pose and key characters, move the camera and the timeline, switch tabs and editors, or run the stage as a game.
-</p>
-
-<p>
-  Kraken is imported into every script, so a script needs no import line. Scripts talk to the running app. Each call runs through the same operation
-  the interface uses, so a scripted edit shows up in the viewport on the next frame, lands in undo history with a name
-  and saves into the stage like any other edit.
+  Kraken runs Swift scripts against the open USD stage. A script can do what you do by hand: build a scene,
+  shape a mesh, pose a character, light a shot, render it, or play the stage as a game.
 </p>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> hello.swift</div>
-  <button class="copy" data-copy="#code-1">copy</button>
-  <pre id="code-1" class="lang-swift"><span class="c-cmt">// an empty z up stage with one cube on it</span>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> hello.swift</div>
+<button class="copy" data-copy="#code-1">copy</button>
+<pre id="code-1" class="lang-swift"><span class="c-cmt">// an empty z up stage with one cube on it</span>
 <span class="c-type">Scene</span>.<span class="c-fn">new</span>(<span class="c-label">up</span>: .<span class="c-case">z</span>)
 <span class="c-kw">let</span> cube <span class="c-op">=</span> scene.<span class="c-fn">add</span>(.<span class="c-case">cube</span>, <span class="c-str">"Hello"</span>, <span class="c-label">at</span>: [<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">0.5</span>], <span class="c-type">AddOptions</span>(<span class="c-label">size</span>: <span class="c-num">1</span>))
 cube.<span class="c-prop">rotation</span> <span class="c-op">=</span> [<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">30</span>]
@@ -98,70 +105,106 @@ scene.<span class="c-fn">view</span>(.<span class="c-case">all</span>)
 <span class="c-type">Kraken</span>.<span class="c-fn">status</span>(<span class="c-str">"hello from </span><span class="c-interp">\(</span>cube.<span class="c-prop">path</span><span class="c-interp">)</span><span class="c-str">"</span>)</pre>
 </div>
 
-<p>Run it from <b>File &gt; Run Script…</b>, in the Script editor, or a line at a time in the Swift console.</p>
+<p>
+  Run it from <b>File &gt; Run Script…</b>, in the Script editor, or a line at a time in the Swift console.
+  There's no import line, because Kraken imports its own module into every script.
+</p>
+
+<p>
+  Scripts talk to the running app. Each call goes through the same operation as the button or menu item it
+  stands for, so the edit shows in the viewport, gets a name in the undo history and saves with the stage.
+</p>
+
+<h2 id="where-to-start">Where to start</h2>
+
+<p>
+  New to Kraken? Read these three in order. They take you from an empty file to a scene of your own.
+</p>
+
+<ol>
+  <li><a href="/docs/hello-world">Hello world</a>: write a script, run it and save what it made.</li>
+  <li><a href="/docs/running">Running scripts</a>: the menu, the console, the editor and the command line.</li>
+  <li><a href="/docs/scene">Scenes and prims</a>: find, add, move and change things on the stage.</li>
+</ol>
+
+<p>
+  After that, go to the page for what you want to make.
+</p>
 
 <h2 id="what-you-can-script">What you can script</h2>
 
 <div class="cards c2">
-  <a class="card" href="/docs/scene">
-    <h3>Scenes and prims</h3>
-    <p>Open, create and save stages. Add primitives, lights and cameras, set transforms and attributes, bind materials, work with variant sets.</p>
-  </a>
   <a class="card" href="/docs/declarative">
     <h3>Declarative USD</h3>
-    <p>Write a stage in Swift the way you would write a <code>.usda</code> file: a nested tree of prims, with loops, functions and variants.</p>
+    <p>Write a whole stage as a nested tree of prims, with loops, functions and variants.</p>
+  </a>
+  <a class="card" href="/docs/look">
+    <h3>Materials, lights and cameras</h3>
+    <p>Typed settings for every shader input, light and lens, and keys on any of them.</p>
   </a>
   <a class="card" href="/docs/modeling">
     <h3>Modeling</h3>
-    <p>Edit mode from code: select faces by their normals, extrude, inset, loop cut, reshape, merge. Import, write and remesh meshes, and sculpt.</p>
+    <p>Select faces, extrude, inset, loop cut and reshape. Import, write and remesh meshes.</p>
+  </a>
+  <a class="card" href="/docs/sculpting">
+    <h3>Sculpting</h3>
+    <p>Run brush strokes on clay, paint it, and write it back to the mesh.</p>
+  </a>
+  <a class="card" href="/docs/cloth">
+    <h3>Cloth</h3>
+    <p>Turn a mesh into cloth or cut a garment, drape it, and record it through a shot.</p>
+  </a>
+  <a class="card" href="/docs/nodes">
+    <h3>Node graphs</h3>
+    <p>Build a mesh or a material out of nodes, wired up from a script.</p>
+  </a>
+  <a class="card" href="/docs/node-language">
+    <h3>The node language</h3>
+    <p>Write Swift that runs once for every point of a mesh, inside a node.</p>
   </a>
   <a class="card" href="/docs/animation">
     <h3>Animation and posing</h3>
-    <p>Set the frame range and rate, scrub and play, place characters from the asset library, pose bones and key whole poses.</p>
+    <p>Set the timeline, place characters, key poses and animate the sky.</p>
+  </a>
+  <a class="card" href="/docs/rigging">
+    <h3>Rigging</h3>
+    <p>Add bones, bind meshes, fit clips to other characters and swing cloth and hair.</p>
   </a>
   <a class="card" href="/docs/app">
     <h3>Viewport and app</h3>
-    <p>Aim the camera, change shading and render features, switch tabs and editors, read history and the log, check frame times.</p>
+    <p>Aim the view, change shading, open tabs and editors, read the log and the frame rate.</p>
+  </a>
+  <a class="card" href="/docs/render">
+    <h3>Rendering and pictures</h3>
+    <p>Render frames to files, and read, draw and compare pictures.</p>
   </a>
   <a class="card" href="/docs/game">
     <h3>Game scripting</h3>
-    <p>The Game tab plays a USD stage as a game on the Godot engine, with Akari drawing it and a Swift script beside the stage holding the logic.</p>
+    <p>Play a stage as a game on the Godot engine, with its logic in Swift.</p>
+  </a>
+  <a class="card" href="/docs/game-graphs">
+    <h3>Game graphs</h3>
+    <p>The same game logic, built out of nodes.</p>
+  </a>
+  <a class="card" href="/docs/examples">
+    <h3>Examples</h3>
+    <p>Whole scripts to copy and run.</p>
   </a>
 </div>
 
-<h2 id="three-ways-in">Three ways to run it</h2>
+<h2 id="two-ways-to-write">Two ways to write a scene</h2>
 
 <p>
-  The same Swift API works in all three, so a line that works in one works in the others.
-</p>
-
-<div class="tbl-wrap">
-<table class="tbl">
-  <thead><tr><th>Where</th><th>What it is</th><th>Good for</th></tr></thead>
-  <tbody>
-    <tr><td><b>File &gt; Run Script…</b></td><td>Runs a whole <code>.swift</code> file, opening the stage beside it under the same name first</td><td>Games, scene builders, tools, repeatable setups</td></tr>
-    <tr><td>Swift console</td><td>A live Swift session under the viewport, running each line against the open USD scene as you type it</td><td>Trying things, inspecting the stage, quick fixes</td></tr>
-    <tr><td>Script editor</td><td>Edits a script under the viewport and runs it, with a stop button for anything that loops</td><td>Writing and tweaking scripts, game logic beside its stage</td></tr>
-  </tbody>
-</table>
-</div>
-
-<p>
-  The same scripts also run from a terminal or a build step with <code>Kraken -S</code>. See
-  <a href="/docs/running">Running scripts</a>.
-</p>
-
-<h2 id="how-it-fits">Declarative and imperative</h2>
-
-<p>
-  Write a stage as a tree of prims, the way a <code>.usda</code> file lays it out, or work on what's there one call at a
-  time. The two mix freely: build a set with the scene builder, then reach into it, light it and look at it.
+  Write a stage as a tree of prims, the way a <code>.usda</code> file lays it out, or change what's there one
+  call at a time. Both do the same work, and most scripts use both.
 </p>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-2">copy</button>
-  <pre id="code-2" class="lang-swift"><span class="c-cmt">// declarative: the tree of prims, with loops and functions where a text file can't have them</span>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> shelf.swift</div>
+<button class="copy" data-copy="#code-2">copy</button>
+<pre id="code-2" class="lang-swift"><span class="c-type">Scene</span>.<span class="c-fn">new</span>(<span class="c-label">up</span>: .<span class="c-case">z</span>)
+
+<span class="c-cmt">// a tree of prims, with a loop where a text file would repeat itself</span>
 scene.<span class="c-fn">build</span>
 {
   <span class="c-type">Xform</span>(<span class="c-str">"Shelf"</span>)
@@ -175,7 +218,7 @@ scene.<span class="c-fn">build</span>
   }
 }
 
-<span class="c-cmt">// imperative: one call, one edit, each with its own undo step</span>
+<span class="c-cmt">// one call at a time, each with its own undo step</span>
 <span class="c-kw">let</span> lamp <span class="c-op">=</span> scene.<span class="c-fn">add</span>(.<span class="c-case">pointLight</span>, <span class="c-str">"Lamp"</span>, <span class="c-label">at</span>: [<span class="c-num">0.5</span>, <span class="c-op">-</span><span class="c-num">1</span>, <span class="c-num">1.8</span>]) <span class="c-kw">as</span><span class="c-op">!</span> <span class="c-type">Light</span>
 lamp.<span class="c-prop">intensity</span> <span class="c-op">=</span> <span class="c-num">40</span>
 scene[<span class="c-str">"/Shelf/Jar2"</span>]<span class="c-op">!</span>.<span class="c-prop">material</span> <span class="c-op">=</span> scene.<span class="c-fn">material</span>(<span class="c-str">"Glaze"</span>).<span class="c-fn">dielectric</span>([<span class="c-num">0.1</span>, <span class="c-num">0.3</span>, <span class="c-num">0.5</span>], <span class="c-label">roughness</span>: <span class="c-num">0.2</span>)
@@ -185,28 +228,36 @@ scene.<span class="c-prop">shading</span> <span class="c-op">=</span> .<span cla
 </div>
 
 <p>
-  When a script runs, Kraken compiles it against the <code>Kraken</code> module with your Swift toolchain and
-  runs it beside the app. Each call is carried out on the main thread once the edit has landed on the stage, so the next
-  line always sees the result of the line before. See <a href="/docs/running#what-happens">what happens when a
-  script runs</a>.
+  Each call returns once its edit is on the stage, so the next line always sees the result of the line before.
 </p>
 
 <h2 id="conventions">Conventions</h2>
 
+<p>
+  These hold on every page.
+</p>
+
 <ul>
-  <li><b>Units.</b> Locations and sizes are in meters, whatever the stage's <code>metersPerUnit</code>. Kraken converts to and from stage units for you. Game entities are the exception: they use the stage's own units.</li>
-  <li><b>Angles</b> are in degrees. Rotations are Euler angles about x, then y, then z.</li>
-  <li><b>Axes.</b> <code>Vec3.up</code> is +z. Scripts that build in a y up stage say so with <code>Scene.new(up: .y)</code> and use <code>[0, 1, 0]</code> for up.</li>
+  <li><b>Units.</b> Locations and sizes are in meters, whatever the stage's <code>metersPerUnit</code>. Kraken
+    converts for you. A few things use the stage's own units instead, and their pages say so: game entities,
+    camera focus distances, raw mesh data and pose translations.</li>
+  <li><b>Angles</b> are in degrees. Rotations turn about x, then y, then z.</li>
+  <li><b>Axes.</b> <code>Vec3.up</code> is +z. A script that builds a y up stage says so with
+    <code>Scene.new(up: .y)</code> and writes <code>[0, 1, 0]</code> for up.</li>
+  <li><b>Colors</b> are three numbers in linear light, where 1 is full.</li>
   <li><b>Paths</b> are USD prim paths, such as <code>/saber/Hilt/Canister</code>.</li>
   <li><b>Undo.</b> Each edit is one named undo step, the same as the matching action in the interface.</li>
-  <li><b>Errors.</b> A failed call prints <code>kraken error:</code> with the reason and ends the script. In the console it reports the error and the session goes on.</li>
+  <li><b>Errors.</b> A failed call prints <code>kraken error:</code> with the reason and ends the script. In the
+    console it reports the error and the session goes on.</li>
 </ul>
 
-<div class="callout">
-  New here? Start with <a href="/docs/hello-world">Hello world</a>, then read
-  <a href="/docs/declarative">Declarative USD</a> to see a whole prop written as a Swift tree, and
-  <a href="/docs/game">Game scripting</a> to see a stage turned into a game.
-</div>
+<h2 id="under-the-hood">Under the hood</h2>
+
+<p>
+  The Swift API sends its calls to Kraken over a local socket. If you want to drive Kraken from another
+  language, or from an automated test, start with <a href="/docs/socket">the script socket</a> and look calls
+  up in the <a href="/docs/ops">op reference</a>. Most scripts never need either.
+</p>
 
 <div class="docs-pager">
   <span></span>

@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node graphs · Kraken docs · Wabi Foundation</title>
+<meta name="description" content="Kraken&#x27;s Swift API for node graphs: building geometry and material graphs from a script, wiring nodes, keying values, grouping and sharing, and every node by name.">
+<link rel="icon" href="../assets/img/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="canonical" href="https://wabifoundation.com/docs/nodes">
+<link rel="me" href="https://mastodon.social/@furbytm">
+<meta property="og:title" content="Node graphs · Kraken docs">
+<meta property="og:description" content="Kraken&#x27;s Swift API for node graphs: building geometry and material graphs from a script, wiring nodes, keying values, grouping and sharing, and every node by name.">
+<meta property="og:image" content="https://wabifoundation.com/assets/img/akari-icon.png">
+<meta name="theme-color" content="#08080b">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+  try { var t = localStorage.getItem("wabi-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+</script>
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grid-veil" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Wabi Foundation">
+      <svg class="orca" viewBox="0.17 0.19 32.95 49.61" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="m4.87,33.98S1.37,31.13.3,24.1c-.31-2.73.01-5.38,1.02-7.94,1.15-2.93,2.99-5.33,5.51-7.22.5-.38,1.05-.69,1.46-1.18.6-.71.79-1.52.68-2.42-.09-.68-.33-1.3-.59-1.92-.16-.39-.34-.77-.39-1.19-.1-.79.33-1.48,1.07-1.77.78-.31,1.59-.3,2.4-.17,1.26.21,2.48.59,3.67,1.04,2.19.81,4.27,1.85,6.25,3.09,2.3,1.44,4.41,3.11,6.27,5.1,1.34,1.44,2.51,3,3.44,4.73,1.81,3.37,2.41,6.95,1.76,10.73-.23,1.32-.62,2.58-1.3,3.74-1.22,2.09-3.05,3.12-5.46,3.16-1.32.02-2.55-.3-3.75-.81-1.13-.48-2.21-1.05-3.26-1.67-1.17-.69-9.85-6.99-12.05-7.47-1.8.32-3.36.8-4.12,2.47-3.46,3.39,1.97,9.55,1.97,9.55h0Zm17.95-8.31c0-.82-.98-1.62-1.82-1.49-.66.11-.99.67-.76,1.3.23.63.88,1.1,1.55,1.11.59.01,1.03-.38,1.03-.92h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m21.49,33.4c.27-.15-7.4,8.63-16.65.59-2.3-2-6.77-12.09.52-12.29,4.64-.13,11.83,6.48,11.83,6.48-2.9-1.96-8.72-5.94-12.24-2.8-4.78,4.27,2.44,15.66,16.53,8.02h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m14.91,35.81c1.07-.31,2.07-.81,3.09-1.24,1.07-.46,2.15-.9,3.3-1.14.71-.15,1.49-.14,1.99.01-.56.82-1.03,1.68-1.56,2.52-.21.34-.46.66-.73.95-1.19,1.26-2.65,1.79-4.28,1.81-.41,0-.83,0-1.32,0,.73.15,1.38.31,2.01.55,1.59.6,2.53,1.76,2.92,3.38.42,1.77.69,3.57,1.15,5.34.14.55.27,1.1.46,1.63.05.13.05.18-.12.16-1.76-.24-3.47-.66-5.02-1.56-1.39-.8-2.48-1.92-3.33-3.28-.8-1.27-1.36-2.65-1.97-4.01-.32-.71-.53-1.29-.95-1.92-.45-.68-1.06-1.25-1.75-1.7-2.84-1.82-4.47-3.89-4.52-3.94,0,0,2.96,3.58,8.5,3.04.73-.15,1.46-.3,2.15-.6h0Z" fill="currentColor" stroke-width="0"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".4" d="m22.82,25.67c0,.54-.44.93-1.03.92-.67-.01-1.32-.48-1.55-1.11s.1-1.19.76-1.3c.84-.14,1.83.67,1.82,1.49h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".28" d="m30.62,9.58s-.06-.02-.06-.06v-1.16s.02-.06.06-.06h.6c.27,0,.35.12.35.3v.08c0,.1-.03.17-.1.2.13.01.22.11.22.26v.38s-.02.06-.06.06h-.28s-.06-.02-.06-.06v-.27c0-.05-.02-.08-.07-.08h-.25v.35s-.02.06-.06.06h-.28Zm.34-.74h.13c.06,0,.08-.04.08-.08v-.06s-.02-.08-.08-.08h-.13v.23Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".28" d="m31.12,10.36c-.78,0-1.42-.64-1.42-1.42s.64-1.42,1.42-1.42,1.42.64,1.42,1.42-.64,1.42-1.42,1.42Zm0-2.51c-.6,0-1.09.49-1.09,1.09s.49,1.09,1.09,1.09,1.09-.49,1.09-1.09-.49-1.09-1.09-1.09Z" fill="currentColor"/></svg>
+    </a>
+    <nav class="main">
+      <a href="/akari">Rendering</a>
+      <a href="/kraken">Workspace</a>
+      <a href="/docs/" class="active">Docs</a>
+      <a href="/#quickstart">Quickstart</a>
+      <a href="/credits">Credits</a>
+      <a href="https://github.com/wabiverse/Akari">GitHub</a>
+    </nav>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle color theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<div class="wrap docs">
+<nav class="docs-nav" aria-label="Docs">
+  <h5>Start</h5>
+  <a href="/docs/">Overview</a>
+  <a href="/docs/hello-world">Hello world</a>
+  <a href="/docs/running">Running scripts</a>
+  <h5>Build</h5>
+  <a href="/docs/scene">Scenes and prims</a>
+  <a href="/docs/declarative">Declarative USD</a>
+  <a href="/docs/look">Materials, lights and cameras</a>
+  <a href="/docs/modeling">Modeling</a>
+  <a href="/docs/sculpting">Sculpting</a>
+  <a href="/docs/cloth">Cloth</a>
+  <h5>Nodes</h5>
+  <a href="/docs/nodes" class="active" aria-current="page">Node graphs</a>
+  <div class="sub">
+    <a href="#three-kinds">Three kinds of graph</a>
+    <a href="#building">Building a graph</a>
+    <a href="#values-for-every-point">Values for every point</a>
+    <a href="#animating">Animating a graph</a>
+    <a href="#grouping">Making your own nodes</a>
+    <a href="#when-it-goes-wrong">When a graph goes wrong</a>
+    <a href="#material-graphs">Material graphs</a>
+    <a href="#geometry-nodes">Every geometry node</a>
+    <a href="#material-nodes">Every material node</a>
+  </div>
+  <a href="/docs/node-language">The node language</a>
+  <h5>Animate</h5>
+  <a href="/docs/animation">Animation and posing</a>
+  <a href="/docs/rigging">Rigging</a>
+  <h5>App</h5>
+  <a href="/docs/app">Viewport and app</a>
+  <a href="/docs/render">Rendering and pictures</a>
+  <h5>Games</h5>
+  <a href="/docs/game">Game scripting</a>
+  <a href="/docs/game-graphs">Game graphs</a>
+  <h5>Learn</h5>
+  <a href="/docs/examples">Examples</a>
+  <h5>Low level</h5>
+  <a href="/docs/socket">The script socket</a>
+  <a href="/docs/ops">Op reference</a>
+</nav>
+
+<article class="prose">
+<span class="eyebrow"><span class="dot"></span> Nodes</span>
+<h1>Node graphs</h1>
+<p class="lede">
+  A node graph builds a mesh or a material out of small steps wired together. You can make one by hand in the
+  node editor, or from a script, and both edit the same graph.
+</p>
+
+<div class="code">
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> hills.swift</div>
+<button class="copy" data-copy="#code-1">copy</button>
+<pre id="code-1" class="lang-swift"><span class="c-type">Scene</span>.<span class="c-fn">new</span>(<span class="c-label">up</span>: .<span class="c-case">z</span>)
+<span class="c-kw">let</span> ground <span class="c-op">=</span> scene.<span class="c-fn">add</span>(.<span class="c-case">grid</span>, <span class="c-str">"Ground"</span>, <span class="c-type">AddOptions</span>(<span class="c-label">size</span>: <span class="c-num">10</span>, <span class="c-label">cuts</span>: <span class="c-num">120</span>))
+
+<span class="c-cmt">// noise, pushed out along the way the surface faces</span>
+<span class="c-kw">let</span> graph <span class="c-op">=</span> ground.<span class="c-fn">nodes</span>()
+<span class="c-kw">let</span> noise <span class="c-op">=</span> graph.<span class="c-fn">add</span>(<span class="c-str">"Noise"</span>, [<span class="c-str">"scale"</span>: <span class="c-num">0.4</span>, <span class="c-str">"detail"</span>: <span class="c-num">5</span>])
+<span class="c-kw">let</span> rise <span class="c-op">=</span> graph.<span class="c-fn">add</span>(<span class="c-str">"Displace"</span>)
+
+graph.<span class="c-fn">wire</span>(graph.<span class="c-fn">input</span>(<span class="c-str">"geometry"</span>), <span class="c-label">to</span>: rise[<span class="c-str">"geometry"</span>])
+graph.<span class="c-fn">wire</span>(noise[<span class="c-str">"number"</span>], <span class="c-label">to</span>: rise[<span class="c-str">"height"</span>])
+graph.<span class="c-fn">wire</span>(rise[<span class="c-str">"geometry"</span>], <span class="c-label">to</span>: graph.<span class="c-fn">output</span>(<span class="c-str">"geometry"</span>))
+graph.<span class="c-fn">tidy</span>()
+
+scene.<span class="c-fn">view</span>(.<span class="c-case">all</span>)</pre>
+</div>
+
+<p>
+  The graph is saved in the stage with everything else. The mesh you started from is never changed: it goes in
+  one end of the graph, and what comes out the other end takes its place.
+</p>
+
+<h2 id="three-kinds">Three kinds of graph</h2>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Call</th><th>Makes</th><th>Its page</th></tr></thead>
+<tbody>
+<tr><td><code>prim.nodes()</code></td><td>A graph that shapes a mesh. It sits in the mesh's modifiers.</td><td>This one</td></tr>
+<tr><td><code>prim.materialNodes()</code></td><td>A material made of nodes, bound to the prim, with a surface already in it.</td><td><a href="#material-graphs">Material graphs</a>, below</td></tr>
+<tr><td><code>prim.logic()</code></td><td>Game logic, which runs when the game plays.</td><td><a href="/docs/game-graphs">Game graphs</a></td></tr>
+</tbody>
+</table>
+</div>
+
+<p>
+  <code>prim.nodeGraphs</code> lists the graphs a prim has already.
+</p>
+
+<h2 id="building">Building a graph</h2>
+
+<p>
+  <code>add</code> takes the name a node has in the add menu, and any values to set. A node's sockets are
+  pins, which you get with a subscript, and a wire goes from an output to an input.
+</p>
+
+<div class="code">
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-2">copy</button>
+<pre id="code-2" class="lang-swift"><span class="c-kw">let</span> ball <span class="c-op">=</span> graph.<span class="c-fn">add</span>(<span class="c-str">"Ball"</span>, [<span class="c-str">"radius"</span>: <span class="c-num">0.05</span>, <span class="c-str">"segments"</span>: <span class="c-num">16</span>, <span class="c-str">"rings"</span>: <span class="c-num">8</span>])
+<span class="c-kw">let</span> points <span class="c-op">=</span> graph.<span class="c-fn">add</span>(<span class="c-str">"Scatter"</span>, [<span class="c-str">"count"</span>: <span class="c-num">400</span>, <span class="c-str">"seed"</span>: <span class="c-num">3</span>])
+<span class="c-kw">let</span> copies <span class="c-op">=</span> graph.<span class="c-fn">add</span>(<span class="c-str">"Copy to Points"</span>)
+
+graph.<span class="c-fn">wire</span>(graph.<span class="c-fn">input</span>(<span class="c-str">"geometry"</span>), <span class="c-label">to</span>: points[<span class="c-str">"geometry"</span>])
+graph.<span class="c-fn">wire</span>(points[<span class="c-str">"geometry"</span>], <span class="c-label">to</span>: copies[<span class="c-str">"points"</span>])
+graph.<span class="c-fn">wire</span>(ball[<span class="c-str">"geometry"</span>], <span class="c-label">to</span>: copies[<span class="c-str">"original"</span>])
+graph.<span class="c-fn">wire</span>(copies[<span class="c-str">"geometry"</span>], <span class="c-label">to</span>: graph.<span class="c-fn">output</span>(<span class="c-str">"geometry"</span>))
+
+ball.<span class="c-fn">set</span>(<span class="c-str">"radius"</span>, <span class="c-num">0.08</span>)</pre>
+</div>
+
+<h3 id="graph-reference">NodeGraph</h3>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Member</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>add(_ kind: String, _ values: [String: Any], at: SIMD2&lt;Double&gt;?) -&gt; Node</code></td><td>Adds a node by its name in the add menu, and sets some of its values.</td></tr>
+<tr><td><code>swift(_ code: String) -&gt; Node</code></td><td>Adds a node that runs your own Swift for every point. See <a href="/docs/node-language">The node language</a>.</td></tr>
+<tr><td><code>add(file: String) -&gt; Node</code></td><td>Adds a node that was <a href="#sharing">shared as a file</a>.</td></tr>
+<tr><td><code>input(_ name: String) -&gt; Pin</code></td><td>Something the graph takes, to wire from.</td></tr>
+<tr><td><code>output(_ name: String) -&gt; Pin</code></td><td>Something the graph gives out, to wire to.</td></tr>
+<tr><td><code>wire(_ from: Pin, to: Pin)</code>, <code>unwire(_ end: Pin)</code></td><td>Connects two pins, or clears one.</td></tr>
+<tr><td><code>subscript(title: String) -&gt; Node?</code></td><td>The node with this title.</td></tr>
+<tr><td><code>remove(_ nodes: [Node], reconnect: Bool = false)</code></td><td>Takes nodes out. With <code>reconnect</code>, what was wired into them goes on to what they were wired to.</td></tr>
+<tr><td><code>tidy()</code></td><td>Lays the nodes out from left to right.</td></tr>
+<tr><td><code>group(_ nodes: [Node], named: String) -&gt; Node</code></td><td>Puts nodes away inside one node.</td></tr>
+<tr><td><code>promote(_ pin: Pin) -&gt; String</code></td><td>Makes a node's value a property of the graph, and returns its name.</td></tr>
+<tr><td><code>set(_ property: String, _ value: Any)</code>, <code>key(_:_:on:)</code></td><td>Sets or keys one of the graph's own properties.</td></tr>
+<tr><td><code>info: [String: Any]</code></td><td>Everything in the graph, and how its last run went.</td></tr>
+<tr><td><code>show()</code></td><td>Shows it in the node editor.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="node-reference">Node</h3>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Member</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>subscript(name: String) -&gt; Pin</code></td><td>A socket, by its name.</td></tr>
+<tr><td><code>set(_ name: String, _ value: Any)</code></td><td>Sets what a socket holds when nothing is wired to it.</td></tr>
+<tr><td><code>key(_ name: String, _ value: Any, on: Double)</code></td><td>Keys it on a frame.</td></tr>
+<tr><td><code>inside: NodeGraph</code></td><td>What's inside a node made of nodes.</td></tr>
+<tr><td><code>share(as: String)</code></td><td>Saves a node made of nodes as a file. See <a href="#sharing">Sharing</a>.</td></tr>
+<tr><td><code>path: String</code></td><td>Where it is on the stage.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="values-for-every-point">Values for every point</h2>
+
+<p>
+  A number or a vector on a wire can be different for every point. That's what makes <code>Noise</code> into
+  <code>Displace</code> work: the height of each point comes from the noise where that point is. Nothing loops
+  in the graph. You wire up what should happen to a point, and it happens to all of them.
+</p>
+
+<p>
+  <code>Store Value</code> gives every point a value with a name, and <code>Stored Value</code> reads it back
+  further along. Two names mean something to Kraken: <code>color</code> is what the points are painted with,
+  and <code>normal</code> is the way they face.
+</p>
+
+<h2 id="animating">Animating a graph</h2>
+
+<p>
+  Key a value on a node, or wire in <b>Time</b>:
+</p>
+
+<div class="code">
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-3">copy</button>
+<pre id="code-3" class="lang-swift">rise.<span class="c-fn">set</span>(<span class="c-str">"height"</span>, <span class="c-num">0.2</span>)
+rise.<span class="c-fn">key</span>(<span class="c-str">"height"</span>, <span class="c-num">0.0</span>, <span class="c-label">on</span>: <span class="c-num">1</span>)
+rise.<span class="c-fn">key</span>(<span class="c-str">"height"</span>, <span class="c-num">0.6</span>, <span class="c-label">on</span>: <span class="c-num">48</span>)</pre>
+</div>
+
+<p>
+  Only the nodes after a change run again. A graph that doesn't use the time, and has no keys, isn't run at
+  all while the timeline plays.
+</p>
+
+<h2 id="grouping">Making your own nodes</h2>
+
+<p>
+  Group nodes into one, and choose which of their values show on the outside:
+</p>
+
+<div class="code">
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-4">copy</button>
+<pre id="code-4" class="lang-swift"><span class="c-kw">let</span> hills <span class="c-op">=</span> graph.<span class="c-fn">group</span>([noise, rise], <span class="c-label">named</span>: <span class="c-str">"Hills"</span>)
+
+<span class="c-kw">let</span> inside <span class="c-op">=</span> hills.<span class="c-prop">inside</span>
+<span class="c-kw">let</span> scale <span class="c-op">=</span> inside.<span class="c-fn">promote</span>(inside[<span class="c-str">"Noise"</span>]<span class="c-op">!</span>[<span class="c-str">"scale"</span>])
+hills.<span class="c-fn">set</span>(scale, <span class="c-num">0.8</span>)</pre>
+</div>
+
+<h3 id="sharing">Sharing a node</h3>
+
+<p>
+  <code>share</code> saves a node made of nodes as a file, and uses that file here too. The file stays the one
+  place it's edited, so every scene that uses it follows when it changes.
+</p>
+
+<div class="code">
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-5">copy</button>
+<pre id="code-5" class="lang-swift">hills.<span class="c-fn">share</span>(<span class="c-kw">as</span>: <span class="c-str">"Nodes/Hills.usda"</span>)
+
+<span class="c-cmt">// in another scene</span>
+<span class="c-kw">let</span> shared <span class="c-op">=</span> scene[<span class="c-str">"/Island"</span>]<span class="c-op">!</span>.<span class="c-fn">nodes</span>().<span class="c-fn">add</span>(<span class="c-label">file</span>: <span class="c-str">"Nodes/Hills.usda"</span>)</pre>
+</div>
+
+<h2 id="when-it-goes-wrong">When a graph goes wrong</h2>
+
+<p>
+  A node that can't do its work shows why, on the node and in the properties panel. From a script,
+  <code>info</code> has the same:
+</p>
+
+<div class="code">
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-6">copy</button>
+<pre id="code-6" class="lang-swift"><span class="c-kw">let</span> info <span class="c-op">=</span> graph.<span class="c-prop">info</span>
+<span class="c-fn">print</span>(info[<span class="c-str">"points"</span>] <span class="c-op">??</span> <span class="c-num">0</span>, <span class="c-str">"points,"</span>, info[<span class="c-str">"faces"</span>] <span class="c-op">??</span> <span class="c-num">0</span>, <span class="c-str">"faces"</span>)
+<span class="c-fn">print</span>(info[<span class="c-str">"faults"</span>] <span class="c-kw">as</span><span class="c-op">?</span> [<span class="c-type">String</span>: <span class="c-type">String</span>] <span class="c-op">??</span> [:])   <span class="c-cmt">// what's wrong, by node path</span></pre>
+</div>
+
+<h2 id="material-graphs">Material graphs</h2>
+
+<p>
+  <code>materialNodes</code> makes a material, binds it and returns its graph. The surface node is there
+  already:
+</p>
+
+<div class="code">
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> rust.swift</div>
+<button class="copy" data-copy="#code-7">copy</button>
+<pre id="code-7" class="lang-swift"><span class="c-type">Scene</span>.<span class="c-fn">new</span>(<span class="c-label">up</span>: .<span class="c-case">z</span>)
+<span class="c-kw">let</span> ball <span class="c-op">=</span> scene.<span class="c-fn">add</span>(.<span class="c-case">uvSphere</span>, <span class="c-str">"Ball"</span>, <span class="c-type">AddOptions</span>(<span class="c-label">radius</span>: <span class="c-num">0.5</span>)) <span class="c-kw">as</span><span class="c-op">!</span> <span class="c-type">Mesh</span>
+
+<span class="c-cmt">// patterns and pictures lie on a mesh's uvs, which the basic shapes don't have, so give every corner one</span>
+<span class="c-kw">var</span> data <span class="c-op">=</span> ball.<span class="c-prop">data</span>
+data.<span class="c-prop">uvs</span> <span class="c-op">=</span> data.<span class="c-prop">faces</span>.<span class="c-fn">joined</span>().<span class="c-fn">map</span> { <span class="c-type">SIMD2</span>(data.<span class="c-prop">points</span>[<span class="c-prop">$0</span>].<span class="c-prop">x</span>, data.<span class="c-prop">points</span>[<span class="c-prop">$0</span>].<span class="c-prop">z</span>) }
+ball.<span class="c-prop">data</span> <span class="c-op">=</span> data
+
+<span class="c-kw">let</span> graph <span class="c-op">=</span> ball.<span class="c-fn">materialNodes</span>()
+<span class="c-kw">let</span> surface <span class="c-op">=</span> graph[<span class="c-str">"OpenPBR Surface"</span>]<span class="c-op">!</span>
+
+<span class="c-cmt">// rust where the noise is high, metal where it's low. a smaller place gives a finer pattern</span>
+<span class="c-kw">let</span> place <span class="c-op">=</span> graph.<span class="c-fn">add</span>(<span class="c-str">"Place"</span>, [<span class="c-str">"scale"</span>: [<span class="c-num">0.15</span>, <span class="c-num">0.15</span>]])
+<span class="c-kw">let</span> noise <span class="c-op">=</span> graph.<span class="c-fn">add</span>(<span class="c-str">"Layered Noise"</span>, [<span class="c-str">"octaves"</span>: <span class="c-num">5</span>])
+<span class="c-kw">let</span> edge <span class="c-op">=</span> graph.<span class="c-fn">add</span>(<span class="c-str">"Soft Step"</span>, [<span class="c-str">"low"</span>: <span class="c-op">-</span><span class="c-num">0.1</span>, <span class="c-str">"high"</span>: <span class="c-num">0.2</span>])
+<span class="c-kw">let</span> color <span class="c-op">=</span> graph.<span class="c-fn">add</span>(<span class="c-str">"Mix Colors"</span>, [<span class="c-str">"bg"</span>: [<span class="c-num">0.55</span>, <span class="c-num">0.56</span>, <span class="c-num">0.58</span>], <span class="c-str">"fg"</span>: [<span class="c-num">0.25</span>, <span class="c-num">0.08</span>, <span class="c-num">0.02</span>]])
+<span class="c-kw">let</span> metal <span class="c-op">=</span> graph.<span class="c-fn">add</span>(<span class="c-str">"Invert"</span>)
+
+graph.<span class="c-fn">wire</span>(place[<span class="c-str">"out"</span>], <span class="c-label">to</span>: noise[<span class="c-str">"texcoord"</span>])
+graph.<span class="c-fn">wire</span>(noise[<span class="c-str">"out"</span>], <span class="c-label">to</span>: edge[<span class="c-str">"in"</span>])
+graph.<span class="c-fn">wire</span>(edge[<span class="c-str">"out"</span>], <span class="c-label">to</span>: color[<span class="c-str">"mix"</span>])
+graph.<span class="c-fn">wire</span>(edge[<span class="c-str">"out"</span>], <span class="c-label">to</span>: metal[<span class="c-str">"in"</span>])
+graph.<span class="c-fn">wire</span>(color[<span class="c-str">"out"</span>], <span class="c-label">to</span>: surface[<span class="c-str">"base_color"</span>])
+graph.<span class="c-fn">wire</span>(metal[<span class="c-str">"out"</span>], <span class="c-label">to</span>: surface[<span class="c-str">"base_metalness"</span>])
+surface.<span class="c-fn">set</span>(<span class="c-str">"specular_roughness"</span>, <span class="c-num">0.45</span>)
+
+graph.<span class="c-fn">tidy</span>()
+scene.<span class="c-prop">shading</span> <span class="c-op">=</span> .<span class="c-case">rendered</span></pre>
+</div>
+
+<h2 id="geometry-nodes">Every geometry node</h2>
+
+<p>
+  Type the name from the first column into <code>add</code>. The names in code style are the sockets, with
+  outputs after the arrow.
+</p>
+
+<h3 id="mesh-input">Inputs</h3>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Node</th><th>What it does</th><th>Sockets</th></tr></thead>
+<tbody>
+<tr><td><b>Position</b></td><td>Where each point is</td><td>→ <code>vector</code></td></tr>
+<tr><td><b>Normal</b></td><td>The way the surface faces at each point</td><td>→ <code>vector</code></td></tr>
+<tr><td><b>Index</b></td><td>Each point's place in the list, from zero</td><td>→ <code>number</code></td></tr>
+<tr><td><b>Random</b></td><td>A number for each point that looks picked by chance, and stays the same every time</td><td><code>low</code>, <code>high</code>, <code>seed</code> → <code>number</code>, <code>vector</code></td></tr>
+<tr><td><b>Time</b></td><td>The time on the timeline, for shapes that move</td><td>→ <code>seconds</code>, <code>frame</code></td></tr>
+<tr><td><b>Number</b></td><td>One number to use in several places</td><td><code>value</code> → <code>number</code></td></tr>
+<tr><td><b>Vector</b></td><td>One vector to use in several places</td><td><code>value</code> → <code>vector</code></td></tr>
+<tr><td><b>Color</b></td><td>One color to use in several places</td><td><code>value</code> → <code>color</code></td></tr>
+<tr><td><b>Scene Mesh</b></td><td>Another mesh of the scene, where it stands</td><td><code>path</code> → <code>geometry</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="mesh-shape">Shapes</h3>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Node</th><th>What it does</th><th>Sockets</th></tr></thead>
+<tbody>
+<tr><td><b>Grid</b></td><td>A flat sheet of squares</td><td><code>width</code>, <code>depth</code>, <code>columns</code>, <code>rows</code> → <code>geometry</code></td></tr>
+<tr><td><b>Box</b></td><td>A box</td><td><code>size</code> → <code>geometry</code></td></tr>
+<tr><td><b>Ball</b></td><td>A round ball</td><td><code>radius</code>, <code>segments</code>, <code>rings</code> → <code>geometry</code></td></tr>
+<tr><td><b>Cylinder</b></td><td>A drum, or a cone where its top is narrower</td><td><code>radius</code>, <code>top</code>, <code>height</code>, <code>sides</code>, <code>rows</code> → <code>geometry</code></td></tr>
+<tr><td><b>Line</b></td><td>A row of points from one place to another</td><td><code>from</code>, <code>to</code>, <code>count</code> → <code>geometry</code></td></tr>
+<tr><td><b>Ring</b></td><td>Points around a circle, or up a spiral</td><td><code>radius</code>, <code>end</code>, <code>turns</code>, <code>rise</code>, <code>count</code> → <code>geometry</code></td></tr>
+<tr><td><b>Text</b></td><td>Solid letters in any font on this machine, for titles and signs</td><td><code>text</code>, <code>font</code>, <code>bold</code>, <code>size</code>, <code>depth</code>, <code>bevel</code>, <code>spacing</code>, <code>side</code> → <code>geometry</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="mesh-mesh">Meshes</h3>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Node</th><th>What it does</th><th>Sockets</th></tr></thead>
+<tbody>
+<tr><td><b>Set Position</b></td><td>Moves each point, so a noise or a formula can shape the mesh</td><td><code>geometry</code>, <code>selection</code>, <code>offset</code> → <code>geometry</code></td></tr>
+<tr><td><b>Displace</b></td><td>Pushes the surface out along the way it faces</td><td><code>geometry</code>, <code>selection</code>, <code>height</code> → <code>geometry</code></td></tr>
+<tr><td><b>Transform</b></td><td>Moves, turns and scales everything together</td><td><code>geometry</code>, <code>move</code>, <code>turn</code>, <code>scale</code> → <code>geometry</code></td></tr>
+<tr><td><b>Join</b></td><td>Puts shapes together as one</td><td><code>a</code>, <code>b</code>, <code>c</code>, <code>d</code> → <code>geometry</code></td></tr>
+<tr><td><b>Delete</b></td><td>Takes out the points that are selected, and the faces on them</td><td><code>geometry</code>, <code>selection</code> → <code>geometry</code></td></tr>
+<tr><td><b>Subdivide</b></td><td>Splits every face into smaller ones, and rounds them off when it is smooth</td><td><code>geometry</code>, <code>levels</code>, <code>smooth</code> → <code>geometry</code></td></tr>
+<tr><td><b>Thicken</b></td><td>Gives a surface a thickness</td><td><code>geometry</code>, <code>thickness</code>, <code>offset</code> → <code>geometry</code></td></tr>
+<tr><td><b>Bevel</b></td><td>Rounds off the sharp edges</td><td><code>geometry</code>, <code>width</code>, <code>segments</code>, <code>angle</code> → <code>geometry</code></td></tr>
+<tr><td><b>Smooth</b></td><td>Relaxes each point toward its neighbors</td><td><code>geometry</code>, <code>factor</code>, <code>iterations</code> → <code>geometry</code></td></tr>
+<tr><td><b>Weld</b></td><td>Merges points that are closer than the distance</td><td><code>geometry</code>, <code>distance</code> → <code>geometry</code></td></tr>
+<tr><td><b>Tube</b></td><td>Runs a tube through the points in order, for ropes, rails and branches</td><td><code>geometry</code>, <code>radius</code>, <code>sides</code>, <code>closed</code> → <code>geometry</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="mesh-points">Points and particles</h3>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Node</th><th>What it does</th><th>Sockets</th></tr></thead>
+<tbody>
+<tr><td><b>Scatter</b></td><td>Strews points over the faces</td><td><code>geometry</code>, <code>count</code>, <code>density</code>, <code>spacing</code>, <code>seed</code> → <code>geometry</code>, <code>normal</code></td></tr>
+<tr><td><b>Mesh Points</b></td><td>Just the points of a mesh, without its faces</td><td><code>geometry</code> → <code>geometry</code></td></tr>
+<tr><td><b>Particles</b></td><td>Points that are born on a shape, drift and fade, for snow, rain, sparks and dust</td><td><code>geometry</code>, <code>fill</code>, <code>count</code>, <code>life</code>, <code>velocity</code>, <code>burst</code>, <code>spread</code>, <code>gravity</code>, <code>turbulence</code>, <code>swirl</code>, <code>seed</code> → <code>geometry</code>, <code>size</code>, <code>age</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="mesh-instances">Copies</h3>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Node</th><th>What it does</th><th>Sockets</th></tr></thead>
+<tbody>
+<tr><td><b>Copy to Points</b></td><td>Places a copy at every point, drawn from one original however many there are</td><td><code>points</code>, <code>original</code>, <code>align</code>, <code>turn</code>, <code>scale</code> → <code>geometry</code></td></tr>
+<tr><td><b>Copy Prim to Points</b></td><td>Places a copy of something in the scene at every point, with its materials</td><td><code>points</code>, <code>path</code>, <code>align</code>, <code>turn</code>, <code>scale</code> → <code>geometry</code></td></tr>
+<tr><td><b>Make Solid</b></td><td>Turns the copies into points and faces of their own, so later nodes can change each one</td><td><code>geometry</code> → <code>geometry</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="mesh-attribute">Values on points</h3>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Node</th><th>What it does</th><th>Sockets</th></tr></thead>
+<tbody>
+<tr><td><b>Store Value</b></td><td>Gives every point a named value that later nodes can read</td><td><code>geometry</code>, <code>name</code>, <code>value</code> → <code>geometry</code></td></tr>
+<tr><td><b>Store Vector</b></td><td>Gives every point a named vector that later nodes can read</td><td><code>geometry</code>, <code>name</code>, <code>value</code> → <code>geometry</code></td></tr>
+<tr><td><b>Stored Value</b></td><td>A value that was stored on the points</td><td><code>name</code> → <code>number</code>, <code>vector</code></td></tr>
+<tr><td><b>Set Color</b></td><td>Colors the points</td><td><code>geometry</code>, <code>color</code> → <code>geometry</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="mesh-texture">Textures</h3>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Node</th><th>What it does</th><th>Sockets</th></tr></thead>
+<tbody>
+<tr><td><b>Noise</b></td><td>Soft random hills, layered finer and finer</td><td><code>position</code>, <code>scale</code>, <code>detail</code>, <code>roughness</code>, <code>seed</code> → <code>number</code>, <code>vector</code></td></tr>
+<tr><td><b>Cells</b></td><td>A pattern of cells, as in cracked mud or cobbles</td><td><code>position</code>, <code>scale</code>, <code>jitter</code>, <code>seed</code> → <code>distance</code>, <code>edge</code>, <code>cell</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="mesh-math">Math</h3>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Node</th><th>What it does</th><th>Sockets</th></tr></thead>
+<tbody>
+<tr><td><b>Math</b></td><td>Works two numbers into one</td><td><code>operation</code>, <code>a</code>, <code>b</code> → <code>number</code></td></tr>
+<tr><td><b>Vector Math</b></td><td>Works two vectors into one</td><td><code>operation</code>, <code>a</code>, <code>b</code> → <code>vector</code>, <code>number</code></td></tr>
+<tr><td><b>Compare</b></td><td>One where it holds, zero where it doesn't</td><td><code>operation</code>, <code>a</code>, <code>b</code>, <code>slack</code> → <code>flag</code></td></tr>
+<tr><td><b>Map Range</b></td><td>Stretches one range of numbers onto another</td><td><code>value</code>, <code>fromLow</code>, <code>fromHigh</code>, <code>toLow</code>, <code>toHigh</code>, <code>easing</code> → <code>number</code></td></tr>
+<tr><td><b>Mix</b></td><td>Blends from one value to another</td><td><code>factor</code>, <code>a</code>, <code>b</code> → <code>vector</code>, <code>number</code></td></tr>
+<tr><td><b>Combine</b></td><td>Makes a vector from three numbers</td><td><code>x</code>, <code>y</code>, <code>z</code> → <code>vector</code></td></tr>
+<tr><td><b>Separate</b></td><td>Takes a vector apart into its three numbers</td><td><code>vector</code> → <code>x</code>, <code>y</code>, <code>z</code></td></tr>
+<tr><td><b>Switch</b></td><td>One value or the other</td><td><code>on</code>, <code>no</code>, <code>yes</code> → <code>vector</code>, <code>number</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="mesh-code">Code</h3>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Node</th><th>What it does</th><th>Sockets</th></tr></thead>
+<tbody>
+<tr><td><b>Swift</b></td><td>Runs your own Swift for every point, compiled to native code</td><td><code>geometry</code>, <code>height</code>, <code>ripples</code> → <code>geometry</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="material-nodes">Every material node</h2>
+
+<p>
+  Material nodes are <a href="https://materialx.org">MaterialX</a> nodes, and their sockets keep the names
+  MaterialX gives them.
+</p>
+
+<h3 id="material-surface">Surfaces</h3>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Node</th><th>What it does</th><th>Sockets</th></tr></thead>
+<tbody>
+<tr><td><b>OpenPBR Surface</b></td><td>Any solid surface: metal, plastic, glass, cloth or skin</td><td><code>base_color</code>, <code>base_metalness</code>, <code>specular_roughness</code>, <code>specular_weight</code>, <code>specular_color</code>, <code>specular_ior</code>, <code>transmission_weight</code>, <code>transmission_color</code>, <code>subsurface_weight</code>, <code>subsurface_color</code>, <code>fuzz_weight</code>, <code>fuzz_color</code>, <code>fuzz_roughness</code>, <code>coat_weight</code>, <code>coat_roughness</code>, <code>emission_luminance</code>, <code>emission_color</code>, <code>geometry_opacity</code>, <code>opacityThreshold</code>, <code>geometry_normal</code> → <code>out</code></td></tr>
+<tr><td><b>Standard Surface</b></td><td>The surface that many older MaterialX looks are made with</td><td><code>base</code>, <code>base_color</code>, <code>metalness</code>, <code>specular</code>, <code>specular_color</code>, <code>specular_roughness</code>, <code>specular_IOR</code>, <code>transmission</code>, <code>transmission_color</code>, <code>sheen</code>, <code>sheen_color</code>, <code>sheen_roughness</code>, <code>coat</code>, <code>coat_roughness</code>, <code>emission</code>, <code>emission_color</code>, <code>opacity</code>, <code>normal</code> → <code>out</code></td></tr>
+<tr><td><b>Normal Map</b></td><td>Makes a surface look shaped by a normal image</td><td><code>in</code>, <code>scale</code> → <code>out</code></td></tr>
+<tr><td><b>Bump</b></td><td>Makes a surface look shaped by a mask or pattern</td><td><code>height</code>, <code>scale</code> → <code>out</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="material-texture">Textures</h3>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Node</th><th>What it does</th><th>Sockets</th></tr></thead>
+<tbody>
+<tr><td><b>Image</b></td><td>The colors of a picture</td><td><code>file</code>, <code>default</code>, <code>texcoord</code> → <code>out</code></td></tr>
+<tr><td><b>Mask Image</b></td><td>A picture read as one number, for roughness, metal and masks</td><td><code>file</code>, <code>default</code>, <code>texcoord</code> → <code>out</code></td></tr>
+<tr><td><b>Normal Image</b></td><td>A picture of which way a surface faces, for a Normal Map</td><td><code>file</code>, <code>default</code>, <code>texcoord</code> → <code>out</code></td></tr>
+<tr><td><b>Noise</b></td><td>Soft bumps around the middle, to break up anything even</td><td><code>amplitude</code>, <code>pivot</code>, <code>texcoord</code> → <code>out</code></td></tr>
+<tr><td><b>Layered Noise</b></td><td>Noise on finer noise, for stone, rust and dirt</td><td><code>amplitude</code>, <code>octaves</code>, <code>lacunarity</code>, <code>diminish</code>, <code>texcoord</code> → <code>out</code></td></tr>
+<tr><td><b>Cells</b></td><td>How far each spot is from the middle of its cell, for pebbles, scales and hammered metal</td><td><code>jitter</code>, <code>texcoord</code> → <code>out</code></td></tr>
+<tr><td><b>Random Squares</b></td><td>A different number for every square, for tiles that aren't all alike</td><td><code>texcoord</code> → <code>out</code></td></tr>
+<tr><td><b>Checks</b></td><td>A board of two colors</td><td><code>color1</code>, <code>color2</code>, <code>uvtiling</code>, <code>uvoffset</code>, <code>texcoord</code> → <code>out</code></td></tr>
+<tr><td><b>Ramp Across</b></td><td>One color fading into another from left to right</td><td><code>valuel</code>, <code>valuer</code>, <code>texcoord</code> → <code>out</code></td></tr>
+<tr><td><b>Ramp Down</b></td><td>One color fading into another from top to bottom</td><td><code>valuet</code>, <code>valueb</code>, <code>texcoord</code> → <code>out</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="material-input">Inputs</h3>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Node</th><th>What it does</th><th>Sockets</th></tr></thead>
+<tbody>
+<tr><td><b>UV</b></td><td>Where each spot is on the mesh's uvs</td><td>→ <code>out</code></td></tr>
+<tr><td><b>Place</b></td><td>Sizes, turns and slides a picture or pattern</td><td><code>texcoord</code>, <code>scale</code>, <code>rotate</code>, <code>offset</code>, <code>pivot</code> → <code>out</code></td></tr>
+<tr><td><b>Split UV</b></td><td>How far across and how far up each spot is, as two numbers</td><td><code>in</code> → <code>outx</code>, <code>outy</code></td></tr>
+<tr><td><b>Join UV</b></td><td>Makes a place on a pattern out of how far across and how far up it is</td><td><code>in1</code>, <code>in2</code> → <code>out</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="material-color">Colors</h3>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Node</th><th>What it does</th><th>Sockets</th></tr></thead>
+<tbody>
+<tr><td><b>Color</b></td><td>One color to use in several places</td><td><code>value</code> → <code>out</code></td></tr>
+<tr><td><b>Mix Colors</b></td><td>Goes from one color to another, such as by a mask</td><td><code>bg</code>, <code>fg</code>, <code>mix</code> → <code>out</code></td></tr>
+<tr><td><b>Multiply Colors</b></td><td>Tints or darkens one color by another</td><td><code>in1</code>, <code>in2</code> → <code>out</code></td></tr>
+<tr><td><b>Add Colors</b></td><td>Adds one color's light to another's</td><td><code>in1</code>, <code>in2</code> → <code>out</code></td></tr>
+<tr><td><b>Hue And Saturation</b></td><td>Turns the hue and scales how strong and how bright a color is</td><td><code>in</code>, <code>amount</code> → <code>out</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="material-math">Math</h3>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Node</th><th>What it does</th><th>Sockets</th></tr></thead>
+<tbody>
+<tr><td><b>Number</b></td><td>One number to use in several places</td><td><code>value</code> → <code>out</code></td></tr>
+<tr><td><b>Add</b></td><td>One number and another</td><td><code>in1</code>, <code>in2</code> → <code>out</code></td></tr>
+<tr><td><b>Subtract</b></td><td>One number less another</td><td><code>in1</code>, <code>in2</code> → <code>out</code></td></tr>
+<tr><td><b>Multiply</b></td><td>One number times another</td><td><code>in1</code>, <code>in2</code> → <code>out</code></td></tr>
+<tr><td><b>Divide</b></td><td>One number over another</td><td><code>in1</code>, <code>in2</code> → <code>out</code></td></tr>
+<tr><td><b>Power</b></td><td>Raises a number, which pushes a mask toward its bright parts</td><td><code>in1</code>, <code>in2</code> → <code>out</code></td></tr>
+<tr><td><b>Smaller</b></td><td>The smaller of two numbers</td><td><code>in1</code>, <code>in2</code> → <code>out</code></td></tr>
+<tr><td><b>Larger</b></td><td>The larger of two numbers</td><td><code>in1</code>, <code>in2</code> → <code>out</code></td></tr>
+<tr><td><b>Remainder</b></td><td>What is left of one number after another goes into it, which repeats a pattern</td><td><code>in1</code>, <code>in2</code> → <code>out</code></td></tr>
+<tr><td><b>Round Down</b></td><td>The whole number below, which turns a slope into steps</td><td><code>in</code> → <code>out</code></td></tr>
+<tr><td><b>Absolute</b></td><td>A number without its sign, which mirrors a pattern about its middle</td><td><code>in</code> → <code>out</code></td></tr>
+<tr><td><b>Invert</b></td><td>Swaps the bright and dark parts of a mask</td><td><code>in</code>, <code>amount</code> → <code>out</code></td></tr>
+<tr><td><b>Mix Numbers</b></td><td>Goes from one number to another</td><td><code>bg</code>, <code>fg</code>, <code>mix</code> → <code>out</code></td></tr>
+<tr><td><b>Remap</b></td><td>Moves numbers from one range to another, such as noise to a roughness</td><td><code>in</code>, <code>inlow</code>, <code>inhigh</code>, <code>outlow</code>, <code>outhigh</code> → <code>out</code></td></tr>
+<tr><td><b>Soft Step</b></td><td>Cuts a mask between two numbers, with a soft edge</td><td><code>in</code>, <code>low</code>, <code>high</code> → <code>out</code></td></tr>
+<tr><td><b>Clamp</b></td><td>Keeps a number inside a range</td><td><code>in</code>, <code>low</code>, <code>high</code> → <code>out</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="material-usd-preview">USD preview</h3>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Node</th><th>What it does</th><th>Sockets</th></tr></thead>
+<tbody>
+<tr><td><b>Preview Surface</b></td><td>The plain surface that everything that opens USD can draw</td><td><code>diffuseColor</code>, <code>metallic</code>, <code>roughness</code>, <code>opacity</code>, <code>opacityThreshold</code>, <code>ior</code>, <code>clearcoat</code>, <code>clearcoatRoughness</code>, <code>emissiveColor</code>, <code>normal</code> → <code>surface</code></td></tr>
+<tr><td><b>Preview Image</b></td><td>A picture for a Preview Surface</td><td><code>file</code>, <code>st</code> → <code>rgb</code>, <code>r</code>, <code>g</code>, <code>b</code>, <code>a</code></td></tr>
+<tr><td><b>Preview UV</b></td><td>The uvs that a Preview Image goes by</td><td><code>varname</code> → <code>result</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="docs-pager">
+  <a class="prev" href="/docs/cloth"><span>Previous</span>Cloth</a>
+  <a class="next" href="/docs/node-language"><span>Next</span>The node language</a>
+</div>
+</article>
+</div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-mark"><svg class="orca" viewBox="0.17 0.19 32.95 49.61" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="m4.87,33.98S1.37,31.13.3,24.1c-.31-2.73.01-5.38,1.02-7.94,1.15-2.93,2.99-5.33,5.51-7.22.5-.38,1.05-.69,1.46-1.18.6-.71.79-1.52.68-2.42-.09-.68-.33-1.3-.59-1.92-.16-.39-.34-.77-.39-1.19-.1-.79.33-1.48,1.07-1.77.78-.31,1.59-.3,2.4-.17,1.26.21,2.48.59,3.67,1.04,2.19.81,4.27,1.85,6.25,3.09,2.3,1.44,4.41,3.11,6.27,5.1,1.34,1.44,2.51,3,3.44,4.73,1.81,3.37,2.41,6.95,1.76,10.73-.23,1.32-.62,2.58-1.3,3.74-1.22,2.09-3.05,3.12-5.46,3.16-1.32.02-2.55-.3-3.75-.81-1.13-.48-2.21-1.05-3.26-1.67-1.17-.69-9.85-6.99-12.05-7.47-1.8.32-3.36.8-4.12,2.47-3.46,3.39,1.97,9.55,1.97,9.55h0Zm17.95-8.31c0-.82-.98-1.62-1.82-1.49-.66.11-.99.67-.76,1.3.23.63.88,1.1,1.55,1.11.59.01,1.03-.38,1.03-.92h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m21.49,33.4c.27-.15-7.4,8.63-16.65.59-2.3-2-6.77-12.09.52-12.29,4.64-.13,11.83,6.48,11.83,6.48-2.9-1.96-8.72-5.94-12.24-2.8-4.78,4.27,2.44,15.66,16.53,8.02h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m14.91,35.81c1.07-.31,2.07-.81,3.09-1.24,1.07-.46,2.15-.9,3.3-1.14.71-.15,1.49-.14,1.99.01-.56.82-1.03,1.68-1.56,2.52-.21.34-.46.66-.73.95-1.19,1.26-2.65,1.79-4.28,1.81-.41,0-.83,0-1.32,0,.73.15,1.38.31,2.01.55,1.59.6,2.53,1.76,2.92,3.38.42,1.77.69,3.57,1.15,5.34.14.55.27,1.1.46,1.63.05.13.05.18-.12.16-1.76-.24-3.47-.66-5.02-1.56-1.39-.8-2.48-1.92-3.33-3.28-.8-1.27-1.36-2.65-1.97-4.01-.32-.71-.53-1.29-.95-1.92-.45-.68-1.06-1.25-1.75-1.7-2.84-1.82-4.47-3.89-4.52-3.94,0,0,2.96,3.58,8.5,3.04.73-.15,1.46-.3,2.15-.6h0Z" fill="currentColor" stroke-width="0"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".4" d="m22.82,25.67c0,.54-.44.93-1.03.92-.67-.01-1.32-.48-1.55-1.11s.1-1.19.76-1.3c.84-.14,1.83.67,1.82,1.49h0Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".28" d="m30.62,9.58s-.06-.02-.06-.06v-1.16s.02-.06.06-.06h.6c.27,0,.35.12.35.3v.08c0,.1-.03.17-.1.2.13.01.22.11.22.26v.38s-.02.06-.06.06h-.28s-.06-.02-.06-.06v-.27c0-.05-.02-.08-.07-.08h-.25v.35s-.02.06-.06.06h-.28Zm.34-.74h.13c.06,0,.08-.04.08-.08v-.06s-.02-.08-.08-.08h-.13v.23Z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" opacity=".28" d="m31.12,10.36c-.78,0-1.42-.64-1.42-1.42s.64-1.42,1.42-1.42,1.42.64,1.42,1.42-.64,1.42-1.42,1.42Zm0-2.51c-.6,0-1.09.49-1.09,1.09s.49,1.09,1.09,1.09,1.09-.49,1.09-1.09-.49-1.09-1.09-1.09Z" fill="currentColor"/></svg><strong>Wabi Foundation</strong></div>
+        <p>Akari (灯り) means light. The name is most of the pitch.</p>
+      </div>
+      <div>
+        <h5>Project</h5>
+        <a href="/akari">Rendering</a>
+        <a href="/kraken">Workspace</a>
+        <a href="/docs/">Docs</a>
+        <a href="/#quickstart">Quickstart</a>
+        <a href="/#scenes">Scenes</a>
+      </div>
+      <div>
+        <h5>Source</h5>
+        <a href="https://github.com/wabiverse/Akari">Repository</a>
+        <a href="https://github.com/wabiverse/Akari/releases">Releases</a>
+        <a href="https://github.com/wabiverse/Akari/issues">Issues</a>
+        <a href="/credits">Credits &amp; licenses</a>
+        <a href="/privacy">Privacy</a>
+      </div>
+      <div>
+        <h5>Upstream</h5>
+        <a href="https://openusd.org">OpenUSD</a>
+        <a href="https://codeberg.org/meshula/LabGL">LabGL / LabFX</a>
+        <a href="https://swift.org">Swift</a>
+        <a href="https://vimeo.com/1241690263">Demo reel</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© <span data-year>2026</span> Wabi Foundation · BSD 3-Clause</span>
+      <span>Built with OpenUSD, Hydra, LabFX and Swift</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

@@ -52,9 +52,10 @@
   <a href="/docs/">Overview</a>
   <a href="/docs/hello-world">Hello world</a>
   <a href="/docs/running">Running scripts</a>
-  <h5>Swift API</h5>
+  <h5>Build</h5>
   <a href="/docs/scene">Scenes and prims</a>
   <a href="/docs/declarative">Declarative USD</a>
+  <a href="/docs/look">Materials, lights and cameras</a>
   <a href="/docs/modeling" class="active" aria-current="page">Modeling</a>
   <div class="sub">
     <a href="#edit-mode">Edit mode</a>
@@ -65,12 +66,23 @@
     <a href="#mesh-data">Raw mesh data</a>
     <a href="#import">Importing</a>
     <a href="#remesh">Remesh</a>
-    <a href="#sculpting">Sculpting</a>
+    <a href="#finishing">Shading and modifiers</a>
+    <a href="#sculpting">Sculpting and cloth</a>
   </div>
+  <a href="/docs/sculpting">Sculpting</a>
+  <a href="/docs/cloth">Cloth</a>
+  <h5>Nodes</h5>
+  <a href="/docs/nodes">Node graphs</a>
+  <a href="/docs/node-language">The node language</a>
+  <h5>Animate</h5>
   <a href="/docs/animation">Animation and posing</a>
+  <a href="/docs/rigging">Rigging</a>
+  <h5>App</h5>
   <a href="/docs/app">Viewport and app</a>
+  <a href="/docs/render">Rendering and pictures</a>
   <h5>Games</h5>
   <a href="/docs/game">Game scripting</a>
+  <a href="/docs/game-graphs">Game graphs</a>
   <h5>Learn</h5>
   <a href="/docs/examples">Examples</a>
   <h5>Low level</h5>
@@ -79,24 +91,25 @@
 </nav>
 
 <article class="prose">
-<span class="eyebrow"><span class="dot"></span> Swift API</span>
+<span class="eyebrow"><span class="dot"></span> Build</span>
 <h1>Modeling</h1>
 <p class="lede">
-  A script can open a mesh in edit mode, select faces by where they are and which way they face, and run the modeling tab's tools on them. Whole meshes can be read and written as raw data, imported, remeshed and sculpted.
+  Open a mesh in edit mode, select faces by where they are and which way they face, and run the modeling tab's
+  tools on them. Or read and write a whole mesh as raw points and faces.
 </p>
 
 <h2 id="edit-mode">Edit mode</h2>
 
 <p>
-  <code>mesh.edit { }</code> is <b>Tab</b>: it opens the mesh in edit mode, hands you an <code>EditMesh</code>, and leaves
-  edit mode when the closure returns. Every tool call updates the <code>EditMesh</code> in place, so its points, faces and
-  selection always match what's in the viewport.
+  <code>mesh.edit { }</code> is <b>Tab</b>: it opens the mesh in edit mode, hands you an
+  <code>EditMesh</code>, and leaves edit mode when the closure returns. Every tool call updates the
+  <code>EditMesh</code> in place, so its points, faces and selection always match what's in the viewport.
 </p>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> stool.swift</div>
-  <button class="copy" data-copy="#code-39">copy</button>
-  <pre id="code-39" class="lang-swift"><span class="c-type">Scene</span>.<span class="c-fn">new</span>(<span class="c-label">up</span>: .<span class="c-case">z</span>)
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> stool.swift</div>
+<button class="copy" data-copy="#code-1">copy</button>
+<pre id="code-1" class="lang-swift"><span class="c-type">Scene</span>.<span class="c-fn">new</span>(<span class="c-label">up</span>: .<span class="c-case">z</span>)
 
 <span class="c-cmt">// a round seat on three splayed legs</span>
 <span class="c-kw">let</span> seat <span class="c-op">=</span> scene.<span class="c-fn">cylinder</span>(<span class="c-str">"Seat"</span>, <span class="c-label">radius</span>: <span class="c-num">0.18</span>, <span class="c-label">z</span>: <span class="c-num">0.45</span> <span class="c-op">...</span> <span class="c-num">0.49</span>, <span class="c-label">vertices</span>: <span class="c-num">48</span>)
@@ -127,38 +140,39 @@ scene.<span class="c-fn">view</span>(.<span class="c-case">all</span>)</pre>
 </div>
 
 <div class="callout">
-  An <code>EditMesh</code> works in <b>world space and meters</b>. Points, face centers and normals are where they are in
-  the scene, and every distance you pass is meters, so the same edit works on a mesh however it's placed or scaled.
+  An <code>EditMesh</code> works in <b>world space and meters</b>. Points, face centers and normals are where
+  they are in the scene, and every distance you pass is meters, so the same edit works on a mesh however it's
+  placed or scaled.
 </div>
 
 <h2 id="reading-a-mesh">Reading the mesh</h2>
 
 <div class="tbl-wrap">
 <table class="tbl">
-  <thead><tr><th>Member</th><th>Description</th></tr></thead>
-  <tbody>
-    <tr><td><code>path</code></td><td>The mesh prim's path.</td></tr>
-    <tr><td><code>points: [Vec3]</code></td><td>Every vertex, in world space.</td></tr>
-    <tr><td><code>faces: [Face]</code></td><td>Every face, with its <code>index</code>, <code>verts</code>, <code>center</code> and <code>normal</code>.</td></tr>
-    <tr><td><code>edges: [(Int, Int)]</code></td><td>Every edge as a pair of vertex indices.</td></tr>
-    <tr><td><code>selectedFaces: [Face]</code>, <code>selectedVerts: Set&lt;Int&gt;</code></td><td>The selection.</td></tr>
-    <tr><td><code>selectionCenter: Vec3</code></td><td>The middle of the selected vertices.</td></tr>
-  </tbody>
+<thead><tr><th>Member</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>path</code></td><td>The mesh prim's path.</td></tr>
+<tr><td><code>points: [Vec3]</code></td><td>Every vertex, in world space.</td></tr>
+<tr><td><code>faces: [Face]</code></td><td>Every face, with its <code>index</code>, <code>verts</code>, <code>center</code> and <code>normal</code>.</td></tr>
+<tr><td><code>edges: [(Int, Int)]</code></td><td>Every edge as a pair of vertex indices.</td></tr>
+<tr><td><code>selectedFaces: [Face]</code>, <code>selectedVerts: Set&lt;Int&gt;</code></td><td>The selection.</td></tr>
+<tr><td><code>selectionCenter: Vec3</code></td><td>The middle of the selected vertices.</td></tr>
+</tbody>
 </table>
 </div>
 
 <p>
-  A <code>Face</code> knows which way it points: <code>isTop</code> (normal mostly +z), <code>isBottom</code> (mostly
-  −z) and <code>isSide</code> (nearly level). They're made for turned, z up parts such as cylinders. For anything else,
-  test <code>normal</code> and <code>center</code> yourself.
+  A <code>Face</code> knows which way it points: <code>isTop</code> (normal mostly +z), <code>isBottom</code>
+  (mostly −z) and <code>isSide</code> (nearly level). They're made for turned, z up parts such as cylinders.
+  For anything else, test <code>normal</code> and <code>center</code> yourself.
 </p>
 
 <h2 id="selecting">Selecting</h2>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-40">copy</button>
-  <pre id="code-40" class="lang-swift">mesh.<span class="c-fn">select</span> { <span class="c-prop">$0</span>.<span class="c-prop">isTop</span> }                                   <span class="c-cmt">// faces that pass a test</span>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-2">copy</button>
+<pre id="code-2" class="lang-swift">mesh.<span class="c-fn">select</span> { <span class="c-prop">$0</span>.<span class="c-prop">isTop</span> }                                   <span class="c-cmt">// faces that pass a test</span>
 mesh.<span class="c-fn">select</span>(<span class="c-label">extend</span>: <span class="c-kw">true</span>) { <span class="c-prop">$0</span>.<span class="c-prop">center</span>.<span class="c-prop">z</span> <span class="c-op">&gt;</span> <span class="c-num">0.4</span> }            <span class="c-cmt">// added to what's selected</span>
 mesh.<span class="c-fn">select</span>(mesh.<span class="c-prop">faces</span>.<span class="c-fn">filter</span> { <span class="c-prop">$0</span>.<span class="c-prop">normal</span>.<span class="c-prop">x</span> <span class="c-op">&gt;</span> <span class="c-num">0.9</span> })       <span class="c-cmt">// a list of faces</span>
 mesh.<span class="c-fn">selectVerts</span> { <span class="c-kw">_</span>, p <span class="c-kw">in</span> p.<span class="c-prop">radial</span> <span class="c-op">&lt;</span> <span class="c-num">0.01</span> }               <span class="c-cmt">// vertices by index and position</span>
@@ -172,38 +186,38 @@ mesh.<span class="c-prop">selectMode</span> <span class="c-op">=</span> .<span c
 </div>
 
 <p>
-  Selecting faces switches to face mode and selecting vertices to vertex mode, as clicking them would. Crease and sharp
-  work on the edges the selection covers.
+  Selecting faces switches to face mode and selecting vertices to vertex mode, as clicking them would. Crease
+  and sharp work on the edges the selection covers.
 </p>
 
 <h2 id="tools">Tools</h2>
 
 <div class="tbl-wrap">
 <table class="tbl">
-  <thead><tr><th>Call</th><th>Key</th><th>Does</th></tr></thead>
-  <tbody>
-    <tr><td><code>extrude(_ distance: Double? = nil)</code></td><td>E</td><td>Extrudes the selected faces as a region and moves them along its normal. With no distance they stay in place, ready to move or scale.</td></tr>
-    <tr><td><code>inset(_ amount: Double)</code></td><td>I</td><td>Insets each selected face by a share of the way to its middle, 0 to 1.</td></tr>
-    <tr><td><code>loopCut(through point: Vec3)</code></td><td>Ctrl R</td><td>Cuts the edge loop that passes through a point on the surface.</td></tr>
-    <tr><td><code>loopCut(near point: Vec3, at t: Double = 0.5)</code></td><td>Ctrl R</td><td>Cuts the loop across the edge nearest the point, <code>t</code> of the way along it.</td></tr>
-    <tr><td><code>subdivide()</code></td><td></td><td>Splits the selected faces.</td></tr>
-    <tr><td><code>fill()</code></td><td>F</td><td>Makes a face from three or more selected vertices.</td></tr>
-    <tr><td><code>duplicate()</code></td><td>Shift D</td><td>Copies the selected faces in place.</td></tr>
-    <tr><td><code>delete(_ what: Element = .faces)</code></td><td>X</td><td>Deletes the selected <code>.verts</code>, <code>.edges</code> or <code>.faces</code>.</td></tr>
-    <tr><td><code>merge(at: MergeTarget = .center)</code></td><td>M</td><td>Welds the selected vertices at their middle, at the 3D cursor, or every pair closer than <code>.distance(meters)</code>.</td></tr>
-    <tr><td><code>crease(_ value: Double = 1)</code></td><td>Shift E</td><td>How hard subdivision holds the selected edges, from 0 smooth to 1 sharp.</td></tr>
-    <tr><td><code>markSharp()</code>, <code>clearSharp()</code></td><td></td><td>Splits, or rejoins, the shading normals along the selected edges.</td></tr>
-    <tr><td><code>add(_ kind: Kind)</code></td><td>Shift A</td><td>Adds a primitive into this mesh at the 3D cursor.</td></tr>
-  </tbody>
+<thead><tr><th>Call</th><th>Key</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td><code>extrude(_ distance: Double? = nil)</code></td><td>E</td><td>Extrudes the selected faces as a region and moves them along its normal. With no distance they stay in place, ready to move or scale.</td></tr>
+<tr><td><code>inset(_ amount: Double)</code></td><td>I</td><td>Insets each selected face by a share of the way to its middle, 0 to 1.</td></tr>
+<tr><td><code>loopCut(through point: Vec3)</code></td><td>Ctrl R</td><td>Cuts the edge loop that passes through a point on the surface.</td></tr>
+<tr><td><code>loopCut(near point: Vec3, at t: Double = 0.5)</code></td><td>Ctrl R</td><td>Cuts the loop across the edge nearest the point, <code>t</code> of the way along it.</td></tr>
+<tr><td><code>subdivide()</code></td><td></td><td>Splits the selected faces.</td></tr>
+<tr><td><code>fill()</code></td><td>F</td><td>Makes a face from three or more selected vertices.</td></tr>
+<tr><td><code>duplicate()</code></td><td>Shift D</td><td>Copies the selected faces in place.</td></tr>
+<tr><td><code>delete(_ what: Element = .faces)</code></td><td>X</td><td>Deletes the selected <code>.verts</code>, <code>.edges</code> or <code>.faces</code>.</td></tr>
+<tr><td><code>merge(at: MergeTarget = .center)</code></td><td>M</td><td>Welds the selected vertices at their middle, at the 3D cursor, or every pair closer than <code>.distance(meters)</code>.</td></tr>
+<tr><td><code>crease(_ value: Double = 1)</code></td><td>Shift E</td><td>How hard subdivision holds the selected edges, from 0 smooth to 1 sharp.</td></tr>
+<tr><td><code>markSharp()</code>, <code>clearSharp()</code></td><td></td><td>Splits, or rejoins, the shading normals along the selected edges.</td></tr>
+<tr><td><code>add(_ kind: Kind)</code></td><td>Shift A</td><td>Adds a primitive into this mesh at the 3D cursor.</td></tr>
+</tbody>
 </table>
 </div>
 
 <h3 id="transforming">Moving, scaling and rotating</h3>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-41">copy</button>
-  <pre id="code-41" class="lang-swift">mesh.<span class="c-fn">move</span>([<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">0.05</span>])                                  <span class="c-cmt">// g, meters</span>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-3">copy</button>
+<pre id="code-3" class="lang-swift">mesh.<span class="c-fn">move</span>([<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">0.05</span>])                                  <span class="c-cmt">// g, meters</span>
 mesh.<span class="c-fn">resize</span>(<span class="c-num">1.2</span>)                                         <span class="c-cmt">// s, about the selection's middle</span>
 mesh.<span class="c-fn">resize</span>([<span class="c-num">1.1</span>, <span class="c-num">1.1</span>, <span class="c-num">1</span>], <span class="c-label">about</span>: [<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">0.3</span>])           <span class="c-cmt">// s, per axis about a pivot</span>
 mesh.<span class="c-fn">rotate</span>(<span class="c-num">15</span>, <span class="c-label">around</span>: .<span class="c-case">z</span>)                              <span class="c-cmt">// r, degrees</span>
@@ -213,14 +227,14 @@ mesh.<span class="c-fn">rotate</span>(<span class="c-num">90</span>, <span class
 <h3 id="reshape">Reshape</h3>
 
 <p>
-  <code>reshape</code> moves every selected vertex to wherever your closure says, in one step. It's how a script makes
-  shapes no single tool does:
+  <code>reshape</code> moves every selected vertex to wherever your closure says, in one step. It's how a
+  script makes shapes no single tool does:
 </p>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-42">copy</button>
-  <pre id="code-42" class="lang-swift"><span class="c-cmt">// twist a 2 m column a quarter turn from bottom to top</span>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-4">copy</button>
+<pre id="code-4" class="lang-swift"><span class="c-cmt">// twist a 2 m column a quarter turn from bottom to top</span>
 <span class="c-kw">let</span> column <span class="c-op">=</span> scene[<span class="c-str">"/Column"</span>] <span class="c-kw">as</span><span class="c-op">!</span> <span class="c-type">Mesh</span>
 column.<span class="c-fn">edit</span>
 { mesh <span class="c-kw">in</span>
@@ -236,31 +250,31 @@ column.<span class="c-fn">edit</span>
 <h2 id="subdivision">Subdivision</h2>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-43">copy</button>
-  <pre id="code-43" class="lang-swift">seat.<span class="c-fn">subdivision</span>()                    <span class="c-cmt">// catmull clark as it renders</span>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-5">copy</button>
+<pre id="code-5" class="lang-swift">seat.<span class="c-fn">subdivision</span>()                    <span class="c-cmt">// catmull clark as it renders</span>
 seat.<span class="c-fn">subdivision</span>(.<span class="c-case">loop</span>)
 seat.<span class="c-fn">subdivision</span>(.<span class="c-case">none</span>)               <span class="c-cmt">// back to the cage</span></pre>
 </div>
 
 <p>
-  This sets the mesh's <code>subdivisionScheme</code>. Hold the hard edges with <code>crease</code> in edit mode, or use
-  <code>.subdivision(creasing: 30)</code> in the <a href="/docs/declarative#modifiers">builder</a>, which creases
-  every edge sharper than 30 degrees for you.
+  This sets the mesh's <code>subdivisionScheme</code>. Hold the hard edges with <code>crease</code> in edit
+  mode, or use <code>.subdivision(creasing: 30)</code> in the
+  <a href="/docs/declarative#modifiers">builder</a>, which creases every edge sharper than 30 degrees for you.
 </p>
 
 <h2 id="mesh-data">Raw mesh data</h2>
 
 <p>
   To compute a mesh outright, read or write its points and faces with <code>MeshData</code>. Unlike
-  <code>EditMesh</code>, this is in the mesh's own space and units. Writing replaces the mesh's points, face counts,
-  face indices and sharp edges in one undo step, and makes the mesh if the path is free.
+  <code>EditMesh</code>, this is in the mesh's own space and units. Writing replaces the mesh's points, faces,
+  sharp edges and UVs in one undo step, and makes the mesh if the path is free.
 </p>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> pyramid.swift</div>
-  <button class="copy" data-copy="#code-44">copy</button>
-  <pre id="code-44" class="lang-swift"><span class="c-type">Scene</span>.<span class="c-fn">new</span>(<span class="c-label">up</span>: .<span class="c-case">z</span>)
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> pyramid.swift</div>
+<button class="copy" data-copy="#code-6">copy</button>
+<pre id="code-6" class="lang-swift"><span class="c-type">Scene</span>.<span class="c-fn">new</span>(<span class="c-label">up</span>: .<span class="c-case">z</span>)
 
 <span class="c-cmt">// a square pyramid, one quad and four triangles</span>
 <span class="c-kw">let</span> pyramid <span class="c-op">=</span> <span class="c-type">MeshData</span>(
@@ -278,118 +292,123 @@ mesh.<span class="c-prop">data</span> <span class="c-op">=</span> data</pre>
 
 <div class="tbl-wrap">
 <table class="tbl">
-  <thead><tr><th>Member</th><th>Description</th></tr></thead>
-  <tbody>
-    <tr><td><code>MeshData(points:faces:sharp:)</code></td><td>Points, faces as lists of point indices, and sharp edges as index pairs.</td></tr>
-    <tr><td><code>scene.mesh(_ path, _ data) -&gt; Mesh</code></td><td>Writes the data into the mesh at a path, making it under an existing parent if needed.</td></tr>
-    <tr><td><code>Mesh.data</code></td><td>Reads the mesh on the current frame, or rewrites it.</td></tr>
-  </tbody>
+<thead><tr><th>Member</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>MeshData(points:faces:sharp:uvs:)</code></td><td>Points, faces as lists of point indices, sharp edges as index pairs, and a UV for every corner of every face, in the order the faces list them. Leave <code>sharp</code> or <code>uvs</code> out when there are none.</td></tr>
+<tr><td><code>colors</code></td><td>The color painted on each point, read only. Writing a mesh keeps the paint it has.</td></tr>
+<tr><td><code>scene.mesh(_ path, _ data) -&gt; Mesh</code></td><td>Writes the data into the mesh at a path, making it under an existing parent if needed.</td></tr>
+<tr><td><code>Mesh.data</code></td><td>Reads the mesh on the current frame, or rewrites it.</td></tr>
+</tbody>
 </table>
 </div>
 
 <h2 id="import">Importing</h2>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-45">copy</button>
-  <pre id="code-45" class="lang-swift"><span class="c-kw">let</span> statue <span class="c-op">=</span> scene.<span class="c-fn">importMesh</span>(<span class="c-str">"scans/statue.obj"</span>, <span class="c-str">"Statue"</span>, <span class="c-label">at</span>: [<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">0</span>], <span class="c-label">scale</span>: <span class="c-num">0.01</span>, <span class="c-label">up</span>: .<span class="c-case">y</span>)</pre>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-7">copy</button>
+<pre id="code-7" class="lang-swift"><span class="c-kw">let</span> statue <span class="c-op">=</span> scene.<span class="c-fn">importMesh</span>(<span class="c-str">"scans/statue.obj"</span>, <span class="c-str">"Statue"</span>, <span class="c-label">at</span>: [<span class="c-num">0</span>, <span class="c-num">0</span>, <span class="c-num">0</span>], <span class="c-label">scale</span>: <span class="c-num">0.01</span>, <span class="c-label">up</span>: .<span class="c-case">y</span>)
+
+<span class="c-cmt">// a gltf character, without the materials it came with</span>
+<span class="c-kw">var</span> settings <span class="c-op">=</span> <span class="c-type">ImportSettings</span>()
+settings.<span class="c-prop">materials</span> <span class="c-op">=</span> <span class="c-kw">false</span>
+<span class="c-kw">let</span> knight <span class="c-op">=</span> scene.<span class="c-fn">importMesh</span>(<span class="c-str">"knight.glb"</span>, <span class="c-str">"Knight"</span>, settings)</pre>
 </div>
 
 <p>
-  <b>File &gt; Import</b> for Wavefront OBJ and STL files. <code>scale</code> is how many meters one file unit is (0.01
-  for a file in centimeters), and <code>up</code> says which axis is up in the file.
+  This is <b>File &gt; Import</b> for Wavefront OBJ, STL and glTF files. <code>scale</code> is how many meters
+  one file unit is (0.01 for a file in centimeters), and <code>up</code> says which axis is up in the file. A
+  glTF character comes in with its skeleton, its skin weights and its animations as clips, ready for
+  <a href="/docs/animation">posing</a>.
 </p>
+
+<p>
+  <code>ImportSettings</code> holds the import dialog's settings. Each one only matters to the formats that
+  have it:
+</p>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Setting</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>forward</code></td><td>nil</td><td>The way the file faces, as an axis with a minus for the far way, such as <code>"-z"</code>.</td></tr>
+<tr><td><code>clampBounds</code></td><td>0</td><td>The longest side an OBJ may have, in meters. A bigger one is scaled down by tens. 0 lets every size through.</td></tr>
+<tr><td><code>splitObjects</code>, <code>splitGroups</code></td><td>true, false</td><td>One mesh for each object of an OBJ, or for each of its groups.</td></tr>
+<tr><td><code>shading</code></td><td><code>.normals</code></td><td>By the normals in the file, <code>.flat</code> or <code>.smooth</code>.</td></tr>
+<tr><td><code>mergeVertices</code></td><td>false</td><td>Joins the points of a glTF that sit in the same place.</td></tr>
+<tr><td><code>meshes</code>, <code>materials</code>, <code>animations</code></td><td>true</td><td>Which parts of a glTF come in.</td></tr>
+</tbody>
+</table>
+</div>
 
 <h2 id="remesh">Remesh</h2>
 
 <p>
-  <code>remesh</code> rebuilds a mesh as clean quads that follow its shape and sharp edges, which is what you want after
-  an import, a scan or a sculpt.
+  <code>remesh</code> rebuilds a mesh as clean quads that follow its shape and sharp edges, which is what you
+  want after an import, a scan or a sculpt.
 </p>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-46">copy</button>
-  <pre id="code-46" class="lang-swift"><span class="c-kw">let</span> result <span class="c-op">=</span> (scene[<span class="c-str">"/Statue"</span>] <span class="c-kw">as</span><span class="c-op">!</span> <span class="c-type">Mesh</span>).<span class="c-fn">remesh</span>(<span class="c-type">RemeshOptions</span>(<span class="c-label">faces</span>: <span class="c-num">8000</span>, <span class="c-label">symmetry</span>: .<span class="c-case">x</span>))
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-8">copy</button>
+<pre id="code-8" class="lang-swift"><span class="c-kw">let</span> result <span class="c-op">=</span> (scene[<span class="c-str">"/Statue"</span>] <span class="c-kw">as</span><span class="c-op">!</span> <span class="c-type">Mesh</span>).<span class="c-fn">remesh</span>(<span class="c-type">RemeshOptions</span>(<span class="c-label">faces</span>: <span class="c-num">8000</span>, <span class="c-label">symmetry</span>: .<span class="c-case">x</span>))
 <span class="c-fn">print</span>(result)   <span class="c-cmt">// /Statue 182344 tris to 8000 quads, 41 irregular, 0 open edges in 3.2 s</span>
 
 <span class="c-cmt">// several meshes as one undo step</span>
-<span class="c-kw">let</span> heads <span class="c-op">=</span> scene.<span class="c-prop">prims</span>.<span class="c-fn">compactMap</span> { <span class="c-prop">$0</span> <span class="c-kw">as</span><span class="c-op">?</span> <span class="c-type">Mesh</span> }.<span class="c-case">filter</span> { <span class="c-prop">$0</span>.<span class="c-prop">name</span>.<span class="c-fn">hasPrefix</span>(<span class="c-str">"Head"</span>) }
+<span class="c-kw">let</span> heads <span class="c-op">=</span> scene.<span class="c-prop">prims</span>.<span class="c-fn">compactMap</span> { <span class="c-prop">$0</span> <span class="c-kw">as</span><span class="c-op">?</span> <span class="c-type">Mesh</span> }.<span class="c-fn">filter</span> { <span class="c-prop">$0</span>.<span class="c-prop">name</span>.<span class="c-fn">hasPrefix</span>(<span class="c-str">"Head"</span>) }
 scene.<span class="c-fn">remesh</span>(heads, <span class="c-type">RemeshOptions</span>(<span class="c-label">edge</span>: <span class="c-num">0.004</span>))</pre>
 </div>
 
 <div class="tbl-wrap">
 <table class="tbl">
-  <thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead>
-  <tbody>
-    <tr><td><code>faces</code></td><td>5000</td><td>Rough face count to aim for.</td></tr>
-    <tr><td><code>edge</code></td><td>0</td><td>Edge length to aim for in mesh units, used instead of <code>faces</code> when above 0.</td></tr>
-    <tr><td><code>sharpAngle</code></td><td>40</td><td>Edges whose faces meet at more than this many degrees become loops. 0 turns it off.</td></tr>
-    <tr><td><code>curvature</code></td><td>0</td><td>How strongly loops follow the bends of the surface.</td></tr>
-    <tr><td><code>symmetry</code></td><td>nil</td><td>A local axis to mirror across.</td></tr>
-    <tr><td><code>pureQuads</code></td><td>true</td><td>Splits every face once so the result is all quads.</td></tr>
-    <tr><td><code>smoothing</code></td><td>8</td><td>Relaxing passes that even out the result.</td></tr>
-    <tr><td><code>timeLimit</code></td><td>30</td><td>Seconds after which every stage hurries to finish.</td></tr>
-    <tr><td><code>guides</code></td><td>[]</td><td>Curves, as lists of points in mesh space, that loops should run along, such as rings around eyes.</td></tr>
-  </tbody>
+<thead><tr><th>Option</th><th>Default</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>faces</code></td><td>5000</td><td>Rough face count to aim for.</td></tr>
+<tr><td><code>edge</code></td><td>0</td><td>Edge length to aim for in mesh units, used instead of <code>faces</code> when above 0.</td></tr>
+<tr><td><code>sharpAngle</code></td><td>40</td><td>Edges whose faces meet at more than this many degrees become loops. 0 turns it off.</td></tr>
+<tr><td><code>curvature</code></td><td>0</td><td>How strongly loops follow the bends of the surface.</td></tr>
+<tr><td><code>symmetry</code></td><td>nil</td><td>A local axis to mirror across.</td></tr>
+<tr><td><code>pureQuads</code></td><td>true</td><td>Splits every face once so the result is all quads.</td></tr>
+<tr><td><code>smoothing</code></td><td>8</td><td>Relaxing passes that even out the result.</td></tr>
+<tr><td><code>timeLimit</code></td><td>30</td><td>Seconds after which every stage hurries to finish.</td></tr>
+<tr><td><code>smallestPart</code></td><td>0</td><td>Leaves out loose parts with less than this share of the whole surface, from 0 to 1.</td></tr>
+<tr><td><code>guides</code></td><td>[]</td><td>Curves, as lists of points in mesh space, that loops should run along, such as rings around eyes.</td></tr>
+</tbody>
 </table>
 </div>
 
 <p>
-  A <code>RemeshResult</code> reports the <code>inputTriangles</code>, <code>quads</code>, <code>others</code>,
-  <code>irregular</code> vertices, <code>openEdges</code>, the <code>seconds</code> it took and whether it
-  <code>hurried</code> to meet the time limit.
+  A <code>RemeshResult</code> reports the <code>inputTriangles</code>, <code>quads</code>,
+  <code>others</code>, <code>irregular</code> vertices, <code>openEdges</code>, the <code>seconds</code> it
+  took and whether it <code>hurried</code> to meet the time limit.
 </p>
 
-<h2 id="sculpting">Sculpting</h2>
-
-<p>
-  <code>scene.sculpt</code> opens a mesh in the Sculpting tab and waits until its clay is ready. Each
-  <code>stroke</code> runs one brush along points in meters, and <code>save</code> writes the clay back to the mesh.
-</p>
+<h2 id="finishing">Shading and modifiers</h2>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-47">copy</button>
-  <pre id="code-47" class="lang-swift"><span class="c-kw">let</span> head <span class="c-op">=</span> scene[<span class="c-str">"/Head"</span>]<span class="c-op">!</span>
-
-<span class="c-cmt">// a ridge across the brow, pressing in along -y like a pen held square to the face</span>
-<span class="c-kw">let</span> brow <span class="c-op">=</span> (<span class="c-num">0</span> <span class="c-op">...</span> <span class="c-num">20</span>).<span class="c-fn">map</span>
-{ i <span class="c-kw">in</span>
-  <span class="c-type">Vec3</span>(<span class="c-op">-</span><span class="c-num">0.06</span> <span class="c-op">+</span> <span class="c-type">Double</span>(i) <span class="c-op">*</span> <span class="c-num">0.006</span>, <span class="c-op">-</span><span class="c-num">0.09</span>, <span class="c-num">1.62</span> <span class="c-op">+</span> <span class="c-num">0.004</span> <span class="c-op">*</span> <span class="c-fn">sin</span>(<span class="c-type">Double</span>(i) <span class="c-op">/</span> <span class="c-num">3</span>))
-}
-
-scene.<span class="c-fn">sculpt</span>(head, <span class="c-label">detail</span>: .<span class="c-case">high</span>)
-  .<span class="c-fn">stroke</span>(.<span class="c-case">clay</span>, <span class="c-label">along</span>: brow, <span class="c-label">direction</span>: [<span class="c-num">0</span>, <span class="c-num">1</span>, <span class="c-num">0</span>], <span class="c-label">radius</span>: <span class="c-num">0.012</span>, <span class="c-label">strength</span>: <span class="c-num">0.4</span>)
-  .<span class="c-fn">stroke</span>(.<span class="c-case">smooth</span>, <span class="c-label">along</span>: brow, <span class="c-label">direction</span>: [<span class="c-num">0</span>, <span class="c-num">1</span>, <span class="c-num">0</span>], <span class="c-label">radius</span>: <span class="c-num">0.02</span>)
-  .<span class="c-fn">save</span>()</pre>
-</div>
-
-<p>The same strokes, declaratively. The mesh is saved when the block ends.</p>
-
-<div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-48">copy</button>
-  <pre id="code-48" class="lang-swift">scene.<span class="c-fn">sculpt</span>(head, <span class="c-label">detail</span>: .<span class="c-case">high</span>)
-{
-  <span class="c-type">Stroke</span>(.<span class="c-case">clay</span>, <span class="c-label">along</span>: brow, <span class="c-label">direction</span>: [<span class="c-num">0</span>, <span class="c-num">1</span>, <span class="c-num">0</span>], <span class="c-label">radius</span>: <span class="c-num">0.012</span>, <span class="c-label">strength</span>: <span class="c-num">0.4</span>)
-  <span class="c-type">Stroke</span>(.<span class="c-case">smooth</span>, <span class="c-label">along</span>: brow, <span class="c-label">direction</span>: [<span class="c-num">0</span>, <span class="c-num">1</span>, <span class="c-num">0</span>], <span class="c-label">radius</span>: <span class="c-num">0.02</span>)
-}</pre>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-9">copy</button>
+<pre id="code-9" class="lang-swift"><span class="c-kw">let</span> seat <span class="c-op">=</span> scene[<span class="c-str">"/Seat"</span>] <span class="c-kw">as</span><span class="c-op">!</span> <span class="c-type">Mesh</span>
+seat.<span class="c-fn">shade</span>(<span class="c-label">smooth</span>: <span class="c-kw">true</span>)     <span class="c-cmt">// smooth across its faces, or flat on each of them</span>
+seat.<span class="c-fn">applyModifiers</span>()        <span class="c-cmt">// makes every modifier part of the mesh</span></pre>
 </div>
 
 <p>
-  <code>direction</code> is the way the brush presses in, <code>pressures</code>, one per point, scale the radius along
-  the stroke, <code>invert</code> pushes the other way and <code>mirror</code> repeats the stroke across the axes
-  given. The brushes are <code>.draw</code>, <code>.clay</code>, <code>.blob</code>, <code>.inflate</code>,
-  <code>.smooth</code>, <code>.crease</code>, <code>.pinch</code>, <code>.flatten</code>, <code>.scrape</code>,
-  <code>.grab</code>, <code>.snakeHook</code>, <code>.tube</code>, <code>.paint</code> and <code>.mask</code>, and the
-  detail levels are <code>.low</code>, <code>.medium</code>, <code>.high</code> and <code>.ultra</code>. The panel's own
-  brush settings are put back after each stroke.
+  <code>applyModifiers</code> is <b>Apply</b> in the Modifiers tab. A node graph on the mesh is a modifier
+  too, so this turns what the graph makes into plain points and faces. The result is written to the file when
+  you save.
+</p>
+
+<h2 id="sculpting">Sculpting and cloth</h2>
+
+<p>
+  To work a mesh with brushes, see <a href="/docs/sculpting">Sculpting</a>. To drape it, see
+  <a href="/docs/cloth">Cloth</a>.
 </p>
 
 <div class="docs-pager">
-  <a class="prev" href="/docs/declarative"><span>Previous</span>Declarative USD</a>
-  <a class="next" href="/docs/animation"><span>Next</span>Animation and posing</a>
+  <a class="prev" href="/docs/look"><span>Previous</span>Materials, lights and cameras</a>
+  <a class="next" href="/docs/sculpting"><span>Next</span>Sculpting</a>
 </div>
 </article>
 </div>

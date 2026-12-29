@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Animation and posing · Kraken docs · Wabi Foundation</title>
-<meta name="description" content="Kraken&#x27;s Swift API for the timeline, characters and posing: frame range and rate, playback, placing characters, keying poses, clips, in betweens and joint positions.">
+<meta name="description" content="Kraken&#x27;s Swift API for the timeline, characters, posing and the sky: frame range and rate, playback, keying poses, clips, in betweens and world keys.">
 <link rel="icon" href="../assets/img/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="canonical" href="https://wabifoundation.com/docs/animation">
 <link rel="me" href="https://mastodon.social/@furbytm">
 <meta property="og:title" content="Animation and posing · Kraken docs">
-<meta property="og:description" content="Kraken&#x27;s Swift API for the timeline, characters and posing: frame range and rate, playback, placing characters, keying poses, clips, in betweens and joint positions.">
+<meta property="og:description" content="Kraken&#x27;s Swift API for the timeline, characters, posing and the sky: frame range and rate, playback, keying poses, clips, in betweens and world keys.">
 <meta property="og:image" content="https://wabifoundation.com/assets/img/akari-icon.png">
 <meta name="theme-color" content="#08080b">
 <link rel="stylesheet" href="../assets/css/site.css">
@@ -52,10 +52,17 @@
   <a href="/docs/">Overview</a>
   <a href="/docs/hello-world">Hello world</a>
   <a href="/docs/running">Running scripts</a>
-  <h5>Swift API</h5>
+  <h5>Build</h5>
   <a href="/docs/scene">Scenes and prims</a>
   <a href="/docs/declarative">Declarative USD</a>
+  <a href="/docs/look">Materials, lights and cameras</a>
   <a href="/docs/modeling">Modeling</a>
+  <a href="/docs/sculpting">Sculpting</a>
+  <a href="/docs/cloth">Cloth</a>
+  <h5>Nodes</h5>
+  <a href="/docs/nodes">Node graphs</a>
+  <a href="/docs/node-language">The node language</a>
+  <h5>Animate</h5>
   <a href="/docs/animation" class="active" aria-current="page">Animation and posing</a>
   <div class="sub">
     <a href="#the-timeline">The timeline</a>
@@ -64,9 +71,13 @@
     <a href="#world-keys">Keying the world</a>
     <a href="#steps">Steps in scene.animate</a>
   </div>
+  <a href="/docs/rigging">Rigging</a>
+  <h5>App</h5>
   <a href="/docs/app">Viewport and app</a>
+  <a href="/docs/render">Rendering and pictures</a>
   <h5>Games</h5>
   <a href="/docs/game">Game scripting</a>
+  <a href="/docs/game-graphs">Game graphs</a>
   <h5>Learn</h5>
   <a href="/docs/examples">Examples</a>
   <h5>Low level</h5>
@@ -75,25 +86,42 @@
 </nav>
 
 <article class="prose">
-<span class="eyebrow"><span class="dot"></span> Swift API</span>
+<span class="eyebrow"><span class="dot"></span> Animate</span>
 <h1>Animation and posing</h1>
 <p class="lede">
-  The timeline, the characters in the asset library, and posing them pose to pose: key whole poses on frames, take poses
-  from clips, move keys in time and lean in betweens toward the next pose.
+  Set the timeline, place a character from the asset library, and animate it pose to pose. The sun, the fog
+  and the clouds take keys too.
 </p>
 
+<div class="code">
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> nod.swift</div>
+<button class="copy" data-copy="#code-1">copy</button>
+<pre id="code-1" class="lang-swift"><span class="c-type">Scene</span>.<span class="c-fn">new</span>(<span class="c-label">up</span>: .<span class="c-case">y</span>)
+<span class="c-kw">let</span> hero <span class="c-op">=</span> scene.<span class="c-fn">place</span>(<span class="c-str">"Ashen Wayfarer"</span>).<span class="c-prop">rig</span><span class="c-op">!</span>
+
+<span class="c-kw">let</span> posing <span class="c-op">=</span> hero.<span class="c-fn">pose</span>()
+timeline.<span class="c-prop">frames</span> <span class="c-op">=</span> <span class="c-num">1</span> <span class="c-op">...</span> <span class="c-num">48</span>
+
+posing.<span class="c-fn">key</span>([<span class="c-str">"Head"</span>: <span class="c-type">Channels</span>(<span class="c-label">rx</span>: <span class="c-num">0</span>)], <span class="c-label">on</span>: <span class="c-num">1</span>)
+posing.<span class="c-fn">key</span>([<span class="c-str">"Head"</span>: <span class="c-type">Channels</span>(<span class="c-label">rx</span>: <span class="c-num">20</span>)], <span class="c-label">on</span>: <span class="c-num">24</span>)
+posing.<span class="c-fn">key</span>([<span class="c-str">"Head"</span>: <span class="c-type">Channels</span>(<span class="c-label">rx</span>: <span class="c-num">0</span>)], <span class="c-label">on</span>: <span class="c-num">48</span>)
+
+timeline.<span class="c-fn">play</span>(<span class="c-label">from</span>: <span class="c-num">1</span>)</pre>
+</div>
+
 <p>
-  Each part has two forms. The imperative one changes things a line at a time: <code>timeline</code>, a character's
-  <code>Rig</code>, and the <code>Posing</code> it starts. The declarative one, <code>scene.animate</code>, lists a shot's
-  keys in order, the way <a href="/docs/declarative"><code>scene.build</code></a> lists a stage's prims.
+  Each part has two forms. The imperative one changes things a line at a time: <code>timeline</code>, a
+  character's <code>Rig</code>, and the <code>Posing</code> it starts. The declarative one,
+  <code>scene.animate</code>, lists a shot's keys in order, the way
+  <a href="/docs/declarative"><code>scene.build</code></a> lists a stage's prims.
 </p>
 
 <h2 id="the-timeline">The timeline</h2>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-49">copy</button>
-  <pre id="code-49" class="lang-swift"><span class="c-cmt">// a 4 second shot at 24 fps, starting on frame 1</span>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-2">copy</button>
+<pre id="code-2" class="lang-swift"><span class="c-cmt">// a 4 second shot at 24 fps, starting on frame 1</span>
 timeline.<span class="c-prop">frames</span> <span class="c-op">=</span> <span class="c-num">1</span> <span class="c-op">...</span> <span class="c-num">96</span>
 timeline.<span class="c-prop">fps</span> <span class="c-op">=</span> <span class="c-num">24</span>
 
@@ -108,42 +136,45 @@ timeline.<span class="c-fn">pause</span>()
 
 <p>
   <code>timeline</code> is the same frame range and rate as the timeline and the output properties. Setting
-  <code>frame</code> waits until the viewport shows the new frame, so a key set right after it lands on that frame.
+  <code>frame</code> waits until the viewport shows the new frame, so a key set right after it lands on that
+  frame.
 </p>
 
-<div class="tbl-wrap"><table class="tbl">
-  <thead><tr><th>Property or method</th><th>Description</th></tr></thead>
-  <tbody>
-    <tr><td><code>frames</code></td><td>The first and last frame, as a <code>ClosedRange&lt;Int&gt;</code>.</td></tr>
-    <tr><td><code>fps</code></td><td>Frames per second. Fractional rates such as 23.976 are kept exactly.</td></tr>
-    <tr><td><code>speed</code></td><td>Playback speed in the viewport, 1 for the stage's own rate, from 0.01 to 16.</td></tr>
-    <tr><td><code>frame</code></td><td>The playhead.</td></tr>
-    <tr><td><code>play(from:)</code>, <code>pause()</code></td><td>Plays from the playhead or from a frame, and pauses.</td></tr>
-  </tbody>
-</table></div>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Property or method</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>frames</code></td><td>The first and last frame, as a <code>ClosedRange&lt;Int&gt;</code>.</td></tr>
+<tr><td><code>fps</code></td><td>Frames per second. Fractional rates such as 23.976 are kept exactly.</td></tr>
+<tr><td><code>speed</code></td><td>Playback speed in the viewport, 1 for the stage's own rate, from 0.01 to 16.</td></tr>
+<tr><td><code>frame</code></td><td>The playhead.</td></tr>
+<tr><td><code>play(from:)</code>, <code>pause()</code></td><td>Plays from the playhead or from a frame, and pauses.</td></tr>
+</tbody>
+</table>
+</div>
 
 <h2 id="characters">Characters</h2>
 
 <h3 id="placing">Placing one from the library</h3>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-50">copy</button>
-  <pre id="code-50" class="lang-swift"><span class="c-kw">let</span> wayfarer <span class="c-op">=</span> scene.<span class="c-fn">place</span>(<span class="c-str">"Ashen Wayfarer"</span>)   <span class="c-cmt">// a Prim at /AshenWayfarer</span>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-3">copy</button>
+<pre id="code-3" class="lang-swift"><span class="c-kw">let</span> wayfarer <span class="c-op">=</span> scene.<span class="c-fn">place</span>(<span class="c-str">"Ashen Wayfarer"</span>)   <span class="c-cmt">// a Prim at /AshenWayfarer</span>
 <span class="c-kw">let</span> rig <span class="c-op">=</span> wayfarer.<span class="c-prop">rig</span><span class="c-op">!</span></pre>
 </div>
 
 <p>
-  <code>scene.place</code> places a model from the asset library the way dropping it from the library does: at the
-  origin, standing on the ground, facing the front, and selected. Names are matched without spaces or case, so
-  <code>"AshenWayfarer"</code> works too. In <code>scene.build</code> the same thing is an <code>Asset</code> node,
-  which can be moved and nested like any other:
+  <code>scene.place</code> places a model from the asset library the way dropping it from the library does: at
+  the origin, standing on the ground, facing the front, and selected. Names are matched without spaces or
+  case, so <code>"AshenWayfarer"</code> works too. In <code>scene.build</code> the same thing is an
+  <code>Asset</code> node, which can be moved and nested like any other:
 </p>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-51">copy</button>
-  <pre id="code-51" class="lang-swift">scene.<span class="c-fn">build</span>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-4">copy</button>
+<pre id="code-4" class="lang-swift">scene.<span class="c-fn">build</span>
 {
   <span class="c-type">Xform</span>(<span class="c-str">"Cast"</span>)
   {
@@ -154,16 +185,16 @@ timeline.<span class="c-fn">pause</span>()
 </div>
 
 <p>
-  <code>scene.add(.human, "Body")</code>, or <code>Primitive(.human, "Body")</code> in a build, adds a person in a T pose,
-  rigged and ready to pose.
+  <code>scene.add(.human, "Body")</code>, or <code>Primitive(.human, "Body")</code> in a build, adds a person
+  in a T pose, rigged and ready to pose.
 </p>
 
 <h3 id="inspecting">Inspecting a rig</h3>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-52">copy</button>
-  <pre id="code-52" class="lang-swift"><span class="c-kw">for</span> clip <span class="c-kw">in</span> rig.<span class="c-prop">clips</span>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-5">copy</button>
+<pre id="code-5" class="lang-swift"><span class="c-kw">for</span> clip <span class="c-kw">in</span> rig.<span class="c-prop">clips</span>
 {
   <span class="c-fn">print</span>(clip.<span class="c-prop">name</span>, clip.<span class="c-prop">seconds</span>, <span class="c-str">"s, frames"</span>, clip.<span class="c-prop">start</span>, <span class="c-str">"to"</span>, clip.<span class="c-prop">end</span>)
 }
@@ -174,65 +205,76 @@ rig.<span class="c-fn">play</span>(<span class="c-str">"heavy"</span>)</pre>
 
 <p>
   <code>prim.rig</code> is the rig of the UsdSkel character a prim belongs to, or <code>nil</code>. It has the
-  character's <code>root</code>, <code>skeleton</code>, <code>jointCount</code> and its <code>clips</code>, each with its
-  <code>start</code> and <code>end</code> frame, key count, length in seconds and the named <code>moments</code> inside it.
+  character's <code>root</code>, <code>skeleton</code>, <code>jointCount</code> and its <code>clips</code>,
+  each with its <code>start</code> and <code>end</code> frame, key count, length in seconds and the named
+  <code>moments</code> inside it.
 </p>
 
 <h3 id="joints">Where a joint is</h3>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-53">copy</button>
-  <pre id="code-53" class="lang-swift"><span class="c-kw">let</span> hand <span class="c-op">=</span> rig.<span class="c-fn">joint</span>(<span class="c-str">"HandR"</span>)   <span class="c-cmt">// Vec3 in meters, or nil</span>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-6">copy</button>
+<pre id="code-6" class="lang-swift"><span class="c-kw">let</span> hand <span class="c-op">=</span> rig.<span class="c-fn">joint</span>(<span class="c-str">"HandR"</span>)   <span class="c-cmt">// Vec3 in meters, or nil</span>
 <span class="c-kw">let</span> root <span class="c-op">=</span> rig.<span class="c-fn">joint</span>()          <span class="c-cmt">// the root joint</span></pre>
 </div>
 
 <p>
-  <code>joint</code> answers where a joint stands in the world on the current frame, as the clip playing poses it. The
-  name is the joint's full path in the skeleton or just its last part. <code>Prim.joint</code> does the same from any
-  prim of the character.
+  <code>joint</code> answers where a joint stands in the world on the current frame, as the clip playing poses
+  it. The name is the joint's full path in the skeleton or just its last part. <code>Prim.joint</code> does
+  the same from any prim of the character.
 </p>
 
 <h2 id="posing">Posing pose to pose</h2>
 
 <p>
-  Pose mode is what <b>Tab</b> does on a character in the viewport. <code>rig.pose()</code> starts it and returns a
-  <code>Posing</code>, which picks bones and keys poses, with each pose one undo step and one column of keys in the dope
-  sheet.
+  Pose mode is what <b>Tab</b> does on a character in the viewport. <code>rig.pose()</code> starts it and
+  returns a <code>Posing</code>, which picks bones and keys poses, with each pose one undo step and one column
+  of keys in the dope sheet. Starting it opens the character's current clip and sets the timeline to that
+  clip's frames, so set <code>timeline.frames</code> after <code>pose()</code>.
 </p>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-54">copy</button>
-  <pre id="code-54" class="lang-swift"><span class="c-kw">let</span> posing <span class="c-op">=</span> rig.<span class="c-fn">pose</span>()
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-7">copy</button>
+<pre id="code-7" class="lang-swift"><span class="c-kw">let</span> posing <span class="c-op">=</span> rig.<span class="c-fn">pose</span>()
 <span class="c-fn">print</span>(posing.<span class="c-prop">joints</span>)   <span class="c-cmt">// ["Hips", "Spine", "Chest", "Neck", "Head", ...]</span></pre>
 </div>
 
 <h3 id="channels">Poses and channels</h3>
 
-<p>A <code>Pose</code> maps joint names to <code>Channels</code>:</p>
+<p>
+  A <code>Pose</code> maps joint names to <code>Channels</code>:
+</p>
 
-<div class="tbl-wrap"><table class="tbl">
-  <thead><tr><th>Channel</th><th>Meaning</th></tr></thead>
-  <tbody>
-    <tr><td><code>rx</code>, <code>ry</code>, <code>rz</code></td><td>Rotation in degrees about the joint's rest axes, x first.</td></tr>
-    <tr><td><code>tx</code>, <code>ty</code>, <code>tz</code></td><td>Translation in the parent joint's space, in stage units.</td></tr>
-    <tr><td><code>ik</code></td><td>On the end joint of a two joint limb: the blend toward IK, 0 to 1.</td></tr>
-    <tr><td><code>goal</code></td><td>The IK goal in skeleton space.</td></tr>
-    <tr><td><code>pole</code></td><td>The turn of the knee or elbow about the line to the goal, in degrees.</td></tr>
-  </tbody>
-</table></div>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Channel</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>rx</code>, <code>ry</code>, <code>rz</code></td><td>Rotation in degrees about the joint's rest axes, x first.</td></tr>
+<tr><td><code>tx</code>, <code>ty</code>, <code>tz</code></td><td>Translation in the parent joint's space, in stage units.</td></tr>
+<tr><td><code>size</code></td><td>How many times its rest size the bone is. The bones under it share it.</td></tr>
+<tr><td><code>ik</code></td><td>On the end joint of a two joint limb: the blend toward IK, 0 to 1.</td></tr>
+<tr><td><code>goal</code></td><td>The IK goal in skeleton space.</td></tr>
+<tr><td><code>pole</code></td><td>The turn of the knee or elbow about the line to the goal, in degrees.</td></tr>
+</tbody>
+</table>
+</div>
 
-<p>Only the channels you give are keyed. Joints and channels you leave out keep whatever they already have.</p>
+<p>
+  Only the channels you give are keyed. Joints and channels you leave out keep whatever they already have.
+</p>
 
 <h3 id="keying">Keying poses</h3>
 
-<p>The same shot both ways. Declaratively, the keys are listed in the order they're made:</p>
+<p>
+  The same shot both ways. Declaratively, the keys are listed in the order they're made:
+</p>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> pose-to-pose.swift</div>
-  <button class="copy" data-copy="#code-55">copy</button>
-  <pre id="code-55" class="lang-swift"><span class="c-kw">let</span> standing: <span class="c-type">Pose</span> <span class="c-op">=</span> [
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> pose-to-pose.swift</div>
+<button class="copy" data-copy="#code-8">copy</button>
+<pre id="code-8" class="lang-swift"><span class="c-kw">let</span> standing: <span class="c-type">Pose</span> <span class="c-op">=</span> [
   <span class="c-str">"Hips"</span>: <span class="c-type">Channels</span>(<span class="c-label">rx</span>: <span class="c-num">0</span>, <span class="c-label">ty</span>: <span class="c-num">0</span>),
   <span class="c-str">"Spine"</span>: <span class="c-type">Channels</span>(<span class="c-label">rx</span>: <span class="c-num">0</span>),
   <span class="c-str">"Chest"</span>: <span class="c-type">Channels</span>(<span class="c-label">rx</span>: <span class="c-num">0</span>),
@@ -281,20 +323,23 @@ scene.<span class="c-fn">animate</span>(hero, <span class="c-label">frames</span
 }</pre>
 </div>
 
-<p>And imperatively, a line at a time:</p>
+<p>
+  And imperatively, a line at a time:
+</p>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-56">copy</button>
-  <pre id="code-56" class="lang-swift"><span class="c-type">Scene</span>.<span class="c-fn">new</span>(<span class="c-label">up</span>: .<span class="c-case">y</span>)
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-9">copy</button>
+<pre id="code-9" class="lang-swift"><span class="c-type">Scene</span>.<span class="c-fn">new</span>(<span class="c-label">up</span>: .<span class="c-case">y</span>)
 <span class="c-kw">let</span> hero <span class="c-op">=</span> scene.<span class="c-fn">place</span>(<span class="c-str">"AshenWayfarer"</span>).<span class="c-prop">rig</span><span class="c-op">!</span>
 
 <span class="c-type">Kraken</span>.<span class="c-fn">open</span>(.<span class="c-case">animation</span>)
 <span class="c-type">Kraken</span>.<span class="c-fn">show</span>(.<span class="c-case">dopeSheet</span>)
+
+<span class="c-kw">let</span> posing <span class="c-op">=</span> hero.<span class="c-fn">pose</span>()
 timeline.<span class="c-prop">frames</span> <span class="c-op">=</span> <span class="c-num">1</span> <span class="c-op">...</span> <span class="c-num">48</span>
 timeline.<span class="c-prop">fps</span> <span class="c-op">=</span> <span class="c-num">24</span>
 
-<span class="c-kw">let</span> posing <span class="c-op">=</span> hero.<span class="c-fn">pose</span>()
 posing.<span class="c-fn">key</span>(standing, <span class="c-label">on</span>: <span class="c-num">1</span>)
 posing.<span class="c-fn">key</span>(crouch, <span class="c-label">on</span>: <span class="c-num">16</span>)
 posing.<span class="c-fn">key</span>(reach, <span class="c-label">on</span>: <span class="c-num">32</span>)
@@ -307,43 +352,46 @@ timeline.<span class="c-fn">play</span>(<span class="c-label">from</span>: <span
 <h3 id="picking">Picking bones</h3>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-57">copy</button>
-  <pre id="code-57" class="lang-swift">posing.<span class="c-fn">pick</span>(<span class="c-str">"UpperArmL"</span>, <span class="c-str">"ForearmL"</span>, <span class="c-str">"HandL"</span>)
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-10">copy</button>
+<pre id="code-10" class="lang-swift">posing.<span class="c-fn">pick</span>(<span class="c-str">"UpperArmL"</span>, <span class="c-str">"ForearmL"</span>, <span class="c-str">"HandL"</span>)
 posing.<span class="c-fn">pick</span>()   <span class="c-cmt">// nothing picked</span></pre>
 </div>
 
 <p>
-  Picking is what clicking bones in the viewport does: the picked bones show their handles, and tools that work on the
-  selection, such as the between slider, work on them.
+  Picking is what clicking bones in the viewport does: the picked bones show their handles, and tools that
+  work on the selection, such as the between slider, work on them.
 </p>
 
 <h3 id="poses-from-clips">Poses from clips</h3>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-58">copy</button>
-  <pre id="code-58" class="lang-swift"><span class="c-cmt">// the pose 45% of the way through the heavy attack, saved to the pose library as "Lunge"</span>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-11">copy</button>
+<pre id="code-11" class="lang-swift"><span class="c-cmt">// the pose 45% of the way through the heavy attack, saved to the pose library as "Lunge"</span>
 posing.<span class="c-fn">save</span>(<span class="c-label">clip</span>: <span class="c-str">"heavy"</span>, <span class="c-label">at</span>: <span class="c-num">0.45</span>, <span class="c-kw">as</span>: <span class="c-str">"Lunge"</span>)
 
 <span class="c-cmt">// the same, and keyed at the playhead</span>
 posing.<span class="c-fn">save</span>(<span class="c-label">clip</span>: <span class="c-str">"heavy"</span>, <span class="c-label">at</span>: <span class="c-num">0.45</span>, <span class="c-kw">as</span>: <span class="c-str">"Lunge"</span>, <span class="c-label">key</span>: <span class="c-kw">true</span>)</pre>
 </div>
 
-<p>In <code>scene.animate</code>, <code>KeyFromClip(20, clip: "heavy", at: 0.45, as: "Lunge")</code> keys it on frame 20.</p>
+<p>
+  In <code>scene.animate</code>, <code>KeyFromClip(20, clip: "heavy", at: 0.45, as: "Lunge")</code> keys it on
+  frame 20.
+</p>
 
 <h3 id="in-betweens">In betweens</h3>
 
 <p>
-  <code>lean</code> moves the between slider: at 0 the picked bones hold the pose before the playhead, at 1 they reach
-  the pose after it. Give one amount to set it, or a list to sweep the slider through them over <code>seconds</code>,
-  which the viewport follows live. When it lets go, the leaned pose is keyed.
+  <code>lean</code> moves the between slider: at 0 the picked bones hold the pose before the playhead, at 1
+  they reach the pose after it. Give one amount to set it, or a list to sweep the slider through them over
+  <code>seconds</code>, which the viewport follows live. When it lets go, the leaned pose is keyed.
 </p>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-59">copy</button>
-  <pre id="code-59" class="lang-swift">timeline.<span class="c-prop">frame</span> <span class="c-op">=</span> <span class="c-num">22</span>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-12">copy</button>
+<pre id="code-12" class="lang-swift">timeline.<span class="c-prop">frame</span> <span class="c-op">=</span> <span class="c-num">22</span>
 posing.<span class="c-fn">pick</span>(<span class="c-str">"Hips"</span>, <span class="c-str">"Spine"</span>, <span class="c-str">"Chest"</span>, <span class="c-str">"Head"</span>)
 
 <span class="c-cmt">// hold the crouch a little longer, then snap toward the reach</span>
@@ -353,23 +401,64 @@ posing.<span class="c-fn">lean</span>(<span class="c-num">0.25</span>)
 posing.<span class="c-fn">lean</span>(<span class="c-label">through</span>: [<span class="c-num">0.5</span>, <span class="c-num">0.3</span>, <span class="c-num">0.15</span>, <span class="c-num">0.3</span>, <span class="c-num">0.6</span>, <span class="c-num">0.8</span>], <span class="c-label">over</span>: <span class="c-num">3</span>)</pre>
 </div>
 
-<p>In <code>scene.animate</code> the first form is <code>Between(22, ["Hips", "Spine", "Chest", "Head"], 0.25)</code>.</p>
+<p>
+  In <code>scene.animate</code> the first form is
+  <code>Between(22, ["Hips", "Spine", "Chest", "Head"], 0.25)</code>.
+</p>
 
 <h3 id="moving-keys">Moving a pose in time</h3>
 
 <p>
-  <code>posing.move(key:to:)</code>, or <code>Retime</code> in <code>scene.animate</code>, moves every key of the posing
-  character on one frame to another, as dragging its pose key in the dope sheet does.
+  <code>posing.move(key:to:)</code>, or <code>Retime</code> in <code>scene.animate</code>, moves every key of
+  the posing character on one frame to another, as dragging its pose key in the dope sheet does.
+</p>
+
+<h3 id="many-keys">Many poses at once</h3>
+
+<p>
+  To key a long run of poses, give them all in one call. It's one undo step, and far quicker than one call for
+  each:
+</p>
+
+<div class="code">
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-13">copy</button>
+<pre id="code-13" class="lang-swift">posing.<span class="c-fn">key</span>((<span class="c-num">0</span> <span class="c-op">...</span> <span class="c-num">24</span>).<span class="c-fn">map</span>
+{ i <span class="c-kw">in</span>
+  <span class="c-kw">let</span> turn <span class="c-op">=</span> <span class="c-fn">sin</span>(<span class="c-type">Double</span>(i) <span class="c-op">/</span> <span class="c-num">24</span> <span class="c-op">*</span> <span class="c-num">2</span> <span class="c-op">*</span> .<span class="c-case">pi</span>) <span class="c-op">*</span> <span class="c-num">20</span>
+  <span class="c-kw">return</span> (<span class="c-label">frame</span>: <span class="c-type">Double</span>(i <span class="c-op">+</span> <span class="c-num">1</span>), <span class="c-label">pose</span>: [<span class="c-str">"Head"</span>: <span class="c-type">Channels</span>(<span class="c-label">ry</span>: turn)])
+})</pre>
+</div>
+
+<h3 id="baking">Baking and editing clips</h3>
+
+<div class="code">
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-14">copy</button>
+<pre id="code-14" class="lang-swift"><span class="c-cmt">// shape a clip that the character already has</span>
+<span class="c-kw">let</span> frames <span class="c-op">=</span> posing.<span class="c-fn">open</span>(<span class="c-str">"walk"</span>)
+
+<span class="c-cmt">// write what the character does over a range of frames into a clip of its own</span>
+<span class="c-kw">let</span> path <span class="c-op">=</span> posing.<span class="c-fn">bake</span>(<span class="c-str">"Greeting"</span>, <span class="c-label">over</span>: <span class="c-num">1</span> <span class="c-op">...</span> <span class="c-num">48</span>)</pre>
+</div>
+
+<p>
+  <code>open</code> is <b>Edit</b> in the posing panel, and returns the clip's frames. <code>bake</code>
+  returns the new clip's path, and keeps the swing of hair and cloth unless you pass
+  <code>physics: false</code>. Adding bones, binding meshes and fitting clips to other characters are on
+  <a href="/docs/rigging">Rigging</a>.
 </p>
 
 <h2 id="world-keys">Keying the world</h2>
 
-<p>The World tab's sun and fog values can be set and keyed like any other property:</p>
+<p>
+  The World tab's sun, moon, fog and cloud values can be set and keyed like any other property:
+</p>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-60">copy</button>
-  <pre id="code-60" class="lang-swift">scene.<span class="c-prop">world</span>[.<span class="c-case">density</span>] <span class="c-op">=</span> <span class="c-num">0.02</span>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-15">copy</button>
+<pre id="code-15" class="lang-swift">scene.<span class="c-prop">world</span>[.<span class="c-case">density</span>] <span class="c-op">=</span> <span class="c-num">0.02</span>
 
 <span class="c-cmt">// the sun sets over the shot</span>
 scene.<span class="c-prop">world</span>.<span class="c-fn">key</span>(.<span class="c-case">sunHeight</span>, <span class="c-num">0.9</span>, <span class="c-label">on</span>: <span class="c-num">1</span>)
@@ -384,30 +473,56 @@ scene.<span class="c-fn">animate</span>(<span class="c-label">frames</span>: <sp
 </div>
 
 <p>
-  The values are <code>.sunHeight</code>, <code>.sunAngle</code>, <code>.sunAzimuth</code>, <code>.density</code>,
-  <code>.anisotropy</code> and <code>.maxDistance</code>. <code>scene.world.unkey</code> takes the key off a value at the
-  playhead.
+  <code>scene.world.unkey</code> takes the key off a value at the playhead, and
+  <code>scene.world.clouds = true</code> gives the sky its layer of cloud.
 </p>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Part</th><th>Values</th></tr></thead>
+<tbody>
+<tr><td>Sun</td><td><code>.sunHeight</code>, <code>.sunAngle</code>, <code>.sunAzimuth</code></td></tr>
+<tr><td>Moon</td><td><code>.moonHeight</code> in degrees above the horizon at midnight, <code>.moonStrength</code> where 1 is a full moon, <code>.moonTemperature</code> in kelvin</td></tr>
+<tr><td>Clouds</td><td><code>.cloudCoverage</code> from 0 to 1, <code>.cloudAltitude</code>, <code>.cloudSize</code> and <code>.cloudDrift</code> in kilometers, <code>.cloudDensity</code>, <code>.cloudSoftness</code>, <code>.cloudTear</code>, <code>.cloudShadows</code>, <code>.cloudGlow</code>, <code>.cloudDetail</code></td></tr>
+<tr><td>Fog</td><td><code>.density</code>, <code>.anisotropy</code>, <code>.maxDistance</code></td></tr>
+</tbody>
+</table>
+</div>
+
+<p>
+  Key <code>.cloudDrift</code> to send the clouds across the sky:
+</p>
+
+<div class="code">
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-16">copy</button>
+<pre id="code-16" class="lang-swift">scene.<span class="c-prop">world</span>.<span class="c-prop">clouds</span> <span class="c-op">=</span> <span class="c-kw">true</span>
+scene.<span class="c-prop">world</span>[.<span class="c-case">cloudCoverage</span>] <span class="c-op">=</span> <span class="c-num">0.45</span>
+scene.<span class="c-prop">world</span>.<span class="c-fn">key</span>(.<span class="c-case">cloudDrift</span>, <span class="c-num">0</span>, <span class="c-label">on</span>: <span class="c-num">1</span>)
+scene.<span class="c-prop">world</span>.<span class="c-fn">key</span>(.<span class="c-case">cloudDrift</span>, <span class="c-num">6</span>, <span class="c-label">on</span>: <span class="c-num">240</span>)</pre>
+</div>
 
 <h2 id="steps">Steps in scene.animate</h2>
 
-<div class="tbl-wrap"><table class="tbl">
-  <thead><tr><th>Step</th><th>What it does</th></tr></thead>
-  <tbody>
-    <tr><td><code>Keyframe(frame, pose)</code></td><td>Keys a pose on a frame.</td></tr>
-    <tr><td><code>KeyFromClip(frame, clip:at:as:)</code></td><td>Keys the pose a clip holds part of the way through it.</td></tr>
-    <tr><td><code>Between(frame, joints, amount)</code></td><td>Leans the joints toward the next pose and keys them.</td></tr>
-    <tr><td><code>Retime(from, to:)</code></td><td>Moves a pose's keys to another frame.</td></tr>
-    <tr><td><code>WorldKey(value, number, on:)</code></td><td>Keys a world value on a frame.</td></tr>
-    <tr><td><code>Frames(range, fps:)</code></td><td>Sets the frame range, and the rate when given.</td></tr>
-    <tr><td><code>Playhead(frame, play:)</code></td><td>Moves the playhead, and plays from there with <code>play</code>.</td></tr>
-    <tr><td><code>Tab(tab)</code>, <code>Editor(editor)</code></td><td>Opens a tab or shows an editor. See <a href="/docs/app#tabs-and-editors">Tabs and editors</a>.</td></tr>
-  </tbody>
-</table></div>
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Step</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>Keyframe(frame, pose)</code></td><td>Keys a pose on a frame.</td></tr>
+<tr><td><code>KeyFromClip(frame, clip:at:as:)</code></td><td>Keys the pose a clip holds part of the way through it.</td></tr>
+<tr><td><code>Between(frame, joints, amount)</code></td><td>Leans the joints toward the next pose and keys them.</td></tr>
+<tr><td><code>Retime(from, to:)</code></td><td>Moves a pose's keys to another frame.</td></tr>
+<tr><td><code>WorldKey(value, number, on:)</code></td><td>Keys a world value on a frame.</td></tr>
+<tr><td><code>Frames(range, fps:)</code></td><td>Sets the frame range, and the rate when given.</td></tr>
+<tr><td><code>Playhead(frame, play:)</code></td><td>Moves the playhead, and plays from there with <code>play</code>.</td></tr>
+<tr><td><code>Tab(tab)</code>, <code>Editor(editor)</code></td><td>Opens a tab or shows an editor. See <a href="/docs/app#tabs-and-editors">Tabs and editors</a>.</td></tr>
+</tbody>
+</table>
+</div>
 
 <div class="docs-pager">
-  <a class="prev" href="/docs/modeling"><span>Previous</span>Modeling</a>
-  <a class="next" href="/docs/app"><span>Next</span>Viewport and app</a>
+  <a class="prev" href="/docs/node-language"><span>Previous</span>The node language</a>
+  <a class="next" href="/docs/rigging"><span>Next</span>Rigging</a>
 </div>
 </article>
 </div>

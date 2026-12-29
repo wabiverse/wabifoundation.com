@@ -60,14 +60,25 @@
     <a href="#next">Next</a>
   </div>
   <a href="/docs/running">Running scripts</a>
-  <h5>Swift API</h5>
+  <h5>Build</h5>
   <a href="/docs/scene">Scenes and prims</a>
   <a href="/docs/declarative">Declarative USD</a>
+  <a href="/docs/look">Materials, lights and cameras</a>
   <a href="/docs/modeling">Modeling</a>
+  <a href="/docs/sculpting">Sculpting</a>
+  <a href="/docs/cloth">Cloth</a>
+  <h5>Nodes</h5>
+  <a href="/docs/nodes">Node graphs</a>
+  <a href="/docs/node-language">The node language</a>
+  <h5>Animate</h5>
   <a href="/docs/animation">Animation and posing</a>
+  <a href="/docs/rigging">Rigging</a>
+  <h5>App</h5>
   <a href="/docs/app">Viewport and app</a>
+  <a href="/docs/render">Rendering and pictures</a>
   <h5>Games</h5>
   <a href="/docs/game">Game scripting</a>
+  <a href="/docs/game-graphs">Game graphs</a>
   <h5>Learn</h5>
   <a href="/docs/examples">Examples</a>
   <h5>Low level</h5>
@@ -85,37 +96,45 @@
 <h2 id="before-you-start">Before you start</h2>
 
 <ul>
-  <li><b>Kraken on macOS, Linux or Windows.</b> The iPhone and iPad builds open the stages scripts make, but don't run scripts, because scripts need a Swift toolchain.</li>
-  <li><b>A Swift toolchain.</b> Kraken uses the <code>swiftc</code> on your <code>PATH</code>. On macOS that can be Xcode's or the command line tools'.</li>
+  <li><b>Kraken on macOS, Linux or Windows.</b> The iPhone and iPad builds open the stages scripts make, but don't
+    run scripts, because scripts need a Swift toolchain.</li>
+  <li><b>A Swift toolchain.</b> On macOS that's Xcode or the command line tools, which
+    <code>xcode-select --install</code> gets you. On Linux and Windows, install one from
+    <a href="https://swift.org/install">swift.org</a>.</li>
 </ul>
 
-<p>Check that Kraken can build its module with:</p>
+<p>
+  Check that Kraken can build its module with:
+</p>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> shell</div>
-  <button class="copy" data-copy="#code-3">copy</button>
-  <pre id="code-3" class="lang-shell"><span class="c-fn">Kraken</span> <span class="c-case">--script-sdk</span></pre>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> shell</div>
+<button class="copy" data-copy="#code-1">copy</button>
+<pre id="code-1" class="lang-shell"><span class="c-fn">Kraken</span> <span class="c-attr">--script-sdk</span></pre>
 </div>
 
 <p>
-  The first time, this compiles the <code>Kraken</code> module and prints the folder it went into, followed by the
-  <code>swiftc</code> flags an editor needs to import it. If it fails, the message says which part of the toolchain is
-  missing.
+  The first time, this compiles the <code>Kraken</code> module and prints the folder it went into, followed by
+  the <code>swiftc</code> flags an editor needs to import it. If it fails, the message says which part of the
+  toolchain is missing.
 </p>
 
 <div class="callout">
-  <code>Kraken</code> here is the app's executable. On macOS it's <code>Kraken.app/Contents/MacOS/Kraken</code> inside
-  the app. Put it on your <code>PATH</code> or use the full path.
+  <code>Kraken</code> here is the app's executable. On macOS it's
+  <code>Kraken.app/Contents/MacOS/Kraken</code> inside the app. Put it on your <code>PATH</code> or use the
+  full path.
 </div>
 
 <h2 id="the-script">The script</h2>
 
-<p>Save this as <code>hello.swift</code>:</p>
+<p>
+  Save this as <code>hello.swift</code>:
+</p>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> hello.swift</div>
-  <button class="copy" data-copy="#code-4">copy</button>
-  <pre id="code-4" class="lang-swift"><span class="c-cmt">// a fresh stage with z up and nothing on it</span>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> hello.swift</div>
+<button class="copy" data-copy="#code-2">copy</button>
+<pre id="code-2" class="lang-swift"><span class="c-cmt">// a fresh stage with z up and nothing on it</span>
 <span class="c-type">Scene</span>.<span class="c-fn">new</span>(<span class="c-label">up</span>: .<span class="c-case">z</span>)
 
 <span class="c-cmt">// a floor, a cube standing on it and a light above</span>
@@ -141,59 +160,68 @@ scene.<span class="c-fn">save</span>(<span class="c-label">to</span>: <span clas
 <h2 id="run-it">Run it</h2>
 
 <p>
-  In Kraken, choose <b>File &gt; Run Script…</b> and pick <code>hello.swift</code>. Kraken compiles the script and runs
-  it. The status bar shows <i>Compiling hello.swift…</i> and then <i>Running hello.swift…</i>, the cube appears, and the
-  last line the script prints shows in the status bar. Compiled scripts are cached by their source, so the second run
-  starts at once.
+  In Kraken, choose <b>File &gt; Run Script…</b> and pick <code>hello.swift</code>. Kraken compiles the script
+  and runs it. The status bar shows <em>Compiling hello.swift…</em> and then <em>Running hello.swift…</em>,
+  the cube appears, and the last line the script prints shows in the status bar. Compiled scripts are cached
+  by their source, so the second run starts at once.
 </p>
 
-<p>Two other ways to run the same lines:</p>
+<p>
+  Two other ways to run the same lines:
+</p>
 
 <ul>
   <li>Open the <b>Script</b> editor under the viewport, paste the script in and run it.</li>
-  <li>Type the lines one at a time into the <b>Console</b> editor under the viewport. Each line runs against the scene as it's entered.</li>
+  <li>Type the lines one at a time into the <b>Console</b> editor under the viewport. Each line runs against the
+    scene as it's entered.</li>
 </ul>
 
-<p>From a terminal, the same script runs with <code>-S</code>, and what it prints goes to that terminal:</p>
+<p>
+  From a terminal, the same script runs with <code>-S</code>, and what it prints goes to that terminal:
+</p>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> shell</div>
-  <button class="copy" data-copy="#code-5">copy</button>
-  <pre id="code-5" class="lang-shell"><span class="c-fn">Kraken</span> <span class="c-case">-S</span> hello.swift</pre>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> shell</div>
+<button class="copy" data-copy="#code-3">copy</button>
+<pre id="code-3" class="lang-shell"><span class="c-fn">Kraken</span> <span class="c-attr">-S</span> hello.swift</pre>
 </div>
 
 <h2 id="what-happened">What happened</h2>
 
-<p>Every line was one edit in the running app:</p>
+<p>
+  Every line was one edit in the running app:
+</p>
 
 <div class="tbl-wrap">
 <table class="tbl">
-  <thead><tr><th>Line</th><th>What Kraken did</th></tr></thead>
-  <tbody>
-    <tr><td><code>Scene.new(up: .z)</code></td><td><b>File &gt; New</b>, with the starter prims removed and the up axis set to z</td></tr>
-    <tr><td><code>scene.add(.cube, …)</code></td><td><b>Add &gt; Cube</b> at the location, renamed to <code>Hello</code>, and selected. Returns a <code>Prim</code>, here a <code>Mesh</code></td></tr>
-    <tr><td><code>scene.material("Red")</code></td><td>A new material, with <code>.dielectric</code> setting its shader inputs</td></tr>
-    <tr><td><code>cube.material = …</code></td><td>Binds the material, as dropping it on the object does</td></tr>
-    <tr><td><code>cube.rotation = …</code></td><td>Sets the rotation in degrees, keeping the location and scale</td></tr>
-    <tr><td><code>scene.camera(…)</code></td><td>Aims the viewport's own view, which isn't saved</td></tr>
-    <tr><td><code>scene.save(to:)</code></td><td><b>File &gt; Save As</b>. A relative path is resolved against the script's folder</td></tr>
-  </tbody>
+<thead><tr><th>Line</th><th>What Kraken did</th></tr></thead>
+<tbody>
+<tr><td><code>Scene.new(up: .z)</code></td><td><b>File &gt; New</b>, with the starter prims removed and the up axis set to z</td></tr>
+<tr><td><code>scene.add(.cube, …)</code></td><td><b>Add &gt; Cube</b> at the location, renamed to <code>Hello</code>, and selected. Returns a <code>Prim</code>, here a <code>Mesh</code></td></tr>
+<tr><td><code>scene.material("Red")</code></td><td>A new material, with <code>.dielectric</code> setting its shader inputs</td></tr>
+<tr><td><code>cube.material = …</code></td><td>Binds the material, as dropping it on the object does</td></tr>
+<tr><td><code>cube.rotation = …</code></td><td>Sets the rotation in degrees, keeping the location and scale</td></tr>
+<tr><td><code>scene.camera(…)</code></td><td>Aims the viewport's own view, which isn't saved</td></tr>
+<tr><td><code>scene.save(to:)</code></td><td><b>File &gt; Save As</b>. A relative path is resolved against the script's folder</td></tr>
+</tbody>
 </table>
 </div>
 
 <p>
-  Press <b>Ctrl Z</b> (<b>⌘Z</b> on macOS) and the edits come off one at a time, each under its own name in the undo history, because every call
-  went through the same operation as its menu item.
+  Press <b>Ctrl Z</b> (<b>⌘Z</b> on macOS) and the edits come off one at a time, each under its own name in
+  the undo history, because every call went through the same operation as its menu item.
 </p>
 
 <h2 id="make-it-yours">Make it yours</h2>
 
-<p>Scripts are plain Swift, so loops and functions build scenes too. This one stacks a spiral of cubes:</p>
+<p>
+  Scripts are plain Swift, so loops and functions build scenes too. This one stacks a spiral of cubes:
+</p>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> spiral.swift</div>
-  <button class="copy" data-copy="#code-6">copy</button>
-  <pre id="code-6" class="lang-swift"><span class="c-type">Scene</span>.<span class="c-fn">new</span>(<span class="c-label">up</span>: .<span class="c-case">z</span>)
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> spiral.swift</div>
+<button class="copy" data-copy="#code-4">copy</button>
+<pre id="code-4" class="lang-swift"><span class="c-type">Scene</span>.<span class="c-fn">new</span>(<span class="c-label">up</span>: .<span class="c-case">z</span>)
 <span class="c-kw">let</span> red <span class="c-op">=</span> scene.<span class="c-fn">material</span>(<span class="c-str">"Red"</span>).<span class="c-fn">dielectric</span>([<span class="c-num">0.8</span>, <span class="c-num">0.1</span>, <span class="c-num">0.06</span>], <span class="c-label">roughness</span>: <span class="c-num">0.4</span>)
 
 <span class="c-kw">for</span> step <span class="c-kw">in</span> <span class="c-num">0</span> <span class="c-op">..&lt;</span> <span class="c-num">24</span>
@@ -216,23 +244,23 @@ scene.<span class="c-fn">view</span>(.<span class="c-case">all</span>)</pre>
 </p>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> shell</div>
-  <button class="copy" data-copy="#code-7">copy</button>
-  <pre id="code-7" class="lang-shell"><span class="c-fn">Kraken</span> <span class="c-case">-S</span> spiral.swift <span class="c-case">--</span> <span class="c-num">48</span></pre>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> shell</div>
+<button class="copy" data-copy="#code-5">copy</button>
+<pre id="code-5" class="lang-shell"><span class="c-fn">Kraken</span> <span class="c-attr">-S</span> spiral.swift -- 48</pre>
 </div>
 
 <div class="code">
-  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-  <button class="copy" data-copy="#code-8">copy</button>
-  <pre id="code-8" class="lang-swift"><span class="c-kw">let</span> steps <span class="c-op">=</span> <span class="c-type">Int</span>(<span class="c-type">Kraken</span>.<span class="c-prop">arguments</span>.<span class="c-prop">first</span> <span class="c-op">??</span> <span class="c-str">""</span>) <span class="c-op">??</span> <span class="c-num">24</span></pre>
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-6">copy</button>
+<pre id="code-6" class="lang-swift"><span class="c-kw">let</span> steps <span class="c-op">=</span> <span class="c-type">Int</span>(<span class="c-type">Kraken</span>.<span class="c-prop">arguments</span>.<span class="c-prop">first</span> <span class="c-op">??</span> <span class="c-str">""</span>) <span class="c-op">??</span> <span class="c-num">24</span></pre>
 </div>
 
 <h2 id="next">Next</h2>
 
 <ul>
-  <li><a href="/docs/running">Running scripts</a>: Run Script, the Swift console, the Script editor and the command line.</li>
-  <li><a href="/docs/scene">Scenes and prims</a>: the full imperative API.</li>
-  <li><a href="/docs/declarative">Declarative USD</a>: the same scene written as a tree.</li>
+  <li><a href="/docs/running">Running scripts</a>: the menu, the console, the editor and the command line.</li>
+  <li><a href="/docs/scene">Scenes and prims</a>: find, add, move and change things on the stage.</li>
+  <li><a href="/docs/declarative">Declarative USD</a>: write a whole scene as a tree.</li>
 </ul>
 
 <div class="docs-pager">
