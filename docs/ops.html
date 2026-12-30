@@ -351,6 +351,7 @@
     <tr><td><code>shadowCacheSize</code>, <code>shadowCacheScenes</code>, <code>shadowCacheDays</code>, <code>sculptCacheSize</code>, <code>sculptCacheVolumes</code>, <code>sculptCacheDays</code></td><td>number</td><td>The limits of the caches, with sizes in gigabytes.</td></tr>
     <tr><td><code>recoveryInterval</code>, <code>recoveryLongest</code></td><td>number</td><td>How often recovery files are saved.</td></tr>
     <tr><td><code>volume</code>, <code>effectsVolume</code>, <code>musicVolume</code></td><td>number</td><td>Sound levels.</td></tr>
+    <tr><td><code>listening</code></td><td>string</td><td>What sounds in the scene are placed for: <code>automatic</code>, <code>headphones</code> or <code>speakers</code>.</td></tr>
     <tr><td><code>factory</code>, <code>revert</code></td><td>bool</td><td>Loads the factory preferences, or the saved ones, before any change in the same call.</td></tr>
     <tr><td><code>save</code></td><td>bool</td><td>Saves the preferences after every change in the same call.</td></tr>
   </tbody>
@@ -609,7 +610,7 @@
 <table class="tbl">
   <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
   <tbody>
-    <tr><td><code>kind</code></td><td>string</td><td>Required. <code>plane</code>, <code>cube</code>, <code>circle</code>, <code>uvsphere</code>, <code>icosphere</code>, <code>cylinder</code>, <code>cone</code>, <code>torus</code>, <code>grid</code>, <code>point</code>, <code>sun</code>, <code>spot</code>, <code>area</code>, <code>tube</code>, <code>dome</code>, <code>camera</code>, <code>empty</code>, <code>armature</code> or <code>human</code>.</td></tr>
+    <tr><td><code>kind</code></td><td>string</td><td>Required. <code>plane</code>, <code>cube</code>, <code>circle</code>, <code>uvsphere</code>, <code>icosphere</code>, <code>cylinder</code>, <code>cone</code>, <code>torus</code>, <code>grid</code>, <code>point</code>, <code>sun</code>, <code>spot</code>, <code>area</code>, <code>tube</code>, <code>dome</code>, <code>camera</code>, <code>empty</code>, <code>sound</code>, <code>armature</code> or <code>human</code>.</td></tr>
     <tr><td><code>name</code></td><td>string</td><td>The prim's name.</td></tr>
     <tr><td><code>parent</code></td><td>string</td><td>The prim to add it under. Default: the stage root.</td></tr>
     <tr><td><code>location</code></td><td>[x, y, z]</td><td>Where to put it, in meters. Default: the 3D cursor.</td></tr>
@@ -1104,7 +1105,7 @@
 
 <div class="op" id="prim-values">
 <h3><a href="#prim-values">prim.values</a></h3>
-<p>The settings the object tabs show for a prim that aren't plain numbers: <code>visible</code>, <code>active</code>, <code>instanceable</code>, <code>purpose</code>, <code>kind</code>, <code>projection</code>, <code>cameraVisible</code>, <code>throughGlass</code>, <code>lightProbes</code>, <code>heroShadows</code>, <code>gameSolid</code>, <code>gameMotion</code>, <code>gameBehavior</code>, <code>gameStart</code>, <code>textureFile</code> and <code>textureColorSpace</code>.</p>
+<p>The settings the object tabs show for a prim that aren't plain numbers: <code>visible</code>, <code>active</code>, <code>instanceable</code>, <code>purpose</code>, <code>kind</code>, <code>projection</code>, <code>cameraVisible</code>, <code>throughGlass</code>, <code>lightProbes</code>, <code>heroShadows</code>, <code>gameSolid</code>, <code>gameMotion</code>, <code>gameBehavior</code>, <code>gameStart</code>, <code>textureFile</code>, <code>textureColorSpace</code>, <code>soundFile</code>, <code>soundSpatial</code> and <code>soundPlays</code>.</p>
 <div class="tbl-wrap">
 <table class="tbl">
   <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
@@ -1123,14 +1124,14 @@
 
 <div class="op" id="prim-set">
 <h3><a href="#prim-set">prim.set</a></h3>
-<p>Sets one of the settings <a href="#prim-values"><code>prim.values</code></a> lists, through the same call its checkbox or menu makes.</p>
+<p>Sets one of the settings <a href="#prim-values"><code>prim.values</code></a> lists, through the same call its checkbox or menu makes. A sound also takes <code>soundStart</code>, <code>soundEnd</code> and <code>soundSkip</code>.</p>
 <div class="tbl-wrap">
 <table class="tbl">
   <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
   <tbody>
     <tr><td><code>path</code></td><td>string</td><td>Required. The prim.</td></tr>
     <tr><td><code>name</code></td><td>string</td><td>Required. The setting.</td></tr>
-    <tr><td><code>value</code></td><td>bool or string</td><td>Required. The new value.</td></tr>
+    <tr><td><code>value</code></td><td>bool, string or number</td><td>Required. The new value.</td></tr>
   </tbody>
 </table>
 </div>

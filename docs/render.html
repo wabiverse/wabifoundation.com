@@ -124,6 +124,7 @@
 <tr><td><code>frame</code></td><td>1</td><td>The frame.</td></tr>
 <tr><td><code>width</code>, <code>height</code></td><td>1920, 1080</td><td>The size, in pixels.</td></tr>
 <tr><td><code>samples</code></td><td>64</td><td>Samples per pixel. More is cleaner and slower.</td></tr>
+<tr><td><code>log</code></td><td>nil</td><td>A file to keep what the render prints, to see why one went wrong. Without it that's thrown away.</td></tr>
 </tbody>
 </table>
 </div>
@@ -154,10 +155,12 @@
 <tr><td><code>Picture(width:height:color:)</code></td><td>An empty picture filled with a color, or clear without one.</td></tr>
 <tr><td><code>width</code>, <code>height</code></td><td>The size, in pixels.</td></tr>
 <tr><td><code>draw(_:x:y:width:height:opacity:)</code></td><td>Draws another picture into this one, scaled to a size.</td></tr>
+<tr><td><code>write(_:x:y:size:color:)</code></td><td>Writes a line of text with its top left corner at a place, in the system's font.</td></tr>
 <tr><td><code>trimmed() -&gt; Picture</code></td><td>The picture without the clear rows and columns around it.</td></tr>
 <tr><td><code>tinted(_ color: SIMD3&lt;Double&gt;) -&gt; Picture</code></td><td>The picture's shape, filled with one color.</td></tr>
 <tr><td><code>peak: Int</code></td><td>The brightest channel of any pixel, from 0 to 255. A render that failed quietly is black, so this is near 0.</td></tr>
 <tr><td><code>difference(from:threshold:) throws -&gt; Difference</code></td><td>How far two pictures of the same size are apart.</td></tr>
+<tr><td><code>changes(from:threshold:) throws -&gt; Picture</code></td><td>This picture in dark gray, with every pixel that changed lit up in red. The ones that moved further are brighter.</td></tr>
 <tr><td><code>save(to: String) throws</code></td><td>Writes a PNG file.</td></tr>
 </tbody>
 </table>

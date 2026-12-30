@@ -319,6 +319,28 @@ steer.<span class="c-fn">tidy</span>()
   behaviors, and a script when the pieces have to know about each other.
 </p>
 
+<h3 id="logic-class">What the Swift can call</h3>
+
+<p>
+  The class a graph becomes is a <code>Logic</code>, with an <code>entity</code>, a <code>start</code> and an
+  <code>update</code>. These are the calls its nodes turn into:
+</p>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Member</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>steering(_ frame: Frame) -&gt; Vec3</code></td><td>Which way the player steers along the ground, from WASD or the left stick.</td></tr>
+<tr><td><code>keepMoving(_:at:)</code>, <code>keepTurning(_:at:)</code></td><td>Keeps something moving, or turning by degrees a second, until it's given another speed. Zero stops it.</td></tr>
+<tr><td><code>walk(_:to:at:)</code>, <code>keepWalking(_:to:at:)</code></td><td>Walks something toward a place for one frame, or all the way there.</td></tr>
+<tr><td><code>touching(_:_:) -&gt; Bool</code></td><td>Whether two things touch, or whether one touches anything when both are the same.</td></tr>
+<tr><td><code>found(_ path: String) -&gt; Entity</code></td><td>Something in the scene by its path.</td></tr>
+<tr><td><code>later(_ time: Double, _ work:)</code></td><td>Runs some work at a time in the game.</td></tr>
+<tr><td><code>show(bar:_:_:)</code>, <code>flash(_:_:)</code></td><td>Shows a bar in the corner of the screen, or tints its edges for a moment.</td></tr>
+</tbody>
+</table>
+</div>
+
 <div class="docs-pager">
   <a class="prev" href="/docs/game"><span>Previous</span>Game scripting</a>
   <a class="next" href="/docs/examples"><span>Next</span>Examples</a>

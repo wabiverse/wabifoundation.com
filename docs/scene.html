@@ -63,6 +63,7 @@
     <a href="#materials">Materials, lights and cameras</a>
     <a href="#variants">Variant sets</a>
     <a href="#titles">Titles</a>
+    <a href="#sounds">Sounds</a>
     <a href="#session-layer">The session layer</a>
     <a href="#selection-and-history">Selecting, joining and undo</a>
     <a href="#math">Vectors and axes</a>
@@ -199,6 +200,7 @@ scene.<span class="c-fn">reload</span>()                          <span class="c
 <tr><td><code>.camera</code></td><td>Camera</td><td></td></tr>
 <tr><td><code>.armature</code></td><td>A single bone, to build a <a href="/docs/rigging">rig</a> from</td><td></td></tr>
 <tr><td><code>.human</code></td><td>A person in a T pose, rigged and ready to <a href="/docs/animation">pose</a></td><td></td></tr>
+<tr><td><code>.sound</code></td><td>A <a href="#sounds">sound</a>, with no file yet</td><td></td></tr>
 <tr><td><code>.empty</code></td><td>Xform with no geometry</td><td></td></tr>
 </tbody>
 </table>
@@ -337,6 +339,7 @@ crate.<span class="c-prop">parent</span> <span class="c-op">=</span> <span class
 <tr><td><code>Light</code></td><td>any type ending in <code>Light</code></td><td><a href="/docs/look#lights">Lights</a></td></tr>
 <tr><td><code>Camera</code></td><td><code>Camera</code> prims</td><td><a href="/docs/look#cameras">Cameras</a></td></tr>
 <tr><td><code>Material</code></td><td><code>Material</code> prims</td><td><a href="/docs/look#materials">Materials</a></td></tr>
+<tr><td><code>Sound</code></td><td><code>SpatialAudio</code> prims</td><td><a href="#sounds">Sounds</a>, below</td></tr>
 </tbody>
 </table>
 </div>
@@ -493,6 +496,59 @@ state.<span class="c-prop">selection</span> <span class="c-op">=</span> <span cl
   shows and which can be <a href="#keys">keyed</a>.
 </p>
 
+<h2 id="sounds">Sounds</h2>
+
+<p>
+  A sound is a USD <code>SpatialAudio</code> prim. It plays with the timeline and goes into rendered movies, and
+  the camera hears it from where it stands: from its own side, and quieter as it gets farther away. Move the
+  prim, or key it, and the sound moves too.
+</p>
+
+<div class="code">
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-12">copy</button>
+<pre id="code-12" class="lang-swift"><span class="c-kw">let</span> waves <span class="c-op">=</span> scene.<span class="c-fn">add</span>(.<span class="c-case">sound</span>, <span class="c-str">"Waves"</span>, <span class="c-label">at</span>: [<span class="c-num">4</span>, <span class="c-num">0</span>, <span class="c-num">0</span>]) <span class="c-kw">as</span><span class="c-op">!</span> <span class="c-type">Sound</span>
+waves.<span class="c-prop">file</span> <span class="c-op">=</span> <span class="c-str">"Sounds/waves.wav"</span>
+waves.<span class="c-prop">plays</span> <span class="c-op">=</span> .<span class="c-case">loopedUntilEnd</span>
+waves.<span class="c-prop">start</span> <span class="c-op">=</span> <span class="c-num">1</span>
+waves.<span class="c-prop">end</span> <span class="c-op">=</span> <span class="c-num">240</span>
+waves.<span class="c-prop">reach</span> <span class="c-op">=</span> <span class="c-num">3</span>                 <span class="c-cmt">// full loudness within 3 meters</span>
+
+<span class="c-cmt">// fade it in over the first two seconds</span>
+waves.<span class="c-prop">gain</span> <span class="c-op">=</span> <span class="c-num">0</span>
+waves.<span class="c-fn">key</span>(<span class="c-str">"gain"</span>, <span class="c-label">on</span>: <span class="c-num">1</span>)
+waves.<span class="c-prop">gain</span> <span class="c-op">=</span> <span class="c-num">0.8</span>
+waves.<span class="c-fn">key</span>(<span class="c-str">"gain"</span>, <span class="c-label">on</span>: <span class="c-num">48</span>)
+
+<span class="c-cmt">// music sounds the same wherever the camera is</span>
+<span class="c-kw">let</span> music <span class="c-op">=</span> scene.<span class="c-fn">add</span>(.<span class="c-case">sound</span>, <span class="c-str">"Music"</span>, <span class="c-label">followsSelection</span>: <span class="c-kw">false</span>) <span class="c-kw">as</span><span class="c-op">!</span> <span class="c-type">Sound</span>
+music.<span class="c-prop">file</span> <span class="c-op">=</span> <span class="c-str">"Sounds/theme.mp3"</span>
+music.<span class="c-prop">isSpatial</span> <span class="c-op">=</span> <span class="c-kw">false</span></pre>
+</div>
+
+<h3 id="sound-reference">Sound</h3>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Member</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>file: String</code></td><td>The sound file, as a full path or one from the script's folder. Empty for none.</td></tr>
+<tr><td><code>isSpatial: Bool</code></td><td>Whether it's heard from where it stands. Turn it off for music and narration.</td></tr>
+<tr><td><code>plays: Plays</code></td><td><code>.once</code>, <code>.onceUntilEnd</code>, <code>.looped</code>, <code>.loopedUntilEnd</code> or <code>.always</code>, which goes round for the whole scene.</td></tr>
+<tr><td><code>start: Double</code>, <code>end: Double</code></td><td>The frames it starts on and is cut off at. Only the two that play until the end use <code>end</code>.</td></tr>
+<tr><td><code>skip: Double</code></td><td>How many seconds of the start of the file are left out. A looped sound only skips them the first time.</td></tr>
+<tr><td><code>gain: Double</code></td><td>How loud it is, where 1 is as it was recorded. Can be <a href="#keys">keyed</a>.</td></tr>
+<tr><td><code>reach: Double</code></td><td>How close the camera hears it at full loudness, in meters. Past that it gets half as loud each time the distance doubles. Its attribute is <code>akari:audio:reach</code>, which can be keyed.</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>
+  Headphones also tell apart what's in front of you and behind you, which speakers can hardly do. Kraken asks the
+  system what's plugged in, and <a href="/docs/app#preferences"><code>preferences.listening</code></a> overrides
+  it. The sounds of a game are on <a href="/docs/game#sound">Game scripting</a>.
+</p>
+
 <h2 id="session-layer">The session layer</h2>
 
 <p>
@@ -503,8 +559,8 @@ state.<span class="c-prop">selection</span> <span class="c-op">=</span> <span cl
 
 <div class="code">
 <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-<button class="copy" data-copy="#code-12">copy</button>
-<pre id="code-12" class="lang-swift">scene.<span class="c-fn">session</span>
+<button class="copy" data-copy="#code-13">copy</button>
+<pre id="code-13" class="lang-swift">scene.<span class="c-fn">session</span>
 {
   <span class="c-kw">let</span> backdrop <span class="c-op">=</span> scene.<span class="c-fn">add</span>(.<span class="c-case">plane</span>, <span class="c-str">"Backdrop"</span>, <span class="c-label">at</span>: [<span class="c-num">0</span>, <span class="c-num">3</span>, <span class="c-num">2</span>], <span class="c-type">AddOptions</span>(<span class="c-label">size</span>: <span class="c-num">8</span>))
   backdrop.<span class="c-prop">rotation</span> <span class="c-op">=</span> [<span class="c-num">90</span>, <span class="c-num">0</span>, <span class="c-num">0</span>]
@@ -516,8 +572,8 @@ state.<span class="c-prop">selection</span> <span class="c-op">=</span> <span cl
 
 <div class="code">
 <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-<button class="copy" data-copy="#code-13">copy</button>
-<pre id="code-13" class="lang-swift">scene.<span class="c-fn">select</span>(scene[<span class="c-str">"/Props/Crate"</span>]<span class="c-op">!</span>, scene[<span class="c-str">"/Props/Barrel"</span>]<span class="c-op">!</span>)
+<button class="copy" data-copy="#code-14">copy</button>
+<pre id="code-14" class="lang-swift">scene.<span class="c-fn">select</span>(scene[<span class="c-str">"/Props/Crate"</span>]<span class="c-op">!</span>, scene[<span class="c-str">"/Props/Barrel"</span>]<span class="c-op">!</span>)
 scene.<span class="c-fn">selectHierarchy</span>(scene[<span class="c-str">"/Props"</span>]<span class="c-op">!</span>)                    <span class="c-cmt">// with everything under it</span>
 scene.<span class="c-fn">join</span>(scene[<span class="c-str">"/Props/Lid"</span>]<span class="c-op">!</span>, scene[<span class="c-str">"/Props/Crate"</span>]<span class="c-op">!</span>)   <span class="c-cmt">// into the crate</span>
 scene.<span class="c-fn">remove</span>(scene[<span class="c-str">"/Props/Old"</span>]<span class="c-op">!</span>)

@@ -258,7 +258,8 @@ seat.<span class="c-fn">subdivision</span>(.<span class="c-case">none</span>)   
 </div>
 
 <p>
-  This sets the mesh's <code>subdivisionScheme</code>. Hold the hard edges with <code>crease</code> in edit
+  This sets the mesh's <code>subdivisionScheme</code> to <code>.catmullClark</code>, <code>.loop</code>,
+  <code>.bilinear</code> or <code>.none</code>. Hold the hard edges with <code>crease</code> in edit
   mode, or use <code>.subdivision(creasing: 30)</code> in the
   <a href="/docs/declarative#modifiers">builder</a>, which creases every edge sharper than 30 degrees for you.
 </p>

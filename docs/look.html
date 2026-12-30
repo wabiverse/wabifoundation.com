@@ -60,6 +60,7 @@
     <a href="#materials">Materials</a>
     <a href="#lights">Lights</a>
     <a href="#cameras">Cameras</a>
+    <a href="#exposure">Exposure and tone mapping</a>
     <a href="#keying-a-look">Animating a look</a>
   </div>
   <a href="/docs/modeling">Modeling</a>
@@ -287,6 +288,42 @@ shot.<span class="c-prop">focusDistance</span> <span class="c-op">=</span> <span
   of the stage, is on <a href="/docs/app#the-view-camera">Viewport and app</a>.
 </p>
 
+<h2 id="exposure">Exposure and tone mapping</h2>
+
+<p>
+  How bright the frame is, and how its light becomes colors on a screen, are attributes on the scene's
+  <code>RenderSettings</code> prim. They're the same settings the render properties show. Kraken makes that prim
+  the first time you change one of them there, and a script can make it too:
+</p>
+
+<div class="code">
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-6">copy</button>
+<pre id="code-6" class="lang-swift"><span class="c-cmt">// the scene's settings, made here when it has none yet</span>
+<span class="c-kw">let</span> settings <span class="c-op">=</span> scene.<span class="c-prop">prims</span>.<span class="c-prop">first</span> { <span class="c-prop">$0</span>.<span class="c-prop">type</span> <span class="c-op">==</span> <span class="c-str">"RenderSettings"</span> }
+  <span class="c-op">??</span> scene.<span class="c-fn">add</span>(.<span class="c-case">empty</span>, <span class="c-str">"RenderSettings"</span>, <span class="c-label">followsSelection</span>: <span class="c-kw">false</span>)
+    .<span class="c-fn">retype</span>(<span class="c-str">"RenderSettings"</span>)<span class="c-op">!</span>
+
+settings[<span class="c-str">"akari:viewTransform"</span>] <span class="c-op">=</span> <span class="c-str">"tonyMcMapface"</span>
+settings[<span class="c-str">"akari:autoExposure:enable"</span>] <span class="c-op">=</span> <span class="c-kw">true</span>
+settings[<span class="c-str">"akari:autoExposure:strength"</span>] <span class="c-op">=</span> <span class="c-num">0.8</span>
+settings[<span class="c-str">"akari:exposure"</span>] <span class="c-op">=</span> <span class="c-num">0.5</span>   <span class="c-cmt">// on top of the auto exposure</span></pre>
+</div>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Attribute</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>akari:viewTransform</code></td><td>The tone mapper, such as <code>"agx"</code>, which is the default, <code>"filmic"</code>, <code>"aces"</code>, <code>"khronosPBRNeutral"</code> or <code>"tonyMcMapface"</code>.</td></tr>
+<tr><td><code>akari:exposure</code></td><td>How bright the image is, in stops. Each stop doubles the light.</td></tr>
+<tr><td><code>akari:autoExposure:enable</code></td><td>Brightens dark frames and darkens bright ones, the way an eye gets used to the light. Off unless you turn it on, and <code>akari:exposure</code> is added to it.</td></tr>
+<tr><td><code>akari:autoExposure:strength</code></td><td>How much of the way it goes, from 0 to 1. Lower it to keep a night darker than a day.</td></tr>
+<tr><td><code>akari:autoExposure:speed</code></td><td>How fast it follows a change in the light.</td></tr>
+<tr><td><code>akari:autoExposure:minimum</code>, <code>akari:autoExposure:maximum</code></td><td>The most it darkens or brightens a frame, in stops.</td></tr>
+</tbody>
+</table>
+</div>
+
 <h2 id="keying-a-look">Animating a look</h2>
 
 <p>
@@ -295,8 +332,8 @@ shot.<span class="c-prop">focusDistance</span> <span class="c-op">=</span> <span
 
 <div class="code">
 <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-<button class="copy" data-copy="#code-6">copy</button>
-<pre id="code-6" class="lang-swift"><span class="c-kw">let</span> shot <span class="c-op">=</span> scene[<span class="c-str">"/Wide"</span>, <span class="c-kw">as</span>: <span class="c-type">Camera</span>.<span class="c-kw">self</span>]<span class="c-op">!</span>
+<button class="copy" data-copy="#code-7">copy</button>
+<pre id="code-7" class="lang-swift"><span class="c-kw">let</span> shot <span class="c-op">=</span> scene[<span class="c-str">"/Wide"</span>, <span class="c-kw">as</span>: <span class="c-type">Camera</span>.<span class="c-kw">self</span>]<span class="c-op">!</span>
 
 <span class="c-cmt">// a slow zoom over four seconds</span>
 shot.<span class="c-prop">focalLength</span> <span class="c-op">=</span> <span class="c-num">35</span>

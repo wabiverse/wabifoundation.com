@@ -646,10 +646,10 @@ hud.<span class="c-prop">controls</span> <span class="c-op">=</span> [<span clas
 <tr><td><code>posture: Meter?</code></td><td>A thin bar under the boss bar that fills from the middle out.</td></tr>
 <tr><td><code>bars: [Bar]</code></td><td>Small bars over points in the world, such as above enemies' heads.</td></tr>
 <tr><td><code>mark: Vec3?</code></td><td>A lock on dot over a point in the world.</td></tr>
-<tr><td><code>slots: [Slot]</code></td><td>The four framed slots bottom left, <code>.up</code>, <code>.left</code>, <code>.right</code> and <code>.down</code>, each with an icon (<code>.sword</code>, <code>.shield</code>, <code>.fist</code>, <code>.flask</code>, <code>.rune</code>, <code>.torch</code>), an optional count and whether it's lit.</td></tr>
+<tr><td><code>slots: [Slot]</code></td><td>The four framed slots bottom left, <code>.up</code>, <code>.left</code>, <code>.right</code> and <code>.down</code>, each with an icon (<code>.sword</code>, <code>.shield</code>, <code>.fist</code>, <code>.flask</code>, <code>.rune</code>, <code>.torch</code>), an optional <code>count</code> and whether it's lit, <code>isLit</code>.</td></tr>
 <tr><td><code>prompt: Notice?</code>, <code>item: Notice?</code></td><td>Something the player can do here, and something they were just given, as a key or icon beside a few words.</td></tr>
 <tr><td><code>banner: Banner?</code></td><td>Big text across the middle, with an optional subtitle and a fade from 0 to 1.</td></tr>
-<tr><td><code>menu: Menu?</code></td><td>A list to choose from down the left, under a title, with one row picked. Each <code>Menu.Row</code> has its text, what it is now, what choosing it would make it, and whether it can be chosen.</td></tr>
+<tr><td><code>menu: Menu?</code></td><td>A list to choose from down the left, under a title, with one row picked. Each <code>Menu.Row</code> has its <code>text</code>, what it is now as its <code>value</code>, what choosing it would make it as <code>next</code>, and whether it can be chosen, <code>isOpen</code>.</td></tr>
 <tr><td><code>runes: Int?</code>, <code>gained: Int</code></td><td>A banked count bottom right, and what was just won, shown over it while it ticks up.</td></tr>
 <tr><td><code>flash</code>, <code>flashColor</code></td><td>How strongly the whole view is tinted this frame, for a blow that lands.</td></tr>
 <tr><td><code>curtain</code></td><td>How far a cutscene's black bars have closed in, 0 to 1.</td></tr>
