@@ -120,7 +120,7 @@
     <tr><td><a href="#variant-ops">Variants</a></td><td><a href="#variants"><code>variants</code></a>, <a href="#variant-add"><code>variant.add</code></a>, <a href="#variant-select"><code>variant.select</code></a>, <a href="#variant-edit"><code>variant.edit</code></a>, <a href="#variant-done"><code>variant.done</code></a></td></tr>
     <tr><td><a href="#viewport-and-rendering">Viewport and rendering</a></td><td><a href="#camera"><code>camera</code></a>, <a href="#view"><code>view</code></a>, <a href="#shading"><code>shading</code></a>, <a href="#stats"><code>stats</code></a>, <a href="#passes"><code>passes</code></a>, <a href="#feature"><code>feature</code></a>, <a href="#sky"><code>sky</code></a>, <a href="#sun"><code>sun</code></a>, <a href="#world"><code>world</code></a>, <a href="#dof"><code>dof</code></a>, <a href="#renderer"><code>renderer</code></a>, <a href="#upscaler"><code>upscaler</code></a>, <a href="#shadowpages"><code>shadowpages</code></a>, <a href="#framegeneration"><code>framegeneration</code></a></td></tr>
     <tr><td><a href="#interface">Interface</a></td><td><a href="#tab"><code>tab</code></a>, <a href="#editor"><code>editor</code></a></td></tr>
-    <tr><td><a href="#timeline-and-animation">Timeline and animation</a></td><td><a href="#timeline"><code>timeline</code></a>, <a href="#animation"><code>animation</code></a>, <a href="#animation-play"><code>animation.play</code></a>, <a href="#joint"><code>joint</code></a>, <a href="#animation-retarget"><code>animation.retarget</code></a>, <a href="#animation-plant"><code>animation.plant</code></a>, <a href="#animation-trace"><code>animation.trace</code></a>, <a href="#animation-moments"><code>animation.moments</code></a></td></tr>
+    <tr><td><a href="#timeline-and-animation">Timeline and animation</a></td><td><a href="#timeline"><code>timeline</code></a>, <a href="#animation"><code>animation</code></a>, <a href="#animation-play"><code>animation.play</code></a>, <a href="#sequence-timelines"><code>sequence.timelines</code></a>, <a href="#sequence-make"><code>sequence.make</code></a>, <a href="#sequence-tracks"><code>sequence.tracks</code></a>, <a href="#sequence-track"><code>sequence.track</code></a>, <a href="#sequence-clips"><code>sequence.clips</code></a>, <a href="#sequence-add"><code>sequence.add</code></a>, <a href="#sequence-set"><code>sequence.set</code></a>, <a href="#sequence-split"><code>sequence.split</code></a>, <a href="#sequence-gap"><code>sequence.gap</code></a>, <a href="#sequence-remove"><code>sequence.remove</code></a>, <a href="#joint"><code>joint</code></a>, <a href="#animation-retarget"><code>animation.retarget</code></a>, <a href="#animation-plant"><code>animation.plant</code></a>, <a href="#animation-trace"><code>animation.trace</code></a>, <a href="#animation-moments"><code>animation.moments</code></a></td></tr>
     <tr><td><a href="#assets-and-posing">Assets and posing</a></td><td><a href="#asset-place"><code>asset.place</code></a>, <a href="#pose-start"><code>pose.start</code></a>, <a href="#pose-pick"><code>pose.pick</code></a>, <a href="#pose-key"><code>pose.key</code></a>, <a href="#pose-clip"><code>pose.clip</code></a>, <a href="#pose-between"><code>pose.between</code></a>, <a href="#pose-move"><code>pose.move</code></a>, <a href="#pose-open"><code>pose.open</code></a>, <a href="#pose-save"><code>pose.save</code></a>, <a href="#pose-bake"><code>pose.bake</code></a>, <a href="#pose-body"><code>pose.body</code></a>, <a href="#pose-timing"><code>pose.timing</code></a>, <a href="#rig"><code>rig</code></a></td></tr>
     <tr><td><a href="#modeling">Modeling</a></td><td><a href="#edit"><code>edit</code></a>, <a href="#object"><code>object</code></a>, <a href="#mesh"><code>mesh</code></a>, <a href="#mesh-select"><code>mesh.select</code></a>, <a href="#mesh-op"><code>mesh.op</code></a>, <a href="#mesh-data"><code>mesh.data</code></a>, <a href="#mesh-write"><code>mesh.write</code></a>, <a href="#mesh-import"><code>mesh.import</code></a>, <a href="#mesh-remesh"><code>mesh.remesh</code></a>, <a href="#mesh-shade"><code>mesh.shade</code></a>, <a href="#mesh-apply"><code>mesh.apply</code></a></td></tr>
     <tr><td><a href="#sculpting">Sculpting</a></td><td><a href="#sculpt-load"><code>sculpt.load</code></a>, <a href="#sculpt-stroke"><code>sculpt.stroke</code></a>, <a href="#sculpt-save"><code>sculpt.save</code></a>, <a href="#sculpt-fill"><code>sculpt.fill</code></a>, <a href="#sculpt-smooth"><code>sculpt.smooth</code></a></td></tr>
@@ -1980,7 +1980,7 @@
 <table class="tbl">
   <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
   <tbody>
-    <tr><td><code>editor</code></td><td>string</td><td>Required. <code>ruler</code>, <code>dopeSheet</code>, <code>splines</code>, <code>console</code> or <code>script</code>. Case doesn't matter.</td></tr>
+    <tr><td><code>editor</code></td><td>string</td><td>Required. <code>ruler</code>, <code>dopeSheet</code>, <code>splines</code>, <code>sequence</code>, <code>console</code> or <code>script</code>. Case doesn't matter.</td></tr>
   </tbody>
 </table>
 </div>
@@ -2246,6 +2246,201 @@
 </div>
 </div>
 
+<div class="op" id="sequence-timelines">
+<h3><a href="#sequence-timelines">sequence.timelines</a></h3>
+<p>Lists the timelines of the scene.</p>
+<p class="returns"><b>Returns</b> their paths.</p>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-122">copy</button>
+  <pre id="code-122">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"sequence.timelines"</span>, <span class="c-arg">"args"</span>: {}}</pre>
+</div>
+</div>
+
+<div class="op" id="sequence-make">
+<h3><a href="#sequence-make">sequence.make</a></h3>
+<p>Adds a timeline and shows it.</p>
+<p class="returns"><b>Returns</b> its path.</p>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-123">copy</button>
+  <pre id="code-123">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"sequence.make"</span>, <span class="c-arg">"args"</span>: {}}</pre>
+</div>
+</div>
+
+<div class="op" id="sequence-tracks">
+<h3><a href="#sequence-tracks">sequence.tracks</a></h3>
+<p>Lists the tracks of a timeline.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>timeline</code></td><td>string</td><td>Required. The timeline.</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="returns"><b>Returns</b> every track, as <code>sequence.track</code> gives it.</p>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-124">copy</button>
+  <pre id="code-124">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"sequence.tracks"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"timeline"</span>: <span class="c-str">"/Timeline"</span>}}</pre>
+</div>
+</div>
+
+<div class="op" id="sequence-track">
+<h3><a href="#sequence-track">sequence.track</a></h3>
+<p>The track that moves a character or an object.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>path</code></td><td>string</td><td>Required. What it moves.</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="returns"><b>Returns</b> its <code>path</code>, <code>target</code>, <code>gap</code> and <code>strips</code>, or null. Each strip has the values that <code>sequence.set</code> takes, with its <code>name</code>, <code>clip</code> and <code>speed</code>.</p>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-125">copy</button>
+  <pre id="code-125">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"sequence.track"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/Hero"</span>}}</pre>
+</div>
+</div>
+
+<div class="op" id="sequence-clips">
+<h3><a href="#sequence-clips">sequence.clips</a></h3>
+<p>The clips that a character or an object can play on its track.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>path</code></td><td>string</td><td>Required. The character or the object.</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="returns"><b>Returns</b> the <code>name</code>, <code>path</code>, <code>start</code> and <code>end</code> of each.</p>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-126">copy</button>
+  <pre id="code-126">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"sequence.clips"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/Hero"</span>}}</pre>
+</div>
+</div>
+
+<div class="op" id="sequence-add">
+<h3><a href="#sequence-add">sequence.add</a></h3>
+<p>Adds a strip. The first one makes the track, and a timeline when there is none.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>path</code></td><td>string</td><td>Required. What to move.</td></tr>
+    <tr><td><code>clip</code></td><td>string</td><td>The clip's name or path. Without it, an object's own keys move into a clip.</td></tr>
+    <tr><td><code>at</code></td><td>number</td><td>The frame to start on. The playhead when left out.</td></tr>
+    <tr><td><code>layer</code></td><td>integer</td><td>The layer, from 0. A strip with no room on it goes to the next one up.</td></tr>
+    <tr><td><code>timeline</code></td><td>string</td><td>The timeline to put a new track on. The first one when left out.</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="returns"><b>Returns</b> the paths and names as <code>track</code> and <code>strip</code>.</p>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-127">copy</button>
+  <pre id="code-127">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"sequence.add"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/Hero"</span>, <span class="c-arg">"clip"</span>: <span class="c-str">"walk"</span>, <span class="c-arg">"at"</span>: <span class="c-num">1</span>}}</pre>
+</div>
+</div>
+
+<div class="op" id="sequence-set">
+<h3><a href="#sequence-set">sequence.set</a></h3>
+<p>Changes a strip.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>track</code></td><td>string</td><td>Required. The path of the track.</td></tr>
+    <tr><td><code>strip</code></td><td>string</td><td>Required. The strip's name.</td></tr>
+    <tr><td><code>start</code></td><td>number</td><td>Moves it.</td></tr>
+    <tr><td><code>end</code></td><td>number</td><td>Stretches it.</td></tr>
+    <tr><td><code>trimStart, trimEnd</code></td><td>number</td><td>Trims it and keeps its speed.</td></tr>
+    <tr><td><code>clipStart, clipEnd</code></td><td>number</td><td>The part of the clip to play.</td></tr>
+    <tr><td><code>loops, loopOffset</code></td><td>number</td><td>How many times it plays, and how far in it starts.</td></tr>
+    <tr><td><code>warp</code></td><td>[[number]]</td><td>Its retime, as pairs that both go from 0 to 1. An empty list plays evenly.</td></tr>
+    <tr><td><code>smooth</code></td><td>boolean</td><td>Whether the retime runs smoothly through its pairs.</td></tr>
+    <tr><td><code>fadeIn, fadeOut</code></td><td>number</td><td>Fades in frames.</td></tr>
+    <tr><td><code>weight</code></td><td>number</td><td>How much it shows, from 0 to 1.</td></tr>
+    <tr><td><code>add</code></td><td>boolean</td><td>Whether it adds to the layers below it.</td></tr>
+    <tr><td><code>carriesMotion</code></td><td>boolean</td><td>Whether it goes on from where the strip before it ended.</td></tr>
+    <tr><td><code>layer</code></td><td>integer</td><td>The layer it is on.</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="returns"><b>Returns</b> the track, as <code>sequence.track</code> gives it.</p>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-128">copy</button>
+  <pre id="code-128">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"sequence.set"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"track"</span>: <span class="c-str">"/Timeline/Door"</span>, <span class="c-arg">"strip"</span>: <span class="c-str">"DoorClip"</span>, <span class="c-arg">"end"</span>: <span class="c-num">48</span>}}</pre>
+</div>
+</div>
+
+<div class="op" id="sequence-split">
+<h3><a href="#sequence-split">sequence.split</a></h3>
+<p>Cuts a strip in two.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>track</code></td><td>string</td><td>Required. The path of the track.</td></tr>
+    <tr><td><code>strip</code></td><td>string</td><td>Required. The strip's name.</td></tr>
+    <tr><td><code>at</code></td><td>number</td><td>Required. The frame to cut at.</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="returns"><b>Returns</b> the track, as <code>sequence.track</code> gives it.</p>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-129">copy</button>
+  <pre id="code-129">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"sequence.split"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"track"</span>: <span class="c-str">"/Timeline/Door"</span>, <span class="c-arg">"strip"</span>: <span class="c-str">"DoorClip"</span>, <span class="c-arg">"at"</span>: <span class="c-num">24</span>}}</pre>
+</div>
+</div>
+
+<div class="op" id="sequence-gap">
+<h3><a href="#sequence-gap">sequence.gap</a></h3>
+<p>Sets what shows between the strips of a track.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>track</code></td><td>string</td><td>Required. The path of the track.</td></tr>
+    <tr><td><code>gap</code></td><td>string</td><td>Required. <code>hold</code> or <code>rest</code>.</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="returns"><b>Returns</b> the track, as <code>sequence.track</code> gives it.</p>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-130">copy</button>
+  <pre id="code-130">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"sequence.gap"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"track"</span>: <span class="c-str">"/Timeline/Door"</span>, <span class="c-arg">"gap"</span>: <span class="c-str">"rest"</span>}}</pre>
+</div>
+</div>
+
+<div class="op" id="sequence-remove">
+<h3><a href="#sequence-remove">sequence.remove</a></h3>
+<p>Deletes a strip, or the whole track.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>track</code></td><td>string</td><td>Required. The path of the track.</td></tr>
+    <tr><td><code>strip</code></td><td>string</td><td>The strip's name. Without it the track goes.</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="returns"><b>Returns</b> the track, or <code>true</code> when it is gone.</p>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-131">copy</button>
+  <pre id="code-131">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"sequence.remove"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"track"</span>: <span class="c-str">"/Timeline/Door"</span>, <span class="c-arg">"strip"</span>: <span class="c-str">"DoorClip"</span>}}</pre>
+</div>
+</div>
+
 <div class="op" id="animation-moments">
 <h3><a href="#animation-moments">animation.moments</a></h3>
 <p>Names stretches of a clip, such as the part of a swing that can hit.</p>
@@ -2262,8 +2457,8 @@
 <p class="returns"><b>Returns</b> <code>true</code>.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-122">copy</button>
-  <pre id="code-122">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"animation.moments"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/Hero"</span>, <span class="c-arg">"clip"</span>: <span class="c-str">"swing"</span>, <span class="c-arg">"moments"</span>: {<span class="c-arg">"hit"</span>: [<span class="c-num">0.4</span>, <span class="c-num">0.55</span>]}}}</pre>
+  <button class="copy" data-copy="#code-132">copy</button>
+  <pre id="code-132">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"animation.moments"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/Hero"</span>, <span class="c-arg">"clip"</span>: <span class="c-str">"swing"</span>, <span class="c-arg">"moments"</span>: {<span class="c-arg">"hit"</span>: [<span class="c-num">0.4</span>, <span class="c-num">0.55</span>]}}}</pre>
 </div>
 </div>
 
@@ -2286,13 +2481,13 @@
 <div class="pair">
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-123">copy</button>
-  <pre id="code-123">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"asset.place"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"name"</span>: <span class="c-str">"AshenWayfarer"</span>}}</pre>
+  <button class="copy" data-copy="#code-133">copy</button>
+  <pre id="code-133">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"asset.place"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"name"</span>: <span class="c-str">"AshenWayfarer"</span>}}</pre>
 </div>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
-  <button class="copy" data-copy="#code-124">copy</button>
-  <pre id="code-124">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-str">"/AshenWayfarer"</span>}</pre>
+  <button class="copy" data-copy="#code-134">copy</button>
+  <pre id="code-134">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-str">"/AshenWayfarer"</span>}</pre>
 </div>
 </div>
 </div>
@@ -2312,13 +2507,13 @@
 <div class="pair">
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-125">copy</button>
-  <pre id="code-125">{<span class="c-arg">"id"</span>: <span class="c-num">2</span>, <span class="c-arg">"op"</span>: <span class="c-str">"pose.start"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/AshenWayfarer"</span>}}</pre>
+  <button class="copy" data-copy="#code-135">copy</button>
+  <pre id="code-135">{<span class="c-arg">"id"</span>: <span class="c-num">2</span>, <span class="c-arg">"op"</span>: <span class="c-str">"pose.start"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/AshenWayfarer"</span>}}</pre>
 </div>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
-  <button class="copy" data-copy="#code-126">copy</button>
-  <pre id="code-126">{
+  <button class="copy" data-copy="#code-136">copy</button>
+  <pre id="code-136">{
   <span class="c-arg">"id"</span>: <span class="c-num">2</span>,
   <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>,
   <span class="c-arg">"result"</span>: {
@@ -2345,8 +2540,8 @@
 <div class="pair">
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-127">copy</button>
-  <pre id="code-127">{
+  <button class="copy" data-copy="#code-137">copy</button>
+  <pre id="code-137">{
   <span class="c-arg">"id"</span>: <span class="c-num">3</span>,
   <span class="c-arg">"op"</span>: <span class="c-str">"pose.pick"</span>,
   <span class="c-arg">"args"</span>: {
@@ -2356,8 +2551,8 @@
 </div>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
-  <button class="copy" data-copy="#code-128">copy</button>
-  <pre id="code-128">{<span class="c-arg">"id"</span>: <span class="c-num">3</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-num">2</span>}</pre>
+  <button class="copy" data-copy="#code-138">copy</button>
+  <pre id="code-138">{<span class="c-arg">"id"</span>: <span class="c-num">3</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-num">2</span>}</pre>
 </div>
 </div>
 </div>
@@ -2378,8 +2573,8 @@
 <div class="pair">
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-129">copy</button>
-  <pre id="code-129">{
+  <button class="copy" data-copy="#code-139">copy</button>
+  <pre id="code-139">{
   <span class="c-arg">"id"</span>: <span class="c-num">4</span>,
   <span class="c-arg">"op"</span>: <span class="c-str">"pose.key"</span>,
   <span class="c-arg">"args"</span>: {
@@ -2397,8 +2592,8 @@
 </div>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
-  <button class="copy" data-copy="#code-130">copy</button>
-  <pre id="code-130">{<span class="c-arg">"id"</span>: <span class="c-num">4</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-num">2</span>}</pre>
+  <button class="copy" data-copy="#code-140">copy</button>
+  <pre id="code-140">{<span class="c-arg">"id"</span>: <span class="c-num">4</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-num">2</span>}</pre>
 </div>
 </div>
 </div>
@@ -2421,8 +2616,8 @@
 <div class="pair">
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-131">copy</button>
-  <pre id="code-131">{
+  <button class="copy" data-copy="#code-141">copy</button>
+  <pre id="code-141">{
   <span class="c-arg">"id"</span>: <span class="c-num">5</span>,
   <span class="c-arg">"op"</span>: <span class="c-str">"pose.clip"</span>,
   <span class="c-arg">"args"</span>: {
@@ -2434,8 +2629,8 @@
 </div>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
-  <button class="copy" data-copy="#code-132">copy</button>
-  <pre id="code-132">{<span class="c-arg">"id"</span>: <span class="c-num">5</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: {<span class="c-arg">"start"</span>: <span class="c-num">0</span>, <span class="c-arg">"end"</span>: <span class="c-num">52</span>}}</pre>
+  <button class="copy" data-copy="#code-142">copy</button>
+  <pre id="code-142">{<span class="c-arg">"id"</span>: <span class="c-num">5</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: {<span class="c-arg">"start"</span>: <span class="c-num">0</span>, <span class="c-arg">"end"</span>: <span class="c-num">52</span>}}</pre>
 </div>
 </div>
 </div>
@@ -2457,8 +2652,8 @@
 <div class="pair">
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-133">copy</button>
-  <pre id="code-133">{
+  <button class="copy" data-copy="#code-143">copy</button>
+  <pre id="code-143">{
   <span class="c-arg">"id"</span>: <span class="c-num">6</span>,
   <span class="c-arg">"op"</span>: <span class="c-str">"pose.between"</span>,
   <span class="c-arg">"args"</span>: {
@@ -2469,8 +2664,8 @@
 </div>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
-  <button class="copy" data-copy="#code-134">copy</button>
-  <pre id="code-134">{<span class="c-arg">"id"</span>: <span class="c-num">6</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-num">4</span>}</pre>
+  <button class="copy" data-copy="#code-144">copy</button>
+  <pre id="code-144">{<span class="c-arg">"id"</span>: <span class="c-num">6</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-num">4</span>}</pre>
 </div>
 </div>
 </div>
@@ -2491,13 +2686,13 @@
 <div class="pair">
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-135">copy</button>
-  <pre id="code-135">{<span class="c-arg">"id"</span>: <span class="c-num">7</span>, <span class="c-arg">"op"</span>: <span class="c-str">"pose.move"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"from"</span>: <span class="c-num">16</span>, <span class="c-arg">"to"</span>: <span class="c-num">12</span>}}</pre>
+  <button class="copy" data-copy="#code-145">copy</button>
+  <pre id="code-145">{<span class="c-arg">"id"</span>: <span class="c-num">7</span>, <span class="c-arg">"op"</span>: <span class="c-str">"pose.move"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"from"</span>: <span class="c-num">16</span>, <span class="c-arg">"to"</span>: <span class="c-num">12</span>}}</pre>
 </div>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
-  <button class="copy" data-copy="#code-136">copy</button>
-  <pre id="code-136">{<span class="c-arg">"id"</span>: <span class="c-num">7</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-num">27</span>}</pre>
+  <button class="copy" data-copy="#code-146">copy</button>
+  <pre id="code-146">{<span class="c-arg">"id"</span>: <span class="c-num">7</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-num">27</span>}</pre>
 </div>
 </div>
 </div>
@@ -2517,8 +2712,8 @@
 <p class="returns"><b>Returns</b> <code>start</code>, <code>end</code> and <code>ease</code>.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-137">copy</button>
-  <pre id="code-137">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"pose.open"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"clip"</span>: <span class="c-str">"walk"</span>, <span class="c-arg">"ease"</span>: <span class="c-num">6</span>}}</pre>
+  <button class="copy" data-copy="#code-147">copy</button>
+  <pre id="code-147">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"pose.open"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"clip"</span>: <span class="c-str">"walk"</span>, <span class="c-arg">"ease"</span>: <span class="c-num">6</span>}}</pre>
 </div>
 </div>
 
@@ -2544,8 +2739,8 @@
 <p class="returns"><b>Returns</b> The path of the clip.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-138">copy</button>
-  <pre id="code-138">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"pose.bake"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"name"</span>: <span class="c-str">"wave"</span>, <span class="c-arg">"start"</span>: <span class="c-num">1</span>, <span class="c-arg">"end"</span>: <span class="c-num">48</span>}}</pre>
+  <button class="copy" data-copy="#code-148">copy</button>
+  <pre id="code-148">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"pose.bake"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"name"</span>: <span class="c-str">"wave"</span>, <span class="c-arg">"start"</span>: <span class="c-num">1</span>, <span class="c-arg">"end"</span>: <span class="c-num">48</span>}}</pre>
 </div>
 </div>
 
@@ -2565,8 +2760,8 @@
 <p class="returns"><b>Returns</b> <code>before</code> and <code>after</code>, where every joint stood.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-139">copy</button>
-  <pre id="code-139">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"pose.body"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"by"</span>: {<span class="c-arg">"HandR"</span>: [<span class="c-num">0.1</span>, <span class="c-num">0.2</span>, <span class="c-num">0</span>]}}}</pre>
+  <button class="copy" data-copy="#code-149">copy</button>
+  <pre id="code-149">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"pose.body"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"by"</span>: {<span class="c-arg">"HandR"</span>: [<span class="c-num">0.1</span>, <span class="c-num">0.2</span>, <span class="c-num">0</span>]}}}</pre>
 </div>
 </div>
 
@@ -2585,8 +2780,8 @@
 <p class="returns"><b>Returns</b> What the status bar says.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-140">copy</button>
-  <pre id="code-140">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"pose.timing"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"do"</span>: <span class="c-str">"smooth"</span>}}</pre>
+  <button class="copy" data-copy="#code-150">copy</button>
+  <pre id="code-150">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"pose.timing"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"do"</span>: <span class="c-str">"smooth"</span>}}</pre>
 </div>
 </div>
 
@@ -2612,8 +2807,8 @@
 <p class="returns"><b>Returns</b> <code>joints</code>, <code>places</code>, <code>meshes</code> with how much weight each joint holds, and <code>work</code>.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-141">copy</button>
-  <pre id="code-141">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"rig"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"do"</span>: <span class="c-str">"add"</span>, <span class="c-arg">"joint"</span>: <span class="c-str">"Spine"</span>, <span class="c-arg">"at"</span>: [<span class="c-num">0</span>, <span class="c-num">1.4</span>, <span class="c-num">0.1</span>]}}</pre>
+  <button class="copy" data-copy="#code-151">copy</button>
+  <pre id="code-151">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"rig"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"do"</span>: <span class="c-str">"add"</span>, <span class="c-arg">"joint"</span>: <span class="c-str">"Spine"</span>, <span class="c-arg">"at"</span>: [<span class="c-num">0</span>, <span class="c-num">1.4</span>, <span class="c-num">0.1</span>]}}</pre>
 </div>
 </div>
 
@@ -2636,13 +2831,13 @@
 <div class="pair">
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-142">copy</button>
-  <pre id="code-142">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"edit"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/Box"</span>}}</pre>
+  <button class="copy" data-copy="#code-152">copy</button>
+  <pre id="code-152">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"edit"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/Box"</span>}}</pre>
 </div>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
-  <button class="copy" data-copy="#code-143">copy</button>
-  <pre id="code-143">{
+  <button class="copy" data-copy="#code-153">copy</button>
+  <pre id="code-153">{
   <span class="c-arg">"id"</span>: <span class="c-num">1</span>,
   <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>,
   <span class="c-arg">"result"</span>: {
@@ -2680,13 +2875,13 @@
 <div class="pair">
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-144">copy</button>
-  <pre id="code-144">{<span class="c-arg">"id"</span>: <span class="c-num">2</span>, <span class="c-arg">"op"</span>: <span class="c-str">"object"</span>}</pre>
+  <button class="copy" data-copy="#code-154">copy</button>
+  <pre id="code-154">{<span class="c-arg">"id"</span>: <span class="c-num">2</span>, <span class="c-arg">"op"</span>: <span class="c-str">"object"</span>}</pre>
 </div>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
-  <button class="copy" data-copy="#code-145">copy</button>
-  <pre id="code-145">{<span class="c-arg">"id"</span>: <span class="c-num">2</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-kw">true</span>}</pre>
+  <button class="copy" data-copy="#code-155">copy</button>
+  <pre id="code-155">{<span class="c-arg">"id"</span>: <span class="c-num">2</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-kw">true</span>}</pre>
 </div>
 </div>
 </div>
@@ -2699,13 +2894,13 @@
 <div class="pair">
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-146">copy</button>
-  <pre id="code-146">{<span class="c-arg">"id"</span>: <span class="c-num">3</span>, <span class="c-arg">"op"</span>: <span class="c-str">"mesh"</span>}</pre>
+  <button class="copy" data-copy="#code-156">copy</button>
+  <pre id="code-156">{<span class="c-arg">"id"</span>: <span class="c-num">3</span>, <span class="c-arg">"op"</span>: <span class="c-str">"mesh"</span>}</pre>
 </div>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
-  <button class="copy" data-copy="#code-147">copy</button>
-  <pre id="code-147">{
+  <button class="copy" data-copy="#code-157">copy</button>
+  <pre id="code-157">{
   <span class="c-arg">"id"</span>: <span class="c-num">3</span>,
   <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>,
   <span class="c-arg">"result"</span>: {
@@ -2754,13 +2949,13 @@
 <div class="pair">
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-148">copy</button>
-  <pre id="code-148">{<span class="c-arg">"id"</span>: <span class="c-num">4</span>, <span class="c-arg">"op"</span>: <span class="c-str">"mesh.select"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"faces"</span>: [<span class="c-num">5</span>]}}</pre>
+  <button class="copy" data-copy="#code-158">copy</button>
+  <pre id="code-158">{<span class="c-arg">"id"</span>: <span class="c-num">4</span>, <span class="c-arg">"op"</span>: <span class="c-str">"mesh.select"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"faces"</span>: [<span class="c-num">5</span>]}}</pre>
 </div>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
-  <button class="copy" data-copy="#code-149">copy</button>
-  <pre id="code-149">{
+  <button class="copy" data-copy="#code-159">copy</button>
+  <pre id="code-159">{
   <span class="c-arg">"id"</span>: <span class="c-num">4</span>,
   <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>,
   <span class="c-arg">"result"</span>: {
@@ -2834,13 +3029,13 @@
 <div class="pair">
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-150">copy</button>
-  <pre id="code-150">{<span class="c-arg">"id"</span>: <span class="c-num">5</span>, <span class="c-arg">"op"</span>: <span class="c-str">"mesh.op"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"op"</span>: <span class="c-str">"extrude"</span>, <span class="c-arg">"distance"</span>: <span class="c-num">0.2</span>}}</pre>
+  <button class="copy" data-copy="#code-160">copy</button>
+  <pre id="code-160">{<span class="c-arg">"id"</span>: <span class="c-num">5</span>, <span class="c-arg">"op"</span>: <span class="c-str">"mesh.op"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"op"</span>: <span class="c-str">"extrude"</span>, <span class="c-arg">"distance"</span>: <span class="c-num">0.2</span>}}</pre>
 </div>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
-  <button class="copy" data-copy="#code-151">copy</button>
-  <pre id="code-151">{
+  <button class="copy" data-copy="#code-161">copy</button>
+  <pre id="code-161">{
   <span class="c-arg">"id"</span>: <span class="c-num">5</span>,
   <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>,
   <span class="c-arg">"result"</span>: {
@@ -2886,13 +3081,13 @@
 <div class="pair">
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-152">copy</button>
-  <pre id="code-152">{<span class="c-arg">"id"</span>: <span class="c-num">6</span>, <span class="c-arg">"op"</span>: <span class="c-str">"mesh.data"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/Pyramid"</span>}}</pre>
+  <button class="copy" data-copy="#code-162">copy</button>
+  <pre id="code-162">{<span class="c-arg">"id"</span>: <span class="c-num">6</span>, <span class="c-arg">"op"</span>: <span class="c-str">"mesh.data"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/Pyramid"</span>}}</pre>
 </div>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
-  <button class="copy" data-copy="#code-153">copy</button>
-  <pre id="code-153">{
+  <button class="copy" data-copy="#code-163">copy</button>
+  <pre id="code-163">{
   <span class="c-arg">"id"</span>: <span class="c-num">6</span>,
   <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>,
   <span class="c-arg">"result"</span>: {
@@ -2925,8 +3120,8 @@
 <div class="pair">
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-154">copy</button>
-  <pre id="code-154">{
+  <button class="copy" data-copy="#code-164">copy</button>
+  <pre id="code-164">{
   <span class="c-arg">"id"</span>: <span class="c-num">7</span>,
   <span class="c-arg">"op"</span>: <span class="c-str">"mesh.write"</span>,
   <span class="c-arg">"args"</span>: {
@@ -2939,8 +3134,8 @@
 </div>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
-  <button class="copy" data-copy="#code-155">copy</button>
-  <pre id="code-155">{<span class="c-arg">"id"</span>: <span class="c-num">7</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-str">"/Tri"</span>}</pre>
+  <button class="copy" data-copy="#code-165">copy</button>
+  <pre id="code-165">{<span class="c-arg">"id"</span>: <span class="c-num">7</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-str">"/Tri"</span>}</pre>
 </div>
 </div>
 </div>
@@ -2965,8 +3160,8 @@
 <div class="pair">
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-156">copy</button>
-  <pre id="code-156">{
+  <button class="copy" data-copy="#code-166">copy</button>
+  <pre id="code-166">{
   <span class="c-arg">"id"</span>: <span class="c-num">8</span>,
   <span class="c-arg">"op"</span>: <span class="c-str">"mesh.import"</span>,
   <span class="c-arg">"args"</span>: {
@@ -2979,8 +3174,8 @@
 </div>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
-  <button class="copy" data-copy="#code-157">copy</button>
-  <pre id="code-157">{<span class="c-arg">"id"</span>: <span class="c-num">8</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/Statue"</span>, <span class="c-arg">"type"</span>: <span class="c-str">"Mesh"</span>}}</pre>
+  <button class="copy" data-copy="#code-167">copy</button>
+  <pre id="code-167">{<span class="c-arg">"id"</span>: <span class="c-num">8</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/Statue"</span>, <span class="c-arg">"type"</span>: <span class="c-str">"Mesh"</span>}}</pre>
 </div>
 </div>
 </div>
@@ -3010,8 +3205,8 @@
 <div class="pair">
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-158">copy</button>
-  <pre id="code-158">{
+  <button class="copy" data-copy="#code-168">copy</button>
+  <pre id="code-168">{
   <span class="c-arg">"id"</span>: <span class="c-num">9</span>,
   <span class="c-arg">"op"</span>: <span class="c-str">"mesh.remesh"</span>,
   <span class="c-arg">"args"</span>: {
@@ -3023,8 +3218,8 @@
 </div>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
-  <button class="copy" data-copy="#code-159">copy</button>
-  <pre id="code-159">{
+  <button class="copy" data-copy="#code-169">copy</button>
+  <pre id="code-169">{
   <span class="c-arg">"id"</span>: <span class="c-num">9</span>,
   <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>,
   <span class="c-arg">"result"</span>: [
@@ -3059,8 +3254,8 @@
 <p class="returns"><b>Returns</b> The path.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-160">copy</button>
-  <pre id="code-160">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"mesh.shade"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/World/Vase"</span>, <span class="c-arg">"smooth"</span>: <span class="c-kw">true</span>}}</pre>
+  <button class="copy" data-copy="#code-170">copy</button>
+  <pre id="code-170">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"mesh.shade"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/World/Vase"</span>, <span class="c-arg">"smooth"</span>: <span class="c-kw">true</span>}}</pre>
 </div>
 </div>
 
@@ -3078,8 +3273,8 @@
 <p class="returns"><b>Returns</b> The names of the modifiers.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-161">copy</button>
-  <pre id="code-161">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"mesh.apply"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/World/Vase"</span>}}</pre>
+  <button class="copy" data-copy="#code-171">copy</button>
+  <pre id="code-171">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"mesh.apply"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/World/Vase"</span>}}</pre>
 </div>
 </div>
 
@@ -3103,8 +3298,8 @@
 <div class="pair">
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-162">copy</button>
-  <pre id="code-162">{
+  <button class="copy" data-copy="#code-172">copy</button>
+  <pre id="code-172">{
   <span class="c-arg">"id"</span>: <span class="c-num">1</span>,
   <span class="c-arg">"op"</span>: <span class="c-str">"sculpt.load"</span>,
   <span class="c-arg">"args"</span>: {
@@ -3115,8 +3310,8 @@
 </div>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
-  <button class="copy" data-copy="#code-163">copy</button>
-  <pre id="code-163">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-str">"/Head"</span>}</pre>
+  <button class="copy" data-copy="#code-173">copy</button>
+  <pre id="code-173">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-str">"/Head"</span>}</pre>
 </div>
 </div>
 </div>
@@ -3144,8 +3339,8 @@
 <div class="pair">
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-164">copy</button>
-  <pre id="code-164">{
+  <button class="copy" data-copy="#code-174">copy</button>
+  <pre id="code-174">{
   <span class="c-arg">"id"</span>: <span class="c-num">2</span>,
   <span class="c-arg">"op"</span>: <span class="c-str">"sculpt.stroke"</span>,
   <span class="c-arg">"args"</span>: {
@@ -3159,8 +3354,8 @@
 </div>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
-  <button class="copy" data-copy="#code-165">copy</button>
-  <pre id="code-165">{<span class="c-arg">"id"</span>: <span class="c-num">2</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-num">3</span>}</pre>
+  <button class="copy" data-copy="#code-175">copy</button>
+  <pre id="code-175">{<span class="c-arg">"id"</span>: <span class="c-num">2</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-num">3</span>}</pre>
 </div>
 </div>
 </div>
@@ -3172,13 +3367,13 @@
 <div class="pair">
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-166">copy</button>
-  <pre id="code-166">{<span class="c-arg">"id"</span>: <span class="c-num">3</span>, <span class="c-arg">"op"</span>: <span class="c-str">"sculpt.save"</span>}</pre>
+  <button class="copy" data-copy="#code-176">copy</button>
+  <pre id="code-176">{<span class="c-arg">"id"</span>: <span class="c-num">3</span>, <span class="c-arg">"op"</span>: <span class="c-str">"sculpt.save"</span>}</pre>
 </div>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
-  <button class="copy" data-copy="#code-167">copy</button>
-  <pre id="code-167">{<span class="c-arg">"id"</span>: <span class="c-num">3</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-str">"/Head"</span>}</pre>
+  <button class="copy" data-copy="#code-177">copy</button>
+  <pre id="code-177">{<span class="c-arg">"id"</span>: <span class="c-num">3</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-str">"/Head"</span>}</pre>
 </div>
 </div>
 </div>
@@ -3200,8 +3395,8 @@
 <p class="returns"><b>Returns</b> <code>true</code>.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-168">copy</button>
-  <pre id="code-168">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"sculpt.fill"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"where"</span>: <span class="c-str">"hollows"</span>, <span class="c-arg">"color"</span>: [<span class="c-num">0.1</span>, <span class="c-num">0.05</span>, <span class="c-num">0.02</span>]}}</pre>
+  <button class="copy" data-copy="#code-178">copy</button>
+  <pre id="code-178">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"sculpt.fill"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"where"</span>: <span class="c-str">"hollows"</span>, <span class="c-arg">"color"</span>: [<span class="c-num">0.1</span>, <span class="c-num">0.05</span>, <span class="c-num">0.02</span>]}}</pre>
 </div>
 </div>
 
@@ -3219,8 +3414,8 @@
 <p class="returns"><b>Returns</b> <code>true</code>.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-169">copy</button>
-  <pre id="code-169">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"sculpt.smooth"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"times"</span>: <span class="c-num">3</span>}}</pre>
+  <button class="copy" data-copy="#code-179">copy</button>
+  <pre id="code-179">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"sculpt.smooth"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"times"</span>: <span class="c-num">3</span>}}</pre>
 </div>
 </div>
 
@@ -3244,8 +3439,8 @@
 <p class="returns"><b>Returns</b> The new mesh's path.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-170">copy</button>
-  <pre id="code-170">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"cloth.make"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"shape"</span>: <span class="c-str">"cape"</span>, <span class="c-arg">"around"</span>: [<span class="c-str">"/Hero"</span>]}}</pre>
+  <button class="copy" data-copy="#code-180">copy</button>
+  <pre id="code-180">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"cloth.make"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"shape"</span>: <span class="c-str">"cape"</span>, <span class="c-arg">"around"</span>: [<span class="c-str">"/Hero"</span>]}}</pre>
 </div>
 </div>
 
@@ -3264,8 +3459,8 @@
 <p class="returns"><b>Returns</b> How the cloth hangs.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-171">copy</button>
-  <pre id="code-171">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"cloth.start"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/Sheet"</span>, <span class="c-arg">"colliders"</span>: [<span class="c-str">"/Table"</span>]}}</pre>
+  <button class="copy" data-copy="#code-181">copy</button>
+  <pre id="code-181">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"cloth.start"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/Sheet"</span>, <span class="c-arg">"colliders"</span>: [<span class="c-str">"/Table"</span>]}}</pre>
 </div>
 </div>
 
@@ -3284,8 +3479,8 @@
 <p class="returns"><b>Returns</b> How the cloth hangs.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-172">copy</button>
-  <pre id="code-172">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"cloth.set"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"preset"</span>: <span class="c-str">"silk"</span>}}</pre>
+  <button class="copy" data-copy="#code-182">copy</button>
+  <pre id="code-182">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"cloth.set"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"preset"</span>: <span class="c-str">"silk"</span>}}</pre>
 </div>
 </div>
 
@@ -3304,8 +3499,8 @@
 <p class="returns"><b>Returns</b> How the cloth hangs.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-173">copy</button>
-  <pre id="code-173">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"cloth.key"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"frame"</span>: <span class="c-num">48</span>, <span class="c-arg">"wind"</span>: <span class="c-num">8</span>}}</pre>
+  <button class="copy" data-copy="#code-183">copy</button>
+  <pre id="code-183">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"cloth.key"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"frame"</span>: <span class="c-num">48</span>, <span class="c-arg">"wind"</span>: <span class="c-num">8</span>}}</pre>
 </div>
 </div>
 
@@ -3324,8 +3519,8 @@
 <p class="returns"><b>Returns</b> How the cloth hangs.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-174">copy</button>
-  <pre id="code-174">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"cloth.pin"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"top"</span>: <span class="c-kw">true</span>}}</pre>
+  <button class="copy" data-copy="#code-184">copy</button>
+  <pre id="code-184">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"cloth.pin"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"top"</span>: <span class="c-kw">true</span>}}</pre>
 </div>
 </div>
 
@@ -3349,8 +3544,8 @@
 <p class="returns"><b>Returns</b> How the cloth hangs.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-175">copy</button>
-  <pre id="code-175">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"cloth.collide"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"add"</span>: [<span class="c-str">"/Chair"</span>]}}</pre>
+  <button class="copy" data-copy="#code-185">copy</button>
+  <pre id="code-185">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"cloth.collide"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"add"</span>: [<span class="c-str">"/Chair"</span>]}}</pre>
 </div>
 </div>
 
@@ -3368,8 +3563,8 @@
 <p class="returns"><b>Returns</b> How the cloth hangs.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-176">copy</button>
-  <pre id="code-176">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"cloth.follow"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/Hero"</span>}}</pre>
+  <button class="copy" data-copy="#code-186">copy</button>
+  <pre id="code-186">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"cloth.follow"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/Hero"</span>}}</pre>
 </div>
 </div>
 
@@ -3388,8 +3583,8 @@
 <p class="returns"><b>Returns</b> How the cloth hangs.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-177">copy</button>
-  <pre id="code-177">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"cloth.pull"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"at"</span>: [<span class="c-num">0</span>, <span class="c-num">1</span>, <span class="c-num">0</span>], <span class="c-arg">"by"</span>: [<span class="c-num">0.2</span>, <span class="c-num">0</span>, <span class="c-num">0</span>]}}</pre>
+  <button class="copy" data-copy="#code-187">copy</button>
+  <pre id="code-187">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"cloth.pull"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"at"</span>: [<span class="c-num">0</span>, <span class="c-num">1</span>, <span class="c-num">0</span>], <span class="c-arg">"by"</span>: [<span class="c-num">0.2</span>, <span class="c-num">0</span>, <span class="c-num">0</span>]}}</pre>
 </div>
 </div>
 
@@ -3407,8 +3602,8 @@
 <p class="returns"><b>Returns</b> How the cloth hangs.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-178">copy</button>
-  <pre id="code-178">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"cloth.run"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"seconds"</span>: <span class="c-num">2</span>}}</pre>
+  <button class="copy" data-copy="#code-188">copy</button>
+  <pre id="code-188">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"cloth.run"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"seconds"</span>: <span class="c-num">2</span>}}</pre>
 </div>
 </div>
 
@@ -3426,8 +3621,8 @@
 <p class="returns"><b>Returns</b> How the cloth hangs.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-179">copy</button>
-  <pre id="code-179">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"cloth.play"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"on"</span>: <span class="c-kw">false</span>}}</pre>
+  <button class="copy" data-copy="#code-189">copy</button>
+  <pre id="code-189">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"cloth.play"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"on"</span>: <span class="c-kw">false</span>}}</pre>
 </div>
 </div>
 
@@ -3457,8 +3652,8 @@
 <p class="returns"><b>Returns</b> The mesh's path.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-180">copy</button>
-  <pre id="code-180">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"cloth.record"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"frames"</span>: [<span class="c-num">1</span>, <span class="c-num">96</span>]}}</pre>
+  <button class="copy" data-copy="#code-190">copy</button>
+  <pre id="code-190">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"cloth.record"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"frames"</span>: [<span class="c-num">1</span>, <span class="c-num">96</span>]}}</pre>
 </div>
 </div>
 
@@ -3493,8 +3688,8 @@
 <p class="returns"><b>Returns</b> The graph's path.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-181">copy</button>
-  <pre id="code-181">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.make"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/Ground"</span>}}</pre>
+  <button class="copy" data-copy="#code-191">copy</button>
+  <pre id="code-191">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.make"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/Ground"</span>}}</pre>
 </div>
 </div>
 
@@ -3512,8 +3707,8 @@
 <p class="returns"><b>Returns</b> Their paths.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-182">copy</button>
-  <pre id="code-182">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.list"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/Ground"</span>}}</pre>
+  <button class="copy" data-copy="#code-192">copy</button>
+  <pre id="code-192">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.list"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/Ground"</span>}}</pre>
 </div>
 </div>
 
@@ -3531,8 +3726,8 @@
 <p class="returns"><b>Returns</b> A list of objects with <code>id</code>, <code>title</code>, <code>category</code> and <code>summary</code>.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-183">copy</button>
-  <pre id="code-183">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.designs"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"purpose"</span>: <span class="c-str">"game"</span>}}</pre>
+  <button class="copy" data-copy="#code-193">copy</button>
+  <pre id="code-193">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.designs"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"purpose"</span>: <span class="c-str">"game"</span>}}</pre>
 </div>
 </div>
 
@@ -3550,8 +3745,8 @@
 <p class="returns"><b>Returns</b> <code>path</code>, <code>purpose</code>, <code>nodes</code>, <code>inputs</code> and <code>outputs</code>. Each node has a <code>path</code>, <code>title</code>, <code>design</code>, <code>inputs</code> and <code>outputs</code>. A graph that ran also has <code>points</code>, <code>faces</code>, <code>copies</code> and <code>faults</code>, with what went wrong by node.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-184">copy</button>
-  <pre id="code-184">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.info"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"graph"</span>: <span class="c-str">"/Ground/Nodes"</span>}}</pre>
+  <button class="copy" data-copy="#code-194">copy</button>
+  <pre id="code-194">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.info"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"graph"</span>: <span class="c-str">"/Ground/Nodes"</span>}}</pre>
 </div>
 </div>
 
@@ -3569,8 +3764,8 @@
 <p class="returns"><b>Returns</b> <code>true</code>.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-185">copy</button>
-  <pre id="code-185">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.open"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"graph"</span>: <span class="c-str">"/Ground/Nodes"</span>}}</pre>
+  <button class="copy" data-copy="#code-195">copy</button>
+  <pre id="code-195">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.open"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"graph"</span>: <span class="c-str">"/Ground/Nodes"</span>}}</pre>
 </div>
 </div>
 
@@ -3596,8 +3791,8 @@
 <p class="returns"><b>Returns</b> The node's path.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-186">copy</button>
-  <pre id="code-186">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.add"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"graph"</span>: <span class="c-str">"/Ground/Nodes"</span>, <span class="c-arg">"kind"</span>: <span class="c-str">"Noise"</span>}}</pre>
+  <button class="copy" data-copy="#code-196">copy</button>
+  <pre id="code-196">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.add"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"graph"</span>: <span class="c-str">"/Ground/Nodes"</span>, <span class="c-arg">"kind"</span>: <span class="c-str">"Noise"</span>}}</pre>
 </div>
 </div>
 
@@ -3617,8 +3812,8 @@
 <p class="returns"><b>Returns</b> The node's path.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-187">copy</button>
-  <pre id="code-187">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.bring"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"graph"</span>: <span class="c-str">"/Ground/Nodes"</span>, <span class="c-arg">"file"</span>: <span class="c-str">"~/Nodes/Ridge.usda"</span>}}</pre>
+  <button class="copy" data-copy="#code-197">copy</button>
+  <pre id="code-197">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.bring"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"graph"</span>: <span class="c-str">"/Ground/Nodes"</span>, <span class="c-arg">"file"</span>: <span class="c-str">"~/Nodes/Ridge.usda"</span>}}</pre>
 </div>
 </div>
 
@@ -3640,8 +3835,8 @@
 <p class="returns"><b>Returns</b> <code>true</code>.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-188">copy</button>
-  <pre id="code-188">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.wire"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"graph"</span>: <span class="c-str">"/Ground/Nodes"</span>, <span class="c-arg">"from"</span>: <span class="c-str">"/Ground/Nodes/Noise"</span>, <span class="c-arg">"output"</span>: <span class="c-str">"out"</span>, <span class="c-arg">"node"</span>: <span class="c-str">"/Ground/Nodes/Displace"</span>, <span class="c-arg">"input"</span>: <span class="c-str">"height"</span>}}</pre>
+  <button class="copy" data-copy="#code-198">copy</button>
+  <pre id="code-198">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.wire"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"graph"</span>: <span class="c-str">"/Ground/Nodes"</span>, <span class="c-arg">"from"</span>: <span class="c-str">"/Ground/Nodes/Noise"</span>, <span class="c-arg">"output"</span>: <span class="c-str">"out"</span>, <span class="c-arg">"node"</span>: <span class="c-str">"/Ground/Nodes/Displace"</span>, <span class="c-arg">"input"</span>: <span class="c-str">"height"</span>}}</pre>
 </div>
 </div>
 
@@ -3660,8 +3855,8 @@
 <p class="returns"><b>Returns</b> <code>true</code>.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-189">copy</button>
-  <pre id="code-189">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.unwire"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"graph"</span>: <span class="c-str">"/Ground/Nodes"</span>, <span class="c-arg">"node"</span>: <span class="c-str">"/Ground/Nodes/Displace"</span>, <span class="c-arg">"input"</span>: <span class="c-str">"height"</span>}}</pre>
+  <button class="copy" data-copy="#code-199">copy</button>
+  <pre id="code-199">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.unwire"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"graph"</span>: <span class="c-str">"/Ground/Nodes"</span>, <span class="c-arg">"node"</span>: <span class="c-str">"/Ground/Nodes/Displace"</span>, <span class="c-arg">"input"</span>: <span class="c-str">"height"</span>}}</pre>
 </div>
 </div>
 
@@ -3682,8 +3877,8 @@
 <p class="returns"><b>Returns</b> <code>true</code>.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-190">copy</button>
-  <pre id="code-190">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.set"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"graph"</span>: <span class="c-str">"/Ground/Nodes"</span>, <span class="c-arg">"node"</span>: <span class="c-str">"/Ground/Nodes/Noise"</span>, <span class="c-arg">"input"</span>: <span class="c-str">"scale"</span>, <span class="c-arg">"value"</span>: <span class="c-num">2</span>}}</pre>
+  <button class="copy" data-copy="#code-200">copy</button>
+  <pre id="code-200">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.set"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"graph"</span>: <span class="c-str">"/Ground/Nodes"</span>, <span class="c-arg">"node"</span>: <span class="c-str">"/Ground/Nodes/Noise"</span>, <span class="c-arg">"input"</span>: <span class="c-str">"scale"</span>, <span class="c-arg">"value"</span>: <span class="c-num">2</span>}}</pre>
 </div>
 </div>
 
@@ -3703,8 +3898,8 @@
 <p class="returns"><b>Returns</b> <code>true</code>.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-191">copy</button>
-  <pre id="code-191">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.code"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"graph"</span>: <span class="c-str">"/Ground/Nodes"</span>, <span class="c-arg">"node"</span>: <span class="c-str">"/Ground/Nodes/Swift"</span>, <span class="c-arg">"code"</span>: <span class="c-str">"position.z += 1"</span>}}</pre>
+  <button class="copy" data-copy="#code-201">copy</button>
+  <pre id="code-201">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.code"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"graph"</span>: <span class="c-str">"/Ground/Nodes"</span>, <span class="c-arg">"node"</span>: <span class="c-str">"/Ground/Nodes/Swift"</span>, <span class="c-arg">"code"</span>: <span class="c-str">"position.z += 1"</span>}}</pre>
 </div>
 </div>
 
@@ -3724,8 +3919,8 @@
 <p class="returns"><b>Returns</b> <code>true</code>.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-192">copy</button>
-  <pre id="code-192">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.remove"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"graph"</span>: <span class="c-str">"/Ground/Nodes"</span>, <span class="c-arg">"nodes"</span>: [<span class="c-str">"/Ground/Nodes/Noise"</span>], <span class="c-arg">"reconnect"</span>: <span class="c-kw">true</span>}}</pre>
+  <button class="copy" data-copy="#code-202">copy</button>
+  <pre id="code-202">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.remove"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"graph"</span>: <span class="c-str">"/Ground/Nodes"</span>, <span class="c-arg">"nodes"</span>: [<span class="c-str">"/Ground/Nodes/Noise"</span>], <span class="c-arg">"reconnect"</span>: <span class="c-kw">true</span>}}</pre>
 </div>
 </div>
 
@@ -3745,8 +3940,8 @@
 <p class="returns"><b>Returns</b> The new node's path.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-193">copy</button>
-  <pre id="code-193">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.group"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"graph"</span>: <span class="c-str">"/Ground/Nodes"</span>, <span class="c-arg">"nodes"</span>: [<span class="c-str">"/Ground/Nodes/Noise"</span>, <span class="c-str">"/Ground/Nodes/Remap"</span>], <span class="c-arg">"name"</span>: <span class="c-str">"Ridge"</span>}}</pre>
+  <button class="copy" data-copy="#code-203">copy</button>
+  <pre id="code-203">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.group"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"graph"</span>: <span class="c-str">"/Ground/Nodes"</span>, <span class="c-arg">"nodes"</span>: [<span class="c-str">"/Ground/Nodes/Noise"</span>, <span class="c-str">"/Ground/Nodes/Remap"</span>], <span class="c-arg">"name"</span>: <span class="c-str">"Ridge"</span>}}</pre>
 </div>
 </div>
 
@@ -3765,8 +3960,8 @@
 <p class="returns"><b>Returns</b> The property's name.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-194">copy</button>
-  <pre id="code-194">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.promote"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"graph"</span>: <span class="c-str">"/Ground/Nodes"</span>, <span class="c-arg">"node"</span>: <span class="c-str">"/Ground/Nodes/Noise"</span>, <span class="c-arg">"input"</span>: <span class="c-str">"scale"</span>}}</pre>
+  <button class="copy" data-copy="#code-204">copy</button>
+  <pre id="code-204">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.promote"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"graph"</span>: <span class="c-str">"/Ground/Nodes"</span>, <span class="c-arg">"node"</span>: <span class="c-str">"/Ground/Nodes/Noise"</span>, <span class="c-arg">"input"</span>: <span class="c-str">"scale"</span>}}</pre>
 </div>
 </div>
 
@@ -3786,8 +3981,8 @@
 <p class="returns"><b>Returns</b> <code>true</code>.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-195">copy</button>
-  <pre id="code-195">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.share"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"graph"</span>: <span class="c-str">"/Ground/Nodes"</span>, <span class="c-arg">"node"</span>: <span class="c-str">"/Ground/Nodes/Ridge"</span>, <span class="c-arg">"file"</span>: <span class="c-str">"~/Nodes/Ridge.usda"</span>}}</pre>
+  <button class="copy" data-copy="#code-205">copy</button>
+  <pre id="code-205">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.share"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"graph"</span>: <span class="c-str">"/Ground/Nodes"</span>, <span class="c-arg">"node"</span>: <span class="c-str">"/Ground/Nodes/Ridge"</span>, <span class="c-arg">"file"</span>: <span class="c-str">"~/Nodes/Ridge.usda"</span>}}</pre>
 </div>
 </div>
 
@@ -3805,8 +4000,8 @@
 <p class="returns"><b>Returns</b> <code>true</code>.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-196">copy</button>
-  <pre id="code-196">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.tidy"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"graph"</span>: <span class="c-str">"/Ground/Nodes"</span>}}</pre>
+  <button class="copy" data-copy="#code-206">copy</button>
+  <pre id="code-206">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"nodes.tidy"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"graph"</span>: <span class="c-str">"/Ground/Nodes"</span>}}</pre>
 </div>
 </div>
 
@@ -3821,13 +4016,13 @@
 <div class="pair">
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-197">copy</button>
-  <pre id="code-197">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"game.state"</span>}</pre>
+  <button class="copy" data-copy="#code-207">copy</button>
+  <pre id="code-207">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"game.state"</span>}</pre>
 </div>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
-  <button class="copy" data-copy="#code-198">copy</button>
-  <pre id="code-198">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-str">"stopped"</span>}</pre>
+  <button class="copy" data-copy="#code-208">copy</button>
+  <pre id="code-208">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-str">"stopped"</span>}</pre>
 </div>
 </div>
 </div>
@@ -3849,13 +4044,13 @@
 <div class="pair">
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-199">copy</button>
-  <pre id="code-199">{<span class="c-arg">"id"</span>: <span class="c-num">2</span>, <span class="c-arg">"op"</span>: <span class="c-str">"game.play"</span>}</pre>
+  <button class="copy" data-copy="#code-209">copy</button>
+  <pre id="code-209">{<span class="c-arg">"id"</span>: <span class="c-num">2</span>, <span class="c-arg">"op"</span>: <span class="c-str">"game.play"</span>}</pre>
 </div>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
-  <button class="copy" data-copy="#code-200">copy</button>
-  <pre id="code-200">{<span class="c-arg">"id"</span>: <span class="c-num">2</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-str">"playing"</span>}</pre>
+  <button class="copy" data-copy="#code-210">copy</button>
+  <pre id="code-210">{<span class="c-arg">"id"</span>: <span class="c-num">2</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-str">"playing"</span>}</pre>
 </div>
 </div>
 </div>
@@ -3867,13 +4062,13 @@
 <div class="pair">
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-201">copy</button>
-  <pre id="code-201">{<span class="c-arg">"id"</span>: <span class="c-num">3</span>, <span class="c-arg">"op"</span>: <span class="c-str">"game.pause"</span>}</pre>
+  <button class="copy" data-copy="#code-211">copy</button>
+  <pre id="code-211">{<span class="c-arg">"id"</span>: <span class="c-num">3</span>, <span class="c-arg">"op"</span>: <span class="c-str">"game.pause"</span>}</pre>
 </div>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
-  <button class="copy" data-copy="#code-202">copy</button>
-  <pre id="code-202">{<span class="c-arg">"id"</span>: <span class="c-num">3</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-str">"paused"</span>}</pre>
+  <button class="copy" data-copy="#code-212">copy</button>
+  <pre id="code-212">{<span class="c-arg">"id"</span>: <span class="c-num">3</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-str">"paused"</span>}</pre>
 </div>
 </div>
 </div>
@@ -3885,13 +4080,13 @@
 <div class="pair">
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-203">copy</button>
-  <pre id="code-203">{<span class="c-arg">"id"</span>: <span class="c-num">4</span>, <span class="c-arg">"op"</span>: <span class="c-str">"game.stop"</span>}</pre>
+  <button class="copy" data-copy="#code-213">copy</button>
+  <pre id="code-213">{<span class="c-arg">"id"</span>: <span class="c-num">4</span>, <span class="c-arg">"op"</span>: <span class="c-str">"game.stop"</span>}</pre>
 </div>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
-  <button class="copy" data-copy="#code-204">copy</button>
-  <pre id="code-204">{<span class="c-arg">"id"</span>: <span class="c-num">4</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-str">"stopped"</span>}</pre>
+  <button class="copy" data-copy="#code-214">copy</button>
+  <pre id="code-214">{<span class="c-arg">"id"</span>: <span class="c-num">4</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-str">"stopped"</span>}</pre>
 </div>
 </div>
 </div>
@@ -3911,13 +4106,13 @@
 <div class="pair">
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-205">copy</button>
-  <pre id="code-205">{<span class="c-arg">"id"</span>: <span class="c-num">5</span>, <span class="c-arg">"op"</span>: <span class="c-str">"game.fullscreen"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"on"</span>: <span class="c-kw">true</span>}}</pre>
+  <button class="copy" data-copy="#code-215">copy</button>
+  <pre id="code-215">{<span class="c-arg">"id"</span>: <span class="c-num">5</span>, <span class="c-arg">"op"</span>: <span class="c-str">"game.fullscreen"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"on"</span>: <span class="c-kw">true</span>}}</pre>
 </div>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
-  <button class="copy" data-copy="#code-206">copy</button>
-  <pre id="code-206">{<span class="c-arg">"id"</span>: <span class="c-num">5</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-kw">true</span>}</pre>
+  <button class="copy" data-copy="#code-216">copy</button>
+  <pre id="code-216">{<span class="c-arg">"id"</span>: <span class="c-num">5</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-kw">true</span>}</pre>
 </div>
 </div>
 </div>
@@ -3979,8 +4174,8 @@
 <div class="pair">
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-207">copy</button>
-  <pre id="code-207">{
+  <button class="copy" data-copy="#code-217">copy</button>
+  <pre id="code-217">{
   <span class="c-arg">"id"</span>: <span class="c-num">6</span>,
   <span class="c-arg">"op"</span>: <span class="c-str">"game.frame"</span>,
   <span class="c-arg">"args"</span>: {
@@ -3997,8 +4192,8 @@
 </div>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
-  <button class="copy" data-copy="#code-208">copy</button>
-  <pre id="code-208">{
+  <button class="copy" data-copy="#code-218">copy</button>
+  <pre id="code-218">{
   <span class="c-arg">"id"</span>: <span class="c-num">6</span>,
   <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>,
   <span class="c-arg">"result"</span>: {
@@ -4037,13 +4232,13 @@
 <div class="pair">
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-209">copy</button>
-  <pre id="code-209">{<span class="c-arg">"id"</span>: <span class="c-num">7</span>, <span class="c-arg">"op"</span>: <span class="c-str">"game.entity"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/Arena/Player"</span>}}</pre>
+  <button class="copy" data-copy="#code-219">copy</button>
+  <pre id="code-219">{<span class="c-arg">"id"</span>: <span class="c-num">7</span>, <span class="c-arg">"op"</span>: <span class="c-str">"game.entity"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/Arena/Player"</span>}}</pre>
 </div>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
-  <button class="copy" data-copy="#code-210">copy</button>
-  <pre id="code-210">{
+  <button class="copy" data-copy="#code-220">copy</button>
+  <pre id="code-220">{
   <span class="c-arg">"id"</span>: <span class="c-num">7</span>,
   <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>,
   <span class="c-arg">"result"</span>: {
@@ -4075,13 +4270,13 @@
 <div class="pair">
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-211">copy</button>
-  <pre id="code-211">{<span class="c-arg">"id"</span>: <span class="c-num">8</span>, <span class="c-arg">"op"</span>: <span class="c-str">"game.input"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"key"</span>: <span class="c-str">"W"</span>, <span class="c-arg">"pressed"</span>: <span class="c-kw">true</span>}}</pre>
+  <button class="copy" data-copy="#code-221">copy</button>
+  <pre id="code-221">{<span class="c-arg">"id"</span>: <span class="c-num">8</span>, <span class="c-arg">"op"</span>: <span class="c-str">"game.input"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"key"</span>: <span class="c-str">"W"</span>, <span class="c-arg">"pressed"</span>: <span class="c-kw">true</span>}}</pre>
 </div>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
-  <button class="copy" data-copy="#code-212">copy</button>
-  <pre id="code-212">{<span class="c-arg">"id"</span>: <span class="c-num">8</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-str">"ok"</span>}</pre>
+  <button class="copy" data-copy="#code-222">copy</button>
+  <pre id="code-222">{<span class="c-arg">"id"</span>: <span class="c-num">8</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-str">"ok"</span>}</pre>
 </div>
 </div>
 </div>
@@ -4093,13 +4288,13 @@
 <div class="pair">
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-213">copy</button>
-  <pre id="code-213">{<span class="c-arg">"id"</span>: <span class="c-num">9</span>, <span class="c-arg">"op"</span>: <span class="c-str">"game.hud"</span>}</pre>
+  <button class="copy" data-copy="#code-223">copy</button>
+  <pre id="code-223">{<span class="c-arg">"id"</span>: <span class="c-num">9</span>, <span class="c-arg">"op"</span>: <span class="c-str">"game.hud"</span>}</pre>
 </div>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
-  <button class="copy" data-copy="#code-214">copy</button>
-  <pre id="code-214">{
+  <button class="copy" data-copy="#code-224">copy</button>
+  <pre id="code-224">{
   <span class="c-arg">"id"</span>: <span class="c-num">9</span>,
   <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>,
   <span class="c-arg">"result"</span>: {
@@ -4139,8 +4334,8 @@
 <p class="returns"><b>Returns</b> The one that's picked, or an empty string.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-215">copy</button>
-  <pre id="code-215">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"game.startPoint"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"name"</span>: <span class="c-str">"Bridge"</span>}}</pre>
+  <button class="copy" data-copy="#code-225">copy</button>
+  <pre id="code-225">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"game.startPoint"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"name"</span>: <span class="c-str">"Bridge"</span>}}</pre>
 </div>
 </div>
 
@@ -4168,6 +4363,7 @@
 <li><code>window</code>: the window's left, top, width and height.</li>
 <li><code>joints</code>, while a character is posing: each bone by name, with <code>joint</code>, where its joint is, and <code>bone</code>, the middle of the bone.</li>
 <li><code>dopeSheet</code>, while it's shown: <code>zero</code>, the x of frame 0, <code>perFrame</code>, the width of one frame, and <code>rows</code>, each with its <code>title</code> and the <code>y</code> of its middle.</li>
+<li><code>sequence</code>, while the Sequence Editor is shown: <code>zero</code> and <code>perFrame</code> as above, and <code>strips</code>, with the left, top, width and height of each by its track and name, such as <code>Door/DoorClip</code>.</li>
 <li><code>splines</code>, while the spline editor is shown: <code>graph</code>, the left, top, width and height of the area the curves are drawn in, and <code>curves</code>, one for each curve in its channel list. Each curve has its <code>owner</code> (the joint for a posing channel, otherwise the prim's name), its channel <code>title</code>, whether it's <code>shown</code>, the middle of its <code>row</code> in the channel list, and its <code>knots</code>. Each knot has its <code>frame</code> and <code>value</code>, <code>at</code>, where it's drawn, and <code>pre</code> and <code>post</code>, where its two tangent handles are. A baked curve has no knots.</li>
 <li><code>sliders</code>: each named slider that can be pressed, with its left, top, width and height, then the low and high ends of its range. A slider that's scrolled even partly out of its panel isn't given until <a href="#ui-reveal"><code>ui.reveal</code></a> brings it into view.</li>
 </ul></div>
@@ -4176,13 +4372,13 @@
 <div class="pair">
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-216">copy</button>
-  <pre id="code-216">{<span class="c-arg">"id"</span>: <span class="c-num">3</span>, <span class="c-arg">"op"</span>: <span class="c-str">"ui.where"</span>}</pre>
+  <button class="copy" data-copy="#code-226">copy</button>
+  <pre id="code-226">{<span class="c-arg">"id"</span>: <span class="c-num">3</span>, <span class="c-arg">"op"</span>: <span class="c-str">"ui.where"</span>}</pre>
 </div>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
-  <button class="copy" data-copy="#code-217">copy</button>
-  <pre id="code-217">{
+  <button class="copy" data-copy="#code-227">copy</button>
+  <pre id="code-227">{
   <span class="c-arg">"id"</span>: <span class="c-num">3</span>,
   <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>,
   <span class="c-arg">"result"</span>: {
@@ -4251,13 +4447,13 @@
 <div class="pair">
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-218">copy</button>
-  <pre id="code-218">{<span class="c-arg">"id"</span>: <span class="c-num">4</span>, <span class="c-arg">"op"</span>: <span class="c-str">"ui.reveal"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"slider"</span>: <span class="c-str">"between"</span>}}</pre>
+  <button class="copy" data-copy="#code-228">copy</button>
+  <pre id="code-228">{<span class="c-arg">"id"</span>: <span class="c-num">4</span>, <span class="c-arg">"op"</span>: <span class="c-str">"ui.reveal"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"slider"</span>: <span class="c-str">"between"</span>}}</pre>
 </div>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
-  <button class="copy" data-copy="#code-219">copy</button>
-  <pre id="code-219">{<span class="c-arg">"id"</span>: <span class="c-num">4</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-kw">true</span>}</pre>
+  <button class="copy" data-copy="#code-229">copy</button>
+  <pre id="code-229">{<span class="c-arg">"id"</span>: <span class="c-num">4</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-kw">true</span>}</pre>
 </div>
 </div>
 </div>
@@ -4276,8 +4472,8 @@
 <p class="returns"><b>Returns</b> <code>true</code>.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-220">copy</button>
-  <pre id="code-220">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"ui.open"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"paths"</span>: [<span class="c-str">"/Users/you/Scenes/Kitchen.usda"</span>]}}</pre>
+  <button class="copy" data-copy="#code-230">copy</button>
+  <pre id="code-230">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"ui.open"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"paths"</span>: [<span class="c-str">"/Users/you/Scenes/Kitchen.usda"</span>]}}</pre>
 </div>
 </div>
 
@@ -4295,8 +4491,8 @@
 <p class="returns"><b>Returns</b> Whether it shows.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-221">copy</button>
-  <pre id="code-221">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"ui.splash"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"show"</span>: <span class="c-kw">true</span>}}</pre>
+  <button class="copy" data-copy="#code-231">copy</button>
+  <pre id="code-231">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"ui.splash"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"show"</span>: <span class="c-kw">true</span>}}</pre>
 </div>
 </div>
 
@@ -4320,8 +4516,8 @@
 <p class="returns"><b>Returns</b> <code>true</code>.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-222">copy</button>
-  <pre id="code-222">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"ui.tap"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"at"</span>: [<span class="c-num">420</span>, <span class="c-num">88</span>]}}</pre>
+  <button class="copy" data-copy="#code-232">copy</button>
+  <pre id="code-232">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"ui.tap"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"at"</span>: [<span class="c-num">420</span>, <span class="c-num">88</span>]}}</pre>
 </div>
 </div>
 
@@ -4342,8 +4538,8 @@
 <p class="returns"><b>Returns</b> How smoothly the window kept drawing.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-223">copy</button>
-  <pre id="code-223">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"ui.drag"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"from"</span>: [<span class="c-num">400</span>, <span class="c-num">300</span>], <span class="c-arg">"to"</span>: [<span class="c-num">600</span>, <span class="c-num">300</span>]}}</pre>
+  <button class="copy" data-copy="#code-233">copy</button>
+  <pre id="code-233">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"ui.drag"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"from"</span>: [<span class="c-num">400</span>, <span class="c-num">300</span>], <span class="c-arg">"to"</span>: [<span class="c-num">600</span>, <span class="c-num">300</span>]}}</pre>
 </div>
 </div>
 
@@ -4362,8 +4558,8 @@
 <p class="returns"><b>Returns</b> Whether the view there took it.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-224">copy</button>
-  <pre id="code-224">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"ui.drop"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"file"</span>: <span class="c-str">"/Users/you/Props/Lamp.usda"</span>, <span class="c-arg">"at"</span>: [<span class="c-num">700</span>, <span class="c-num">400</span>]}}</pre>
+  <button class="copy" data-copy="#code-234">copy</button>
+  <pre id="code-234">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"ui.drop"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"file"</span>: <span class="c-str">"/Users/you/Props/Lamp.usda"</span>, <span class="c-arg">"at"</span>: [<span class="c-num">700</span>, <span class="c-num">400</span>]}}</pre>
 </div>
 </div>
 
@@ -4386,8 +4582,8 @@
 <p class="returns"><b>Returns</b> Where the pointer is.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-225">copy</button>
-  <pre id="code-225">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"ui.hand"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"do"</span>: <span class="c-str">"move"</span>, <span class="c-arg">"to"</span>: [<span class="c-num">420</span>, <span class="c-num">300</span>]}}</pre>
+  <button class="copy" data-copy="#code-235">copy</button>
+  <pre id="code-235">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"ui.hand"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"do"</span>: <span class="c-str">"move"</span>, <span class="c-arg">"to"</span>: [<span class="c-num">420</span>, <span class="c-num">300</span>]}}</pre>
 </div>
 </div>
 
@@ -4421,8 +4617,8 @@
 <p class="returns"><b>Returns</b> The place, from the top left of the main display.</p>
 <div class="code">
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
-  <button class="copy" data-copy="#code-226">copy</button>
-  <pre id="code-226">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"ui.project"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/World/Crate"</span>}}</pre>
+  <button class="copy" data-copy="#code-236">copy</button>
+  <pre id="code-236">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"ui.project"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/World/Crate"</span>}}</pre>
 </div>
 </div>
 

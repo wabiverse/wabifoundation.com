@@ -68,6 +68,7 @@
     <a href="#the-timeline">The timeline</a>
     <a href="#characters">Characters</a>
     <a href="#posing">Posing pose to pose</a>
+    <a href="#sequences">Laying out clips on tracks</a>
     <a href="#world-keys">Keying the world</a>
     <a href="#steps">Steps in scene.animate</a>
   </div>
@@ -449,6 +450,72 @@ posing.<span class="c-fn">lean</span>(<span class="c-label">through</span>: [<sp
   <a href="/docs/rigging">Rigging</a>.
 </p>
 
+<h2 id="sequences">Laying out clips on tracks</h2>
+
+<p>
+  A <code>Track</code> lays clips out along time for one character or one object, and each use of a clip is a
+  <code>Strip</code>. The Sequence Editor shows them under the viewport, where strips are dragged along, stretched
+  by their ends and split.
+</p>
+
+<div class="code">
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> tracks.swift</div>
+<button class="copy" data-copy="#code-15">copy</button>
+<pre id="code-15" class="lang-swift"><span class="c-kw">let</span> hero <span class="c-op">=</span> <span class="c-type">Track</span>(scene[<span class="c-str">"/Hero"</span>]<span class="c-op">!</span>)
+hero.<span class="c-fn">add</span>(<span class="c-str">"walk"</span>, <span class="c-label">at</span>: <span class="c-num">1</span>).<span class="c-prop">loops</span> <span class="c-op">=</span> <span class="c-num">3</span>
+<span class="c-kw">let</span> run <span class="c-op">=</span> hero.<span class="c-fn">add</span>(<span class="c-str">"run"</span>, <span class="c-label">at</span>: <span class="c-num">70</span>)      <span class="c-cmt">// fades in from the walk where they overlap</span>
+
+run.<span class="c-prop">speed</span> <span class="c-op">=</span> <span class="c-num">1.2</span>
+run.<span class="c-prop">retime</span> <span class="c-op">=</span> .<span class="c-case">easeIn</span>                   <span class="c-cmt">// starts slowly</span>
+hero.<span class="c-fn">add</span>(<span class="c-str">"wave"</span>, <span class="c-label">at</span>: <span class="c-num">40</span>, <span class="c-label">layer</span>: <span class="c-num">1</span>)     <span class="c-cmt">// lies over the walk</span>
+
+<span class="c-cmt">// an object's own keys become a clip that it can play again</span>
+<span class="c-kw">let</span> door <span class="c-op">=</span> <span class="c-type">Track</span>(scene[<span class="c-str">"/Door"</span>]<span class="c-op">!</span>)
+<span class="c-kw">let</span> opening <span class="c-op">=</span> door.<span class="c-fn">add</span>(<span class="c-label">at</span>: <span class="c-num">30</span>)
+<span class="c-kw">let</span> closing <span class="c-op">=</span> door.<span class="c-fn">add</span>(opening.<span class="c-prop">clip</span>, <span class="c-label">at</span>: <span class="c-num">90</span>)
+(closing.<span class="c-prop">clipStart</span>, closing.<span class="c-prop">clipEnd</span>) <span class="c-op">=</span> (opening.<span class="c-prop">clipEnd</span>, opening.<span class="c-prop">clipStart</span>)   <span class="c-cmt">// plays backward</span></pre>
+</div>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Member</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>Track(prim)</code></td><td>the track of a character or an object. It is made with its first strip</td></tr>
+<tr><td><code>track.add(clip, at:, layer:)</code></td><td>adds a strip by the clip's name or path. Leave the clip out to play the keys an object has</td></tr>
+<tr><td><code>track.strips</code>, <code>track.clips</code></td><td>the strips from first to last, and the names of the clips it can play</td></tr>
+<tr><td><code>track.gap</code></td><td><code>.hold</code> keeps the last pose between strips, <code>.rest</code> goes back to the rest pose</td></tr>
+<tr><td><code>track.remove()</code></td><td>removes the track with its strips. The clips stay</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>A strip has:</p>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>Member</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><code>start</code>, <code>end</code></td><td>setting <code>start</code> moves the strip, and setting <code>end</code> stretches it</td></tr>
+<tr><td><code>trim(from:to:)</code></td><td>changes where it starts and ends and keeps its speed</td></tr>
+<tr><td><code>speed</code>, <code>loops</code></td><td>how fast the clip plays, and how many times</td></tr>
+<tr><td><code>clipStart</code>, <code>clipEnd</code></td><td>the part of the clip it plays. An end before the start plays it backward</td></tr>
+<tr><td><code>retime</code></td><td><code>.even</code>, <code>.easeIn</code>, <code>.easeOut</code>, <code>.easeBoth</code>, or your own knots with <code>Strip.Retime([SIMD2(0, 0), SIMD2(0.5, 0.2), SIMD2(1, 1)])</code></td></tr>
+<tr><td><code>fadeIn</code>, <code>fadeOut</code></td><td>fades in frames. Overlapping strips on one layer crossfade without them</td></tr>
+<tr><td><code>weight</code>, <code>isAdded</code></td><td>how much it shows from 0 to 1, and whether it adds to the layers below it</td></tr>
+<tr><td><code>layer</code></td><td>higher layers lie over lower ones</td></tr>
+<tr><td><code>carriesMotion</code></td><td>whether it goes on from where the strip before it ended. Characters start with it on</td></tr>
+<tr><td><code>split(at:)</code>, <code>remove()</code></td><td>cuts the strip in two, or deletes it</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>
+  A character that walks through several strips keeps going from where each one leaves it, and slows to a stop when
+  a walk fades into a clip that stands still. What the strips make is written into the scene as plain usd motion, so
+  games, renders and other usd apps play it. Tracks belong to a <code>Timeline</code> prim, and a scene can have
+  several.
+</p>
+
 <h2 id="world-keys">Keying the world</h2>
 
 <p>
@@ -457,8 +524,8 @@ posing.<span class="c-fn">lean</span>(<span class="c-label">through</span>: [<sp
 
 <div class="code">
 <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-<button class="copy" data-copy="#code-15">copy</button>
-<pre id="code-15" class="lang-swift">scene.<span class="c-prop">world</span>[.<span class="c-case">density</span>] <span class="c-op">=</span> <span class="c-num">0.02</span>
+<button class="copy" data-copy="#code-16">copy</button>
+<pre id="code-16" class="lang-swift">scene.<span class="c-prop">world</span>[.<span class="c-case">density</span>] <span class="c-op">=</span> <span class="c-num">0.02</span>
 
 <span class="c-cmt">// the sun sets over the shot</span>
 scene.<span class="c-prop">world</span>.<span class="c-fn">key</span>(.<span class="c-case">sunHeight</span>, <span class="c-num">0.9</span>, <span class="c-label">on</span>: <span class="c-num">1</span>)
@@ -495,8 +562,8 @@ scene.<span class="c-fn">animate</span>(<span class="c-label">frames</span>: <sp
 
 <div class="code">
 <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
-<button class="copy" data-copy="#code-16">copy</button>
-<pre id="code-16" class="lang-swift">scene.<span class="c-prop">world</span>.<span class="c-prop">clouds</span> <span class="c-op">=</span> <span class="c-kw">true</span>
+<button class="copy" data-copy="#code-17">copy</button>
+<pre id="code-17" class="lang-swift">scene.<span class="c-prop">world</span>.<span class="c-prop">clouds</span> <span class="c-op">=</span> <span class="c-kw">true</span>
 scene.<span class="c-prop">world</span>[.<span class="c-case">cloudCoverage</span>] <span class="c-op">=</span> <span class="c-num">0.45</span>
 scene.<span class="c-prop">world</span>.<span class="c-fn">key</span>(.<span class="c-case">cloudDrift</span>, <span class="c-num">0</span>, <span class="c-label">on</span>: <span class="c-num">1</span>)
 scene.<span class="c-prop">world</span>.<span class="c-fn">key</span>(.<span class="c-case">cloudDrift</span>, <span class="c-num">6</span>, <span class="c-label">on</span>: <span class="c-num">240</span>)</pre>
