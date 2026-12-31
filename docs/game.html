@@ -149,8 +149,9 @@ game.<span class="c-fn">run</span>()</pre>
 </ul>
 
 <p>
-  The game runs on <a href="#godot">Godot</a>, and Akari draws every frame. Everything the game moves is
-  written to the session layer, so pressing stop puts every prim back where the stage has it.
+  The game runs on <a href="#godot">Godot</a>, and Akari draws every frame. What the game moves is drawn
+  over the stage and never written to it, so pressing stop puts every prim back where the stage has it. See
+  <a href="#what-reaches-usd">What reaches USD</a>.
 </p>
 
 <p>
@@ -233,12 +234,34 @@ crate.<span class="c-prop">gameBehavior</span> <span class="c-op">=</span> <span
 <thead><tr><th>Part</th><th>Runs</th></tr></thead>
 <tbody>
 <tr><td>Godot</td><td>Physics on Jolt, smoothed between its fixed steps. Collisions, and what each body touches: a dynamic body by its contacts and a character by what it walks into. The built in behaviors. Keyboard and mouse events.</td></tr>
-<tr><td>Kraken</td><td>Reading the stage into a game, skeletal animation and cloth on UsdSkel rigs, the HUD, and writing every moved prim to the session layer.</td></tr>
+<tr><td>Kraken</td><td>Reading the stage into a game, skeletal animation and cloth on UsdSkel rigs, the HUD, and handing every moved prim to Hydra to draw where the game has it.</td></tr>
 <tr><td>Akari</td><td>Drawing the stage, the same as in the editor.</td></tr>
 <tr><td>Your script</td><td>Your behaviors and the game's logic, which reach Godot through the moves and reports of each frame.</td></tr>
 </tbody>
 </table>
 </div>
+
+<h3 id="what-reaches-usd">What reaches USD</h3>
+
+<p>
+  Nothing is converted to Godot scenes or resources, and gameplay isn't written back to USD. The stage stays open
+  and Akari keeps drawing it, with the game's moves laid over it:
+</p>
+
+<ul>
+  <li><b>Read once, when you press play.</b> Physics, colliders, rigs, clips and the settings of the built in
+    behaviors. A change to any of these takes effect the next time you press play.</li>
+  <li><b>Drawn over the stage, never written to it.</b> Transforms go to Hydra and skeletal poses go to Akari's
+    render delegate. No layer changes, the session layer included, and all of it is gone when you press stop.</li>
+  <li><b>Written only if your script does it.</b> An edit a script makes through <code>scene</code> or an entity's
+    <code>prim</code> is an ordinary edit to the stage, and it stays there after the game stops.</li>
+</ul>
+
+<p>
+  There's no way yet to record gameplay to USD, or to add a new game object while a game plays. To have something
+  appear partway through, put it on the stage from the start and set <code>isVisible</code> and
+  <code>isSolid</code> when it's needed.
+</p>
 
 <h3 id="prims-to-nodes">Prims to nodes</h3>
 
