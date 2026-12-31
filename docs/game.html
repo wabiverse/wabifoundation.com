@@ -396,8 +396,9 @@ game.<span class="c-fn">play</span>(<span class="c-label">from</span>: <span cla
 
 <p>
   <code>game.save()</code> writes the moment to a USD layer of its own, over the scene. The game copies what's
-  different from the scene and plays on while the file is written. The same is in the Game tab: <b>Save Game</b>
-  saves under the next free name, and saves are listed beside the start points, to go on from.
+  different from the scene and plays on while the file is written. The same is in the Game tab, in the <b>Saves</b>
+  menu: <b>Save Game</b> saves under the next free name, and <b>Continue From</b> lists the saves to go on from,
+  newest first.
 </p>
 
 <div class="code">
@@ -462,16 +463,17 @@ game.<span class="c-prop">values</span>[<span class="c-str">"level"</span>] <spa
 <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
 <button class="copy" data-copy="#code-17">copy</button>
 <pre id="code-17" class="lang-swift"><span class="c-kw">let</span> crate <span class="c-op">=</span> game.<span class="c-fn">spawn</span>(<span class="c-str">"Crate.usda"</span>, <span class="c-label">at</span>: <span class="c-type">Vec3</span>(<span class="c-num">0</span>, <span class="c-num">4</span>, <span class="c-num">0</span>))
-crate.<span class="c-fn">push</span>(<span class="c-type">Vec3</span>(<span class="c-num">20</span>, <span class="c-num">0</span>, <span class="c-num">0</span>))
+crate?.<span class="c-fn">push</span>(<span class="c-type">Vec3</span>(<span class="c-num">20</span>, <span class="c-num">0</span>, <span class="c-num">0</span>))
 
 <span class="c-cmt">// a whole pile at once costs the stage one change</span>
 game.<span class="c-fn">spawn</span>(<span class="c-str">"Crate.usda"</span>, <span class="c-label">at</span>: [<span class="c-type">Vec3</span>(<span class="c-num">0</span>, <span class="c-num">1</span>, <span class="c-num">0</span>), <span class="c-type">Vec3</span>(<span class="c-num">0</span>, <span class="c-num">2</span>, <span class="c-num">0</span>), <span class="c-type">Vec3</span>(<span class="c-num">0</span>, <span class="c-num">3</span>, <span class="c-num">0</span>)])
 
-crate.<span class="c-fn">despawn</span>()</pre>
+crate?.<span class="c-fn">despawn</span>()</pre>
 </div>
 
 <p>
-  Spawned models are gone when the game stops. A save or <code>game.keep()</code> holds on to them. For something
+  When there's no such model the game says so in a warning and plays on, and <code>spawn</code> gives back
+  <code>nil</code>. Spawned models are gone when the game stops. A save or <code>game.keep()</code> holds on to them. For something
   that comes and goes many times a second, such as sparks, put a few on the stage and move and show them again
   instead.
 </p>
@@ -514,7 +516,7 @@ crate.<span class="c-fn">despawn</span>()</pre>
 <tr><td><code>saves: [String]</code>, <code>play(saved: String)</code></td><td>The games saved in the scene, newest first, and playing on from one.</td></tr>
 <tr><td><code>autosave: Bool</code></td><td>Whether this game saves itself, whatever the preferences say.</td></tr>
 <tr><td><code>keep()</code></td><td>Writes the moment into the scene itself, as one undo step.</td></tr>
-<tr><td><code>spawn(_ asset: String, at: Vec3) -&gt; Entity</code></td><td>Puts a model into the game, or one at each of a list of places. <code>rotation</code> turns it, in degrees, and <code>named</code> names its prim. See <a href="#spawning">Spawning</a>.</td></tr>
+<tr><td><code>spawn(_ asset: String, at: Vec3) -&gt; Entity?</code></td><td>Puts a model into the game, or one at each of a list of places. <code>rotation</code> turns it, in degrees, and <code>named</code> names its prim. See <a href="#spawning">Spawning</a>.</td></tr>
 <tr><td><code>hud: HUD</code></td><td>What the game shows over the view. See <a href="#the-hud">The HUD</a>.</td></tr>
 <tr><td><code>hitStop(_ seconds: Double, scale: Double = 0.05, ease: Double = 0)</code></td><td>Slows the whole game to <code>scale</code> of its speed for some real seconds, the freeze a hard hit lands with. It comes back over <code>ease</code> seconds.</td></tr>
 <tr><td><code>shake(_ amount: Double)</code></td><td>Shakes the follow camera, from a tap at 0.1 to a quake at 1. It dies away by itself.</td></tr>
