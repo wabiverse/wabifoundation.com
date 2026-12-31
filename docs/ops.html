@@ -126,7 +126,7 @@
     <tr><td><a href="#sculpting">Sculpting</a></td><td><a href="#sculpt-load"><code>sculpt.load</code></a>, <a href="#sculpt-stroke"><code>sculpt.stroke</code></a>, <a href="#sculpt-save"><code>sculpt.save</code></a>, <a href="#sculpt-fill"><code>sculpt.fill</code></a>, <a href="#sculpt-smooth"><code>sculpt.smooth</code></a></td></tr>
     <tr><td><a href="#cloth-ops">Cloth</a></td><td><a href="#cloth-make"><code>cloth.make</code></a>, <a href="#cloth-start"><code>cloth.start</code></a>, <a href="#cloth-set"><code>cloth.set</code></a>, <a href="#cloth-key"><code>cloth.key</code></a>, <a href="#cloth-pin"><code>cloth.pin</code></a>, <a href="#cloth-unpin"><code>cloth.unpin</code></a>, <a href="#cloth-collide"><code>cloth.collide</code></a>, <a href="#cloth-follow"><code>cloth.follow</code></a>, <a href="#cloth-pull"><code>cloth.pull</code></a>, <a href="#cloth-run"><code>cloth.run</code></a>, <a href="#cloth-play"><code>cloth.play</code></a>, <a href="#cloth-reset"><code>cloth.reset</code></a>, <a href="#cloth-info"><code>cloth.info</code></a>, <a href="#cloth-record"><code>cloth.record</code></a>, <a href="#cloth-keep"><code>cloth.keep</code></a>, <a href="#cloth-stop"><code>cloth.stop</code></a></td></tr>
     <tr><td><a href="#node-ops">Node graphs</a></td><td><a href="#nodes-make"><code>nodes.make</code></a>, <a href="#nodes-list"><code>nodes.list</code></a>, <a href="#nodes-designs"><code>nodes.designs</code></a>, <a href="#nodes-info"><code>nodes.info</code></a>, <a href="#nodes-open"><code>nodes.open</code></a>, <a href="#nodes-shown"><code>nodes.shown</code></a>, <a href="#nodes-add"><code>nodes.add</code></a>, <a href="#nodes-bring"><code>nodes.bring</code></a>, <a href="#nodes-wire"><code>nodes.wire</code></a>, <a href="#nodes-unwire"><code>nodes.unwire</code></a>, <a href="#nodes-set"><code>nodes.set</code></a>, <a href="#nodes-code"><code>nodes.code</code></a>, <a href="#nodes-remove"><code>nodes.remove</code></a>, <a href="#nodes-group"><code>nodes.group</code></a>, <a href="#nodes-promote"><code>nodes.promote</code></a>, <a href="#nodes-share"><code>nodes.share</code></a>, <a href="#nodes-tidy"><code>nodes.tidy</code></a></td></tr>
-    <tr><td><a href="#games">Games</a></td><td><a href="#game-state"><code>game.state</code></a>, <a href="#game-play"><code>game.play</code></a>, <a href="#game-pause"><code>game.pause</code></a>, <a href="#game-stop"><code>game.stop</code></a>, <a href="#game-fullscreen"><code>game.fullscreen</code></a>, <a href="#game-frame"><code>game.frame</code></a>, <a href="#game-entity"><code>game.entity</code></a>, <a href="#game-input"><code>game.input</code></a>, <a href="#game-hud"><code>game.hud</code></a>, <a href="#game-starts"><code>game.starts</code></a>, <a href="#game-startPoint"><code>game.startPoint</code></a></td></tr>
+    <tr><td><a href="#games">Games</a></td><td><a href="#game-state"><code>game.state</code></a>, <a href="#game-play"><code>game.play</code></a>, <a href="#game-pause"><code>game.pause</code></a>, <a href="#game-stop"><code>game.stop</code></a>, <a href="#game-fullscreen"><code>game.fullscreen</code></a>, <a href="#game-frame"><code>game.frame</code></a>, <a href="#game-entity"><code>game.entity</code></a>, <a href="#game-input"><code>game.input</code></a>, <a href="#game-hud"><code>game.hud</code></a>, <a href="#game-saves"><code>game.saves</code></a>, <a href="#game-spawn"><code>game.spawn</code></a>, <a href="#game-command"><code>game.command</code></a>, <a href="#game-home"><code>game.home</code></a>, <a href="#game-starts"><code>game.starts</code></a>, <a href="#game-startPoint"><code>game.startPoint</code></a></td></tr>
     <tr><td><a href="#testing-and-automation">Testing and automation</a></td><td><a href="#ui-where"><code>ui.where</code></a>, <a href="#ui-reveal"><code>ui.reveal</code></a>, <a href="#ui-open"><code>ui.open</code></a>, <a href="#ui-splash"><code>ui.splash</code></a>, <a href="#ui-areas"><code>ui.areas</code></a>, <a href="#ui-tap"><code>ui.tap</code></a>, <a href="#ui-drag"><code>ui.drag</code></a>, <a href="#ui-drop"><code>ui.drop</code></a>, <a href="#ui-hand"><code>ui.hand</code></a>, <a href="#ui-properties"><code>ui.properties</code></a>, <a href="#ui-project"><code>ui.project</code></a></td></tr>
   </tbody>
 </table>
@@ -347,7 +347,7 @@
 <table class="tbl">
   <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
   <tbody>
-    <tr><td><code>splashScreen</code>, <code>userTooltips</code>, <code>swiftTooltips</code>, <code>keepsShadowPages</code>, <code>autoSave</code>, <code>isMuted</code>, <code>vibrates</code></td><td>bool</td><td>Switches.</td></tr>
+    <tr><td><code>splashScreen</code>, <code>userTooltips</code>, <code>swiftTooltips</code>, <code>keepsShadowPages</code>, <code>autoSave</code>, <code>isMuted</code>, <code>vibrates</code>, <code>autosavesGames</code></td><td>bool</td><td>Switches.</td></tr>
     <tr><td><code>shadowCacheSize</code>, <code>shadowCacheScenes</code>, <code>shadowCacheDays</code>, <code>sculptCacheSize</code>, <code>sculptCacheVolumes</code>, <code>sculptCacheDays</code></td><td>number</td><td>The limits of the caches, with sizes in gigabytes.</td></tr>
     <tr><td><code>recoveryInterval</code>, <code>recoveryLongest</code></td><td>number</td><td>How often recovery files are saved.</td></tr>
     <tr><td><code>volume</code>, <code>effectsVolume</code>, <code>musicVolume</code></td><td>number</td><td>Sound levels.</td></tr>
@@ -4035,6 +4035,7 @@
   <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
   <tbody>
     <tr><td><code>from</code></td><td>string</td><td>The start point to play from. See <a href="#game-starts"><code>game.starts</code></a>.</td></tr>
+    <tr><td><code>saved</code></td><td>string</td><td>The saved game to go on from. See <a href="#game-saves"><code>game.saves</code></a>.</td></tr>
     <tr><td><code>script</code></td><td>string</td><td>The path of the script that's asking. That script then drives the game, in place of the stage's own script and its graphs.</td></tr>
   </tbody>
 </table>
@@ -4311,6 +4312,78 @@
   }
 }</pre>
 </div>
+</div>
+</div>
+
+<div class="op" id="game-saves">
+<h3><a href="#game-saves">game.saves</a></h3>
+<p>The games saved in the scene.</p>
+<p class="returns"><b>Returns</b> The names, newest first.</p>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-237">copy</button>
+  <pre id="code-237">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"game.saves"</span>}</pre>
+</div>
+</div>
+
+<div class="op" id="game-spawn">
+<h3><a href="#game-spawn">game.spawn</a></h3>
+<p>Puts a model into the running game at each of these places.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>asset</code></td><td>string</td><td>The model's name in the asset library, or a USD file beside the scene.</td></tr>
+    <tr><td><code>at</code></td><td>list</td><td>Places as <code>[x, y, z]</code>, one for each model.</td></tr>
+    <tr><td><code>rotation</code></td><td>[x, y, z]</td><td>The rotation in degrees. Left out, it stands straight.</td></tr>
+    <tr><td><code>name</code></td><td>string</td><td>The name of the new prims. Left out, they're named after the model.</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="returns"><b>Returns</b> <code>paths</code>, the new prims, and <code>behaviors</code>, the behavior each path in them names.</p>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-238">copy</button>
+  <pre id="code-238">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"game.spawn"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"asset"</span>: <span class="c-str">"Crate.usda"</span>, <span class="c-arg">"at"</span>: [[<span class="c-num">0</span>, <span class="c-num">4</span>, <span class="c-num">0</span>]]}}</pre>
+</div>
+</div>
+
+<div class="op" id="game-command">
+<h3><a href="#game-command">game.command</a></h3>
+<p>Carries out one command at once, without waiting for a frame. It takes the commands of <a href="#game-frame"><code>game.frame</code></a>, and also <code>save</code> with a <code>name</code>, <code>autosave</code> with a <code>value</code>, <code>keep</code>, and <code>despawn</code> with a <code>path</code>.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>op</code></td><td>string</td><td>The command.</td></tr>
+    <tr><td><code>values</code></td><td>object</td><td>The numbers the game remembers, to go along with a save.</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="returns"><b>Returns</b> <code>true</code>.</p>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-239">copy</button>
+  <pre id="code-239">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"game.command"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"op"</span>: <span class="c-str">"save"</span>, <span class="c-arg">"name"</span>: <span class="c-str">"Before the boss"</span>}}</pre>
+</div>
+</div>
+
+<div class="op" id="game-home">
+<h3><a href="#game-home">game.home</a></h3>
+<p>Where the scene has a prim, wherever the game has moved it.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>path</code></td><td>string</td><td>The prim's path.</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="returns"><b>Returns</b> <code>position</code> and <code>rotation</code>, which is in degrees.</p>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-240">copy</button>
+  <pre id="code-240">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"game.home"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/World/Crate"</span>}}</pre>
 </div>
 </div>
 

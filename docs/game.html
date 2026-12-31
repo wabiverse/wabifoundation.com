@@ -74,6 +74,8 @@
     <a href="#the-stage-is-the-game">The stage is the game</a>
     <a href="#godot">Godot</a>
     <a href="#the-script-beside-the-stage">The script beside the stage</a>
+    <a href="#saving-a-game">Saving a game</a>
+    <a href="#spawning">Spawning</a>
     <a href="#the-frame-loop">The frame loop</a>
     <a href="#behaviors">Behaviors</a>
     <a href="#entities">Entities</a>
@@ -244,23 +246,46 @@ crate.<span class="c-prop">gameBehavior</span> <span class="c-op">=</span> <span
 <h3 id="what-reaches-usd">What reaches USD</h3>
 
 <p>
-  Nothing is converted to Godot scenes or resources, and gameplay isn't written back to USD. The stage stays open
-  and Akari keeps drawing it, with the game's moves laid over it:
+  Nothing is converted to Godot scenes or resources. The stage stays open and Akari keeps drawing it, with the
+  game's moves laid over it. What happens in the game goes back to USD when you ask for it, never frame by frame:
 </p>
 
 <ul>
   <li><b>Read once, when you press play.</b> Physics, colliders, rigs, clips and the settings of the built in
     behaviors. A change to any of these takes effect the next time you press play.</li>
   <li><b>Drawn over the stage, never written to it.</b> Transforms go to Hydra and skeletal poses go to Akari's
-    render delegate. No layer changes, the session layer included, and all of it is gone when you press stop.</li>
+    render delegate. No layer changes, and all of it is gone when you press stop.</li>
+  <li><b>Written when you save.</b> A <a href="#saving-a-game">save</a> is a USD layer of its own, holding only
+    what differs from the scene.</li>
+  <li><b>Added to the session layer for as long as the game runs.</b> <a href="#spawning">Spawned</a> models,
+    since Akari draws what's on the stage. That layer is never saved, and stop takes them off again.</li>
   <li><b>Written only if your script does it.</b> An edit a script makes through <code>scene</code> or an entity's
     <code>prim</code> is an ordinary edit to the stage, and it stays there after the game stops.</li>
 </ul>
 
 <p>
-  There's no way yet to record gameplay to USD, or to add a new game object while a game plays. To have something
-  appear partway through, put it on the stage from the start and set <code>isVisible</code> and
-  <code>isSolid</code> when it's needed.
+  This is where each part of the game ends up in a save, or in the scene with
+  <a href="#keep-in-scene">Keep in Scene</a>:
+</p>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead><tr><th>In the game</th><th>In USD</th></tr></thead>
+<tbody>
+<tr><td>Where something stands</td><td><code>xformOp:transform</code> on its prim, inside its parent</td></tr>
+<tr><td>How a body flies</td><td><code>physics:velocity</code> and <code>physics:angularVelocity</code></td></tr>
+<tr><td>How a character is posed</td><td>A <code>SkelAnimation</code> beside the skeleton, which is bound to it</td></tr>
+<tr><td><code>isVisible</code></td><td><code>visibility</code></td></tr>
+<tr><td><code>isSolid</code> and <code>goLimp</code></td><td><code>akari:game:solid</code> and <code>akari:game:limp</code></td></tr>
+<tr><td>Spawned models</td><td>A prim that references the model</td></tr>
+<tr><td><code>game.values</code> and the time played</td><td>A <code>GameSave</code> prim, which only a save has</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>
+  Anything else isn't saved: how far a clip has played, how cloth hangs, sounds, the HUD and your script's own
+  variables. A character goes on from its saved pose until your script plays a clip on it.
 </p>
 
 <h3 id="prims-to-nodes">Prims to nodes</h3>
@@ -367,6 +392,90 @@ game.<span class="c-prop">starts</span>                      <span class="c-cmt"
 game.<span class="c-fn">play</span>(<span class="c-label">from</span>: <span class="c-str">"Boss door"</span>)</pre>
 </div>
 
+<h2 id="saving-a-game">Saving a game</h2>
+
+<p>
+  <code>game.save()</code> writes the moment to a USD layer of its own, over the scene. The game copies what's
+  different from the scene and plays on while the file is written. The same is in the Game tab: <b>Save Game</b>
+  saves under the next free name, and saves are listed beside the start points, to go on from.
+</p>
+
+<div class="code">
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-15">copy</button>
+<pre id="code-15" class="lang-swift">game.<span class="c-fn">save</span>(<span class="c-str">"Before the boss"</span>)
+game.<span class="c-prop">saves</span>                      <span class="c-cmt">// ["Before the boss"]</span>
+game.<span class="c-fn">play</span>(<span class="c-label">saved</span>: <span class="c-str">"Before the boss"</span>)</pre>
+</div>
+
+<p>
+  Saves are in a <code>Saves</code> folder beside the scene, one <code>.usda</code> file each. The scene is a
+  sublayer of the save, so opening one shows the scene as it was at that moment. Edit it like any other layer, and
+  play goes on from what you changed. A scene that ships with Kraken keeps its saves in
+  <code>~/Library/Application Support/Kraken/Saves</code>.
+</p>
+
+<h3 id="progress">Levels, currency and other progress</h3>
+
+<p>
+  A save keeps every number in <code>game.values</code>, and they're there again by the first frame of a game that
+  goes on from it. Your script's own variables aren't saved, so put whatever has to last in there:
+</p>
+
+<div class="code">
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-16">copy</button>
+<pre id="code-16" class="lang-swift">game.<span class="c-prop">values</span>[<span class="c-str">"coins"</span>, <span class="c-label">default</span>: <span class="c-num">0</span>] <span class="c-op">+=</span> <span class="c-num">1</span>
+game.<span class="c-prop">values</span>[<span class="c-str">"level"</span>] <span class="c-op">=</span> <span class="c-num">3</span></pre>
+</div>
+
+<p>
+  The soulslike showcase keeps its runes, levels, flasks, the runes dropped where she fell and the enemies already
+  beaten this way.
+</p>
+
+<h3 id="autosave">Autosave</h3>
+
+<p>
+  Autosave is off until you turn it on, in the Game tab or the preferences, or for one game with
+  <code>game.autosave = true</code>. It saves when the player reaches a <a href="#start-points">start point</a>,
+  when the game stops and when Kraken quits, always over the save named <i>Autosave</i>.
+</p>
+
+<h3 id="keep-in-scene">Keep in Scene</h3>
+
+<p>
+  <code>game.keep()</code> writes the moment into the scene itself instead, in the layer you're editing. Drop some
+  crates, let them settle, and keep them where they land. It's one undo step. Whatever the scene animates keeps its
+  own motion.
+</p>
+
+<h2 id="spawning">Spawning</h2>
+
+<p>
+  <code>game.spawn</code> puts a model into the running game: one from the asset library by its name, or a USD
+  file beside the scene. It brings its physics, clips and behaviors along, and it's an <code>Entity</code> like any
+  other:
+</p>
+
+<div class="code">
+<div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
+<button class="copy" data-copy="#code-17">copy</button>
+<pre id="code-17" class="lang-swift"><span class="c-kw">let</span> crate <span class="c-op">=</span> game.<span class="c-fn">spawn</span>(<span class="c-str">"Crate.usda"</span>, <span class="c-label">at</span>: <span class="c-type">Vec3</span>(<span class="c-num">0</span>, <span class="c-num">4</span>, <span class="c-num">0</span>))
+crate.<span class="c-fn">push</span>(<span class="c-type">Vec3</span>(<span class="c-num">20</span>, <span class="c-num">0</span>, <span class="c-num">0</span>))
+
+<span class="c-cmt">// a whole pile at once costs the stage one change</span>
+game.<span class="c-fn">spawn</span>(<span class="c-str">"Crate.usda"</span>, <span class="c-label">at</span>: [<span class="c-type">Vec3</span>(<span class="c-num">0</span>, <span class="c-num">1</span>, <span class="c-num">0</span>), <span class="c-type">Vec3</span>(<span class="c-num">0</span>, <span class="c-num">2</span>, <span class="c-num">0</span>), <span class="c-type">Vec3</span>(<span class="c-num">0</span>, <span class="c-num">3</span>, <span class="c-num">0</span>)])
+
+crate.<span class="c-fn">despawn</span>()</pre>
+</div>
+
+<p>
+  Spawned models are gone when the game stops. A save or <code>game.keep()</code> holds on to them. For something
+  that comes and goes many times a second, such as sparks, put a few on the stage and move and show them again
+  instead.
+</p>
+
 <h2 id="the-frame-loop">The frame loop</h2>
 
 <p>
@@ -400,7 +509,12 @@ game.<span class="c-fn">play</span>(<span class="c-label">from</span>: <span cla
 <tr><td><code>state: Game.State</code></td><td><code>.stopped</code>, <code>.starting</code>, <code>.playing</code> or <code>.paused</code>.</td></tr>
 <tr><td><code>play(from: String? = nil)</code>, <code>pause()</code>, <code>stop()</code></td><td>The Game tab's buttons. Play can begin at a <a href="#start-points">start point</a>, and stop puts every prim back.</td></tr>
 <tr><td><code>starts: [String]</code>, <code>startPoint: String?</code></td><td>The stage's start points, and the one play begins at.</td></tr>
-<tr><td><code>values: [String: Double]</code></td><td>Numbers the game remembers by name, which <a href="/docs/game-graphs">game graphs</a> share.</td></tr>
+<tr><td><code>values: [String: Double]</code></td><td>Numbers the game remembers by name, which <a href="/docs/game-graphs">game graphs</a> share and every save keeps.</td></tr>
+<tr><td><code>save(_ name: String = "Save")</code></td><td>Saves the game, over the save that has this name already. See <a href="#saving-a-game">Saving a game</a>.</td></tr>
+<tr><td><code>saves: [String]</code>, <code>play(saved: String)</code></td><td>The games saved in the scene, newest first, and playing on from one.</td></tr>
+<tr><td><code>autosave: Bool</code></td><td>Whether this game saves itself, whatever the preferences say.</td></tr>
+<tr><td><code>keep()</code></td><td>Writes the moment into the scene itself, as one undo step.</td></tr>
+<tr><td><code>spawn(_ asset: String, at: Vec3) -&gt; Entity</code></td><td>Puts a model into the game, or one at each of a list of places. <code>rotation</code> turns it, in degrees, and <code>named</code> names its prim. See <a href="#spawning">Spawning</a>.</td></tr>
 <tr><td><code>hud: HUD</code></td><td>What the game shows over the view. See <a href="#the-hud">The HUD</a>.</td></tr>
 <tr><td><code>hitStop(_ seconds: Double, scale: Double = 0.05, ease: Double = 0)</code></td><td>Slows the whole game to <code>scale</code> of its speed for some real seconds, the freeze a hard hit lands with. It comes back over <code>ease</code> seconds.</td></tr>
 <tr><td><code>shake(_ amount: Double)</code></td><td>Shakes the follow camera, from a tap at 0.1 to a quake at 1. It dies away by itself.</td></tr>
@@ -476,6 +590,7 @@ game.<span class="c-fn">play</span>(<span class="c-label">from</span>: <span cla
 <tr><td><code>path</code>, <code>prim</code></td><td>The prim path, and the prim on the stage for its attributes.</td></tr>
 <tr><td><code>position: Vec3</code></td><td>Where it is in the world. Setting it places it there.</td></tr>
 <tr><td><code>rotation: Vec3</code></td><td>Its world rotation in degrees.</td></tr>
+<tr><td><code>home: (position: Vec3, rotation: Vec3)</code></td><td>Where the scene has it, wherever the game has moved it, also in a game that goes on from a save.</td></tr>
 <tr><td><code>place(at:rotation:)</code></td><td>Moves and turns it in one placement.</td></tr>
 <tr><td><code>move(by: Vec3)</code>, <code>turn(by: Vec3)</code></td><td>Moves or turns it on from where it is, which adds up right however often you ask in a frame. Turns are in degrees around the world's axes.</td></tr>
 <tr><td><code>velocity: Vec3</code></td><td>Units per second, which a dynamic body or a character takes.</td></tr>
@@ -483,6 +598,7 @@ game.<span class="c-fn">play</span>(<span class="c-label">from</span>: <span cla
 <tr><td><code>touching: [Entity]</code>, <code>touches(_:)</code></td><td>What it touched on the last frame.</td></tr>
 <tr><td><code>isVisible: Bool</code></td><td>False keeps it out of the frame and the shadows without touching the stage, such as a spark waiting to be thrown.</td></tr>
 <tr><td><code>isSolid: Bool</code></td><td>Whether others are stopped by it. A player that isn't solid still stands on the ground.</td></tr>
+<tr><td><code>despawn()</code></td><td>Takes out something the game spawned.</td></tr>
 <tr><td><code>goLimp(_ isLimp: Bool = true, push: Vec3)</code></td><td>Lets physics carry every bone of its rig, for someone who's out cold. A rig <a href="/docs/rigging#game-bones">made of pieces</a>, such as a barrel, falls apart instead.</td></tr>
 <tr><td><code>ride(on: Entity?, at: String)</code></td><td>Keeps it at a socket of another entity's rig, such as a flame on a torch. <code>nil</code> lets it go.</td></tr>
 <tr><td><code>looksFor: [Entity]</code>, <code>sees(_:)</code></td><td>Set who to keep an eye out for, and from the next frame <code>sees</code> says whether nothing solid stands between them.</td></tr>
