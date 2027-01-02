@@ -911,6 +911,10 @@ html[data-theme="light"] .code .lang-shell .c-attr { color: #94530d; }
 
 .scene:hover { transform: translateY(-3px); border-color: var(--line-hi); }
 
+/* a picture that fills its card has no line around it */
+.scene.shot { border: 0; }
+.scene.shot > img { display: block; width: 100%; height: auto; }
+
 .scene {
   margin: 0;
   display: flex;
