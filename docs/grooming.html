@@ -151,18 +151,24 @@
 </p>
 
 <h2 id="look">How it looks</h2>
+
+<p>
+  Lengths follow your stage. Pick its unit under <b>Units</b> in the Scene tab of the properties, and the sliders
+  show it. The hair is saved that way too, the same as its strand widths. The sliders go further on a bigger mesh, so
+  a giant ape can have hair its size.
+</p>
 <div class="tbl-wrap">
 <table class="tbl">
 <thead><tr><th>Setting</th><th>In the Strands tab</th><th>Description</th></tr></thead>
 <tbody>
 <tr><td><code>strands</code></td><td>Per Guide</td><td>How many strands grow around each guide.</td></tr>
-<tr><td><code>width</code></td><td>Width</td><td>How thick a strand is, in meters.</td></tr>
+<tr><td><code>width</code></td><td>Width</td><td>How thick a strand is.</td></tr>
 <tr><td><code>tip</code></td><td>Tip</td><td>How thick its end is next to its root, from 0 to 1.</td></tr>
 <tr><td><code>clumping</code></td><td>Clumping</td><td>How much strands gather around their guide toward the ends, from 0 to 1.</td></tr>
-<tr><td><code>lockSize</code></td><td>Lock Size</td><td>How wide the locks are that the hair falls into, in meters.</td></tr>
+<tr><td><code>lockSize</code></td><td>Lock Size</td><td>How wide the locks are that the hair falls into.</td></tr>
 <tr><td><code>parting</code></td><td>Lock Parting</td><td>How tightly those locks hold together, from 0 to 1.</td></tr>
-<tr><td><code>frizz</code></td><td>Frizz</td><td>How far strands stray, in meters.</td></tr>
-<tr><td><code>curl</code>, <code>turns</code></td><td>Curl, Curl Turns</td><td>How wide curls are, in meters, and how many turns they take.</td></tr>
+<tr><td><code>frizz</code></td><td>Frizz</td><td>How far strands stray.</td></tr>
+<tr><td><code>curl</code>, <code>turns</code></td><td>Curl, Curl Turns</td><td>How wide curls are, and how many turns they take.</td></tr>
 <tr><td><code>unevenness</code></td><td>Unevenness</td><td>How much shorter some strands are, from 0 to 1.</td></tr>
 <tr><td><code>flyaways</code></td><td>Flyaways</td><td>How many strands go their own way, from 0 to 1.</td></tr>
 <tr><td><code>hairline</code></td><td>Soft Hairline</td><td>How far the hair thins out into short fine ones at its edge, from 0 to 1.</td></tr>
@@ -176,8 +182,8 @@
 <h2 id="script">In a script</h2>
 
 <p>
-  <code>scene.groom</code> opens the hair of a mesh. The strokes go through places in the world, in meters, and do what
-  the same brush does by hand.
+  <code>scene.groom</code> opens the hair of a mesh. The strokes go through places in the world and do what
+  the same brush does by hand. Scripts take meters on every stage, here like everywhere else.
 </p>
 <div class="code">
 <div class="bar"><span class="dots"><i></i><i></i><i></i></span> hair.swift</div>
@@ -186,7 +192,7 @@
 <span class="c-kw">let</span> hair <span class="c-op">=</span> scene.<span class="c-fn">groom</span>(head)
 
 hair.<span class="c-fn">look</span>(<span class="c-label">strands</span>: <span class="c-num">30</span>, <span class="c-label">roots</span>: <span class="c-type">Vec3</span>(<span class="c-num">0.09</span>, <span class="c-num">0.05</span>, <span class="c-num">0.02</span>), <span class="c-label">tips</span>: <span class="c-type">Vec3</span>(<span class="c-num">0.22</span>, <span class="c-num">0.12</span>, <span class="c-num">0.06</span>))
-hair.<span class="c-fn">brushes</span>(<span class="c-label">mirrored</span>: <span class="c-kw">true</span>, <span class="c-label">length</span>: <span class="c-num">0.2</span>)
+hair.<span class="c-fn">brushes</span>(<span class="c-label">mirror</span>: [.<span class="c-case">x</span>], <span class="c-label">length</span>: <span class="c-num">0.2</span>)
 hair.<span class="c-fn">stroke</span>(.<span class="c-case">add</span>, <span class="c-label">through</span>: [[<span class="c-num">0</span>, <span class="c-num">1.7</span>, <span class="c-num">0.05</span>], [<span class="c-num">0.06</span>, <span class="c-num">1.68</span>, <span class="c-num">0</span>]], <span class="c-label">size</span>: <span class="c-num">0.05</span>)
 hair.<span class="c-fn">stroke</span>(.<span class="c-case">comb</span>, <span class="c-label">through</span>: [[<span class="c-num">0.06</span>, <span class="c-num">1.68</span>, <span class="c-num">0</span>], [<span class="c-num">0.1</span>, <span class="c-num">1.55</span>, <span class="c-num">0</span>]])
 hair.<span class="c-fn">done</span>()</pre>
