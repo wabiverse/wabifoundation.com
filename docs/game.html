@@ -59,6 +59,7 @@
   <a href="/docs/modeling">Modeling</a>
   <a href="/docs/sculpting">Sculpting</a>
   <a href="/docs/cloth">Cloth</a>
+  <a href="/docs/grooming">Hair</a>
   <h5>Nodes</h5>
   <a href="/docs/nodes">Node graphs</a>
   <a href="/docs/node-language">The node language</a>
@@ -265,7 +266,7 @@ crate.<span class="c-prop">gameBehavior</span> <span class="c-op">=</span> <span
 
 <p>
   This is where each part of the game ends up in a save, or in the scene with
-  <a href="#keep-in-scene">Keep in Scene</a>:
+  <a href="#keep-in-scene">Keep Changes in Scene</a>:
 </p>
 
 <div class="tbl-wrap">
@@ -443,7 +444,7 @@ game.<span class="c-prop">values</span>[<span class="c-str">"level"</span>] <spa
   when the game stops and when Kraken quits, always over the save named <i>Autosave</i>.
 </p>
 
-<h3 id="keep-in-scene">Keep in Scene</h3>
+<h3 id="keep-in-scene">Keep Changes in Scene</h3>
 
 <p>
   <code>game.keep()</code> writes the moment into the scene itself instead, in the layer you're editing. Drop some

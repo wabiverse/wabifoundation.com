@@ -59,6 +59,7 @@
   <a href="/docs/modeling">Modeling</a>
   <a href="/docs/sculpting">Sculpting</a>
   <a href="/docs/cloth">Cloth</a>
+  <a href="/docs/grooming">Hair</a>
   <h5>Nodes</h5>
   <a href="/docs/nodes">Node graphs</a>
   <a href="/docs/node-language">The node language</a>
@@ -116,14 +117,17 @@
     <tr><td><a href="#app">App and session</a></td><td><a href="#hello"><code>hello</code></a>, <a href="#status"><code>status</code></a>, <a href="#log"><code>log</code></a>, <a href="#history"><code>history</code></a>, <a href="#undo"><code>undo</code></a>, <a href="#redo"><code>redo</code></a>, <a href="#follow"><code>follow</code></a>, <a href="#session"><code>session</code></a>, <a href="#preferences"><code>preferences</code></a></td></tr>
     <tr><td><a href="#files">Files and the stage</a></td><td><a href="#new"><code>new</code></a>, <a href="#open"><code>open</code></a>, <a href="#save"><code>save</code></a>, <a href="#stage"><code>stage</code></a>, <a href="#reload"><code>reload</code></a></td></tr>
     <tr><td><a href="#scene-and-prims">Scene and prims</a></td><td><a href="#prims"><code>prims</code></a>, <a href="#get"><code>get</code></a>, <a href="#add"><code>add</code></a>, <a href="#select"><code>select</code></a>, <a href="#select-hierarchy"><code>select.hierarchy</code></a>, <a href="#rename"><code>rename</code></a>, <a href="#parent"><code>parent</code></a>, <a href="#remove"><code>remove</code></a>, <a href="#join"><code>join</code></a>, <a href="#transform"><code>transform</code></a>, <a href="#cursor"><code>cursor</code></a>, <a href="#attr-get"><code>attr.get</code></a>, <a href="#attr-set"><code>attr.set</code></a>, <a href="#token-set"><code>token.set</code></a>, <a href="#retype"><code>retype</code></a>, <a href="#addtarget"><code>addtarget</code></a>, <a href="#title-add"><code>title.add</code></a>, <a href="#attr-text"><code>attr.text</code></a>, <a href="#attr-menu"><code>attr.menu</code></a>, <a href="#prim-values"><code>prim.values</code></a>, <a href="#prim-set"><code>prim.set</code></a></td></tr>
-    <tr><td><a href="#material-ops">Materials</a></td><td><a href="#materials"><code>materials</code></a>, <a href="#material-new"><code>material.new</code></a>, <a href="#material-bind"><code>material.bind</code></a>, <a href="#material-set"><code>material.set</code></a>, <a href="#material-shader"><code>material.shader</code></a>, <a href="#material-info"><code>material.info</code></a></td></tr>
+    <tr><td><a href="#material-ops">Materials</a></td><td><a href="#materials"><code>materials</code></a>, <a href="#material-new"><code>material.new</code></a>, <a href="#material-bind"><code>material.bind</code></a>, <a href="#material-assign"><code>material.assign</code></a>, <a href="#material-set"><code>material.set</code></a>, <a href="#material-shader"><code>material.shader</code></a>, <a href="#material-info"><code>material.info</code></a></td></tr>
     <tr><td><a href="#variant-ops">Variants</a></td><td><a href="#variants"><code>variants</code></a>, <a href="#variant-add"><code>variant.add</code></a>, <a href="#variant-select"><code>variant.select</code></a>, <a href="#variant-edit"><code>variant.edit</code></a>, <a href="#variant-done"><code>variant.done</code></a></td></tr>
-    <tr><td><a href="#viewport-and-rendering">Viewport and rendering</a></td><td><a href="#camera"><code>camera</code></a>, <a href="#view"><code>view</code></a>, <a href="#shading"><code>shading</code></a>, <a href="#stats"><code>stats</code></a>, <a href="#passes"><code>passes</code></a>, <a href="#feature"><code>feature</code></a>, <a href="#sky"><code>sky</code></a>, <a href="#sun"><code>sun</code></a>, <a href="#world"><code>world</code></a>, <a href="#dof"><code>dof</code></a>, <a href="#renderer"><code>renderer</code></a>, <a href="#upscaler"><code>upscaler</code></a>, <a href="#shadowpages"><code>shadowpages</code></a>, <a href="#framegeneration"><code>framegeneration</code></a></td></tr>
+    <tr><td><a href="#viewport-and-rendering">Viewport and rendering</a></td><td><a href="#camera"><code>camera</code></a>, <a href="#view"><code>view</code></a>, <a href="#shading"><code>shading</code></a>, <a href="#shading-sky"><code>shading.sky</code></a>, <a href="#viewport-show"><code>viewport.show</code></a>, <a href="#stats"><code>stats</code></a>, <a href="#passes"><code>passes</code></a>, <a href="#feature"><code>feature</code></a>, <a href="#sky"><code>sky</code></a>, <a href="#sun"><code>sun</code></a>, <a href="#world"><code>world</code></a>, <a href="#dof"><code>dof</code></a>, <a href="#renderer"><code>renderer</code></a>, <a href="#upscaler"><code>upscaler</code></a>, <a href="#shadowpages"><code>shadowpages</code></a>, <a href="#framegeneration"><code>framegeneration</code></a></td></tr>
     <tr><td><a href="#interface">Interface</a></td><td><a href="#tab"><code>tab</code></a>, <a href="#editor"><code>editor</code></a></td></tr>
     <tr><td><a href="#timeline-and-animation">Timeline and animation</a></td><td><a href="#timeline"><code>timeline</code></a>, <a href="#animation"><code>animation</code></a>, <a href="#animation-play"><code>animation.play</code></a>, <a href="#sequence-timelines"><code>sequence.timelines</code></a>, <a href="#sequence-make"><code>sequence.make</code></a>, <a href="#sequence-tracks"><code>sequence.tracks</code></a>, <a href="#sequence-track"><code>sequence.track</code></a>, <a href="#sequence-clips"><code>sequence.clips</code></a>, <a href="#sequence-add"><code>sequence.add</code></a>, <a href="#sequence-set"><code>sequence.set</code></a>, <a href="#sequence-split"><code>sequence.split</code></a>, <a href="#sequence-gap"><code>sequence.gap</code></a>, <a href="#sequence-remove"><code>sequence.remove</code></a>, <a href="#joint"><code>joint</code></a>, <a href="#animation-retarget"><code>animation.retarget</code></a>, <a href="#animation-plant"><code>animation.plant</code></a>, <a href="#animation-trace"><code>animation.trace</code></a>, <a href="#animation-moments"><code>animation.moments</code></a></td></tr>
-    <tr><td><a href="#assets-and-posing">Assets and posing</a></td><td><a href="#asset-place"><code>asset.place</code></a>, <a href="#pose-start"><code>pose.start</code></a>, <a href="#pose-pick"><code>pose.pick</code></a>, <a href="#pose-key"><code>pose.key</code></a>, <a href="#pose-clip"><code>pose.clip</code></a>, <a href="#pose-between"><code>pose.between</code></a>, <a href="#pose-move"><code>pose.move</code></a>, <a href="#pose-open"><code>pose.open</code></a>, <a href="#pose-save"><code>pose.save</code></a>, <a href="#pose-bake"><code>pose.bake</code></a>, <a href="#pose-body"><code>pose.body</code></a>, <a href="#pose-timing"><code>pose.timing</code></a>, <a href="#rig"><code>rig</code></a></td></tr>
+    <tr><td><a href="#assets-and-posing">Assets and posing</a></td><td><a href="#asset-place"><code>asset.place</code></a>, <a href="#asset-import"><code>asset.import</code></a>, <a href="#pose-start"><code>pose.start</code></a>, <a href="#pose-pick"><code>pose.pick</code></a>, <a href="#pose-key"><code>pose.key</code></a>, <a href="#pose-clip"><code>pose.clip</code></a>, <a href="#pose-between"><code>pose.between</code></a>, <a href="#pose-move"><code>pose.move</code></a>, <a href="#pose-open"><code>pose.open</code></a>, <a href="#pose-save"><code>pose.save</code></a>, <a href="#pose-bake"><code>pose.bake</code></a>, <a href="#pose-body"><code>pose.body</code></a>, <a href="#pose-timing"><code>pose.timing</code></a>, <a href="#rig"><code>rig</code></a></td></tr>
     <tr><td><a href="#modeling">Modeling</a></td><td><a href="#edit"><code>edit</code></a>, <a href="#object"><code>object</code></a>, <a href="#mesh"><code>mesh</code></a>, <a href="#mesh-select"><code>mesh.select</code></a>, <a href="#mesh-op"><code>mesh.op</code></a>, <a href="#mesh-data"><code>mesh.data</code></a>, <a href="#mesh-write"><code>mesh.write</code></a>, <a href="#mesh-import"><code>mesh.import</code></a>, <a href="#mesh-remesh"><code>mesh.remesh</code></a>, <a href="#mesh-shade"><code>mesh.shade</code></a>, <a href="#mesh-apply"><code>mesh.apply</code></a></td></tr>
-    <tr><td><a href="#sculpting">Sculpting</a></td><td><a href="#sculpt-load"><code>sculpt.load</code></a>, <a href="#sculpt-stroke"><code>sculpt.stroke</code></a>, <a href="#sculpt-save"><code>sculpt.save</code></a>, <a href="#sculpt-fill"><code>sculpt.fill</code></a>, <a href="#sculpt-smooth"><code>sculpt.smooth</code></a></td></tr>
+    <tr><td><a href="#sculpting">Sculpting</a></td><td><a href="#sculpt-load"><code>sculpt.load</code></a>, <a href="#sculpt-stroke"><code>sculpt.stroke</code></a>, <a href="#sculpt-save"><code>sculpt.save</code></a>, <a href="#sculpt-fill"><code>sculpt.fill</code></a>, <a href="#sculpt-smooth"><code>sculpt.smooth</code></a>, <a href="#sculpt-tool"><code>sculpt.tool</code></a>, <a href="#sculpt-box"><code>sculpt.box</code></a>, <a href="#sculpt-transform"><code>sculpt.transform</code></a></td></tr>
+    <tr><td><a href="#groom-ops">Hair</a></td><td><a href="#groom-start"><code>groom.start</code></a>, <a href="#groom-set"><code>groom.set</code></a>, <a href="#groom-stroke"><code>groom.stroke</code></a>, <a href="#groom-pick"><code>groom.pick</code></a>, <a href="#groom-braid"><code>groom.braid</code></a>, <a href="#groom-unbraid"><code>groom.unbraid</code></a>, <a href="#groom-strips"><code>groom.strips</code></a>, <a href="#groom-rest"><code>groom.rest</code></a>, <a href="#groom-info"><code>groom.info</code></a>, <a href="#groom-stop"><code>groom.stop</code></a></td></tr>
+    <tr><td><a href="#uv-ops">UVs</a></td><td><a href="#uv-info"><code>uv.info</code></a>, <a href="#uv-layout"><code>uv.layout</code></a>, <a href="#uv-select"><code>uv.select</code></a>, <a href="#uv-transform"><code>uv.transform</code></a>, <a href="#uv-pack"><code>uv.pack</code></a>, <a href="#uv-average"><code>uv.average</code></a>, <a href="#uv-weld"><code>uv.weld</code></a>, <a href="#uv-merge"><code>uv.merge</code></a>, <a href="#uv-seams"><code>uv.seams</code></a>, <a href="#uv-export"><code>uv.export</code></a></td></tr>
+    <tr><td><a href="#paint-ops">Pictures and painting</a></td><td><a href="#image-open"><code>image.open</code></a>, <a href="#image-new"><code>image.new</code></a>, <a href="#image-sample"><code>image.sample</code></a>, <a href="#image-save"><code>image.save</code></a>, <a href="#image-info"><code>image.info</code></a>, <a href="#paint-slot"><code>paint.slot</code></a>, <a href="#paint-brush"><code>paint.brush</code></a>, <a href="#paint-stroke"><code>paint.stroke</code></a>, <a href="#paint-info"><code>paint.info</code></a></td></tr>
     <tr><td><a href="#cloth-ops">Cloth</a></td><td><a href="#cloth-make"><code>cloth.make</code></a>, <a href="#cloth-start"><code>cloth.start</code></a>, <a href="#cloth-set"><code>cloth.set</code></a>, <a href="#cloth-key"><code>cloth.key</code></a>, <a href="#cloth-pin"><code>cloth.pin</code></a>, <a href="#cloth-unpin"><code>cloth.unpin</code></a>, <a href="#cloth-collide"><code>cloth.collide</code></a>, <a href="#cloth-follow"><code>cloth.follow</code></a>, <a href="#cloth-pull"><code>cloth.pull</code></a>, <a href="#cloth-run"><code>cloth.run</code></a>, <a href="#cloth-play"><code>cloth.play</code></a>, <a href="#cloth-reset"><code>cloth.reset</code></a>, <a href="#cloth-info"><code>cloth.info</code></a>, <a href="#cloth-record"><code>cloth.record</code></a>, <a href="#cloth-keep"><code>cloth.keep</code></a>, <a href="#cloth-stop"><code>cloth.stop</code></a></td></tr>
     <tr><td><a href="#node-ops">Node graphs</a></td><td><a href="#nodes-make"><code>nodes.make</code></a>, <a href="#nodes-list"><code>nodes.list</code></a>, <a href="#nodes-designs"><code>nodes.designs</code></a>, <a href="#nodes-info"><code>nodes.info</code></a>, <a href="#nodes-open"><code>nodes.open</code></a>, <a href="#nodes-shown"><code>nodes.shown</code></a>, <a href="#nodes-add"><code>nodes.add</code></a>, <a href="#nodes-bring"><code>nodes.bring</code></a>, <a href="#nodes-wire"><code>nodes.wire</code></a>, <a href="#nodes-unwire"><code>nodes.unwire</code></a>, <a href="#nodes-set"><code>nodes.set</code></a>, <a href="#nodes-code"><code>nodes.code</code></a>, <a href="#nodes-remove"><code>nodes.remove</code></a>, <a href="#nodes-group"><code>nodes.group</code></a>, <a href="#nodes-promote"><code>nodes.promote</code></a>, <a href="#nodes-share"><code>nodes.share</code></a>, <a href="#nodes-tidy"><code>nodes.tidy</code></a></td></tr>
     <tr><td><a href="#games">Games</a></td><td><a href="#game-state"><code>game.state</code></a>, <a href="#game-play"><code>game.play</code></a>, <a href="#game-pause"><code>game.pause</code></a>, <a href="#game-stop"><code>game.stop</code></a>, <a href="#game-fullscreen"><code>game.fullscreen</code></a>, <a href="#game-frame"><code>game.frame</code></a>, <a href="#game-entity"><code>game.entity</code></a>, <a href="#game-input"><code>game.input</code></a>, <a href="#game-hud"><code>game.hud</code></a>, <a href="#game-saves"><code>game.saves</code></a>, <a href="#game-spawn"><code>game.spawn</code></a>, <a href="#game-command"><code>game.command</code></a>, <a href="#game-home"><code>game.home</code></a>, <a href="#game-starts"><code>game.starts</code></a>, <a href="#game-startPoint"><code>game.startPoint</code></a></td></tr>
@@ -1239,6 +1243,38 @@
 </div>
 </div>
 
+<div class="op" id="material-assign">
+<h3><a href="#material-assign">material.assign</a></h3>
+<p>Gives the faces that are selected in Edit Mode a material.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>material</code></td><td>string</td><td>Required. The material.</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="returns"><b>Returns</b> <code>true</code>.</p>
+<div class="pair">
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-assign-request">copy</button>
+  <pre id="code-assign-request">{
+  <span class="c-arg">"id"</span>: <span class="c-num">3</span>,
+  <span class="c-arg">"op"</span>: <span class="c-str">"material.assign"</span>,
+  <span class="c-arg">"args"</span>: {
+    <span class="c-arg">"material"</span>: <span class="c-str">"/Table/Looks/Brass"</span>
+  }
+}</pre>
+</div>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> reply</div>
+  <button class="copy" data-copy="#code-assign-reply">copy</button>
+  <pre id="code-assign-reply">{<span class="c-arg">"id"</span>: <span class="c-num">3</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-kw">true</span>}</pre>
+</div>
+</div>
+</div>
+
 <div class="op" id="material-set">
 <h3><a href="#material-set">material.set</a></h3>
 <p>Sets an input on a material's PxrSurface shader. Its preview surface follows.</p>
@@ -1585,6 +1621,57 @@
   <button class="copy" data-copy="#code-85">copy</button>
   <pre id="code-85">{<span class="c-arg">"id"</span>: <span class="c-num">3</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-kw">true</span>}</pre>
 </div>
+</div>
+</div>
+
+<div class="op" id="shading-sky">
+<h3><a href="#shading-sky">shading.sky</a></h3>
+<p>Picks the sky that lights the material preview, and how it shows.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>sky</code></td><td>string</td><td><code>City</code>, <code>Courtyard</code>, <code>Forest</code>, <code>Interior</code>, <code>Night</code>, <code>Studio</code>, <code>Sunrise</code> or <code>Sunset</code>.</td></tr>
+    <tr><td><code>strength</code></td><td>number</td><td>Default 1.</td></tr>
+    <tr><td><code>rotation</code></td><td>number</td><td>Degrees.</td></tr>
+    <tr><td><code>opacity</code></td><td>number</td><td>How much of the sky shows behind the scene, from 0 to 1.</td></tr>
+    <tr><td><code>blur</code></td><td>number</td><td>From 0 to 1.</td></tr>
+    <tr><td><code>sceneLights</code></td><td>bool</td><td>Light with the scene's own lights too.</td></tr>
+    <tr><td><code>sceneWorld</code></td><td>bool</td><td>Use the scene's sky instead.</td></tr>
+    <tr><td><code>spheres</code></td><td>bool</td><td>Show the two reference balls.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-273">copy</button>
+  <pre id="code-273">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"shading.sky"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"sky"</span>: <span class="c-str">"Sunset"</span>, <span class="c-arg">"rotation"</span>: <span class="c-num">90</span>}}</pre>
+</div>
+</div>
+
+<div class="op" id="viewport-show">
+<h3><a href="#viewport-show">viewport.show</a></h3>
+<p>Shows or hides parts of the viewport.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>gizmos</code></td><td>bool</td><td>All of the gizmos.</td></tr>
+    <tr><td><code>navigation</code></td><td>bool</td><td>The axes and the view buttons.</td></tr>
+    <tr><td><code>tools</code></td><td>bool</td><td>The handles of the tool in hand.</td></tr>
+    <tr><td><code>lights</code></td><td>bool</td><td>The handles of lights.</td></tr>
+    <tr><td><code>overlays</code></td><td>bool</td><td>All of the overlays.</td></tr>
+    <tr><td><code>grid</code></td><td>bool</td><td>The floor.</td></tr>
+    <tr><td><code>cursor</code></td><td>bool</td><td>The 3D cursor.</td></tr>
+    <tr><td><code>extras</code></td><td>bool</td><td>Outlines of lights and cameras.</td></tr>
+    <tr><td><code>origins</code></td><td>bool</td><td>The origins of selected objects.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-274">copy</button>
+  <pre id="code-274">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"viewport.show"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"navigation"</span>: <span class="c-kw">false</span>}}</pre>
 </div>
 </div>
 
@@ -1954,7 +2041,7 @@
 <table class="tbl">
   <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
   <tbody>
-    <tr><td><code>tab</code></td><td>string</td><td>Required. <code>Layout</code>, <code>Assets</code>, <code>Modeling</code>, <code>Shading</code>, <code>Sculpting</code>, <code>Animation</code> or <code>Game</code>. Case doesn't matter.</td></tr>
+    <tr><td><code>tab</code></td><td>string</td><td>Required. <code>Layout</code>, <code>Modeling</code>, <code>Sculpting</code>, <code>UV Editing</code>, <code>Texture Paint</code>, <code>Shading</code>, <code>Strands</code>, <code>Animation</code>, <code>Nodes</code>, <code>Scripting</code>, <code>Assets</code> or <code>Game</code>. Case doesn't matter.</td></tr>
   </tbody>
 </table>
 </div>
@@ -2490,6 +2577,20 @@
   <pre id="code-134">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"ok"</span>: <span class="c-kw">true</span>, <span class="c-arg">"result"</span>: <span class="c-str">"/AshenWayfarer"</span>}</pre>
 </div>
 </div>
+</div>
+
+<div class="op" id="asset-import">
+<h3><a href="#asset-import">asset.import</a></h3>
+<p>Copies a model into My Assets in the asset library, with every layer and texture it uses. It stays there across launches, whatever happens to the original. Takes USD, glTF, OBJ and STL files.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>file</code></td><td>string</td><td>Required. The path of the model.</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="returns"><b>Returns</b> The name of the file, without its ending.</p>
 </div>
 
 <div class="op" id="pose-start">
@@ -3193,7 +3294,7 @@
     <tr><td><code>edge</code></td><td>number</td><td>Edge length in mesh units, in place of <code>faces</code> when above 0.</td></tr>
     <tr><td><code>sharpAngle</code></td><td>number</td><td>Degrees. Sharper edges become loops. Default 40, 0 for off.</td></tr>
     <tr><td><code>curvature</code></td><td>number</td><td>How strongly loops follow bends. Default 0.</td></tr>
-    <tr><td><code>symmetry</code></td><td>string</td><td><code>x</code>, <code>y</code>, <code>z</code> or <code>none</code>.</td></tr>
+    <tr><td><code>mirror</code></td><td>[bool, bool, bool]</td><td>Mirror across x, y and z.</td></tr>
     <tr><td><code>pureQuads</code></td><td>bool</td><td>All quads. Default <code>true</code>.</td></tr>
     <tr><td><code>smoothing</code></td><td>number</td><td>Relaxing passes. Default 8.</td></tr>
     <tr><td><code>timeLimit</code></td><td>number</td><td>Seconds before every stage hurries. Default 30.</td></tr>
@@ -3212,7 +3313,7 @@
   <span class="c-arg">"args"</span>: {
     <span class="c-arg">"path"</span>: <span class="c-str">"/Statue"</span>,
     <span class="c-arg">"faces"</span>: <span class="c-num">8000</span>,
-    <span class="c-arg">"symmetry"</span>: <span class="c-str">"x"</span>
+    <span class="c-arg">"mirror"</span>: [<span class="c-kw">true</span>, <span class="c-kw">false</span>, <span class="c-kw">false</span>]
   }
 }</pre>
 </div>
@@ -3416,6 +3517,568 @@
   <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
   <button class="copy" data-copy="#code-179">copy</button>
   <pre id="code-179">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"sculpt.smooth"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"times"</span>: <span class="c-num">3</span>}}</pre>
+</div>
+</div>
+
+<div class="op" id="sculpt-tool">
+<h3><a href="#sculpt-tool">sculpt.tool</a></h3>
+<p>Picks a tool of the Sculpting tab, or one of its brushes.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>tool</code></td><td>string</td><td><code>brush</code>, <code>add shape</code>, <code>box mask</code>, <code>box trim</code>, <code>move</code>, <code>rotate</code>, <code>scale</code> or a brush's name. Without it, nothing changes.</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="returns"><b>Returns</b> An object with <code>tool</code> and <code>brush</code>.</p>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-241">copy</button>
+  <pre id="code-241">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"sculpt.tool"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"tool"</span>: <span class="c-str">"box mask"</span>}}</pre>
+</div>
+</div>
+
+<div class="op" id="sculpt-box">
+<h3><a href="#sculpt-box">sculpt.box</a></h3>
+<p>Masks, clears or trims the clay in a box of the view.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>from</code></td><td>[x, y]</td><td>Required. A corner, from 0 at the view's top left to 1 at its bottom right.</td></tr>
+    <tr><td><code>to</code></td><td>[x, y]</td><td>Required. The corner across from it.</td></tr>
+    <tr><td><code>action</code></td><td>string</td><td><code>mask</code>, <code>clear</code> or <code>trim</code>. Default <code>mask</code>.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-242">copy</button>
+  <pre id="code-242">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"sculpt.box"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"from"</span>: [<span class="c-num">0.5</span>, <span class="c-num">0</span>], <span class="c-arg">"to"</span>: [<span class="c-num">1</span>, <span class="c-num">1</span>], <span class="c-arg">"action"</span>: <span class="c-str">"trim"</span>}}</pre>
+</div>
+</div>
+
+<div class="op" id="sculpt-transform">
+<h3><a href="#sculpt-transform">sculpt.transform</a></h3>
+<p>Moves, turns and sizes the clay that isn't masked, around its middle.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>move</code></td><td>[x, y, z]</td><td>In stage units.</td></tr>
+    <tr><td><code>angle</code></td><td>number</td><td>Degrees around <code>axis</code>. Default 0.</td></tr>
+    <tr><td><code>axis</code></td><td>[x, y, z]</td><td>Default <code>[0, 1, 0]</code>.</td></tr>
+    <tr><td><code>scale</code></td><td>number</td><td>Default 1.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-243">copy</button>
+  <pre id="code-243">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"sculpt.transform"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"angle"</span>: <span class="c-num">30</span>, <span class="c-arg">"axis"</span>: [<span class="c-num">0</span>, <span class="c-num">1</span>, <span class="c-num">0</span>]}}</pre>
+</div>
+</div>
+
+<h2 id="groom-ops">Hair</h2>
+<p>Grooms hair with the brushes of the Strands tab.</p>
+
+<div class="op" id="groom-start">
+<h3><a href="#groom-start">groom.start</a></h3>
+<p>Starts grooming the hair of a mesh.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>path</code></td><td>string</td><td>Required. The mesh that hair grows on, or the hair itself.</td></tr>
+    <tr><td><code>adding</code></td><td>boolean</td><td>Grows another hair beside the one the mesh has.</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="returns"><b>Returns</b> What the hair is like, which every groom op returns: <code>mesh</code>, <code>hair</code>, <code>guides</code>, <code>strands</code>, <code>picked</code>, <code>length</code>, <code>radius</code>, <code>strength</code> and more.</p>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-244">copy</button>
+  <pre id="code-244">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"groom.start"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/Hero/Head"</span>}}</pre>
+</div>
+</div>
+
+<div class="op" id="groom-set">
+<h3><a href="#groom-set">groom.set</a></h3>
+<p>Sets the brush, what new hair is like and how the strands look.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>radius</code></td><td>number</td><td>The brush's radius on the screen, in points.</td></tr>
+    <tr><td><code>strength</code></td><td>number</td><td>From 0 to 1.</td></tr>
+    <tr><td><code>mirror</code></td><td>[bool, bool, bool]</td><td>Groom across x, y and z too.</td></tr>
+    <tr><td><code>length</code></td><td>number</td><td>Length of new hair, in meters.</td></tr>
+    <tr><td><code>spacing</code></td><td>number</td><td>Distance between new guides, in meters.</td></tr>
+    <tr><td><code>fall</code></td><td>number</td><td>How much new hair hangs down.</td></tr>
+    <tr><td><code>matching</code></td><td>bool</td><td>New hair takes after the hair around it.</td></tr>
+    <tr><td><code>root</code></td><td>[r, g, b]</td><td>Color at the roots.</td></tr>
+    <tr><td><code>end</code></td><td>[r, g, b]</td><td>Color at the tips.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-245">copy</button>
+  <pre id="code-245">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"groom.set"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"length"</span>: <span class="c-num">0.2</span>, <span class="c-arg">"mirror"</span>: [<span class="c-kw">true</span>, <span class="c-kw">false</span>, <span class="c-kw">false</span>]}}</pre>
+</div>
+</div>
+
+<div class="op" id="groom-stroke">
+<h3><a href="#groom-stroke">groom.stroke</a></h3>
+<p>Runs one brush stroke over the hair.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>tool</code></td><td>string</td><td>Required. The brush, such as <code>add</code>, <code>comb</code> or <code>cut</code>.</td></tr>
+    <tr><td><code>through</code></td><td>[number]</td><td>Required. Flat x, y, z triples along the stroke, in meters.</td></tr>
+    <tr><td><code>size</code></td><td>number</td><td>Brush radius in meters.</td></tr>
+    <tr><td><code>strength</code></td><td>number</td><td>From 0 to 1.</td></tr>
+    <tr><td><code>inverts</code></td><td>bool</td><td>Does the opposite. Default <code>false</code>.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-246">copy</button>
+  <pre id="code-246">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"groom.stroke"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"tool"</span>: <span class="c-str">"add"</span>, <span class="c-arg">"through"</span>: [<span class="c-num">0</span>, <span class="c-num">1.6</span>, <span class="c-num">0.1</span>, <span class="c-num">0.03</span>, <span class="c-num">1.6</span>, <span class="c-num">0.09</span>], <span class="c-arg">"size"</span>: <span class="c-num">0.01</span>}}</pre>
+</div>
+</div>
+
+<div class="op" id="groom-pick">
+<h3><a href="#groom-pick">groom.pick</a></h3>
+<p>Selects hair for the brushes to work on.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>which</code></td><td>string</td><td>Required. Such as <code>all</code>, <code>none</code> or <code>loose</code>.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-247">copy</button>
+  <pre id="code-247">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"groom.pick"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"which"</span>: <span class="c-str">"loose"</span>}}</pre>
+</div>
+</div>
+
+<div class="op" id="groom-braid">
+<h3><a href="#groom-braid">groom.braid</a></h3>
+<p>Weaves the selected hair into a braid along a path.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>through</code></td><td>[number]</td><td>Required. Flat x, y, z triples along the braid, in meters.</td></tr>
+    <tr><td><code>width</code></td><td>number</td><td>In meters.</td></tr>
+    <tr><td><code>taper</code></td><td>number</td><td>How wide it still is at its end.</td></tr>
+    <tr><td><code>crossings</code></td><td>number</td><td>How often the locks cross. 0 gathers the hair without weaving it.</td></tr>
+    <tr><td><code>looseness</code></td><td>number</td><td>How uneven the weave is, from 0 to 1.</td></tr>
+    <tr><td><code>tail</code></td><td>number</td><td>The part at the end that hangs loose.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-248">copy</button>
+  <pre id="code-248">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"groom.braid"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"through"</span>: [<span class="c-num">0</span>, <span class="c-num">1.45</span>, <span class="c-num">-0.05</span>, <span class="c-num">0</span>, <span class="c-num">1.2</span>, <span class="c-num">-0.12</span>], <span class="c-arg">"width"</span>: <span class="c-num">0.05</span>, <span class="c-arg">"crossings"</span>: <span class="c-num">12</span>}}</pre>
+</div>
+</div>
+
+<div class="op" id="groom-unbraid">
+<h3><a href="#groom-unbraid">groom.unbraid</a></h3>
+<p>Lets the selected hair out of its braid.</p>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-249">copy</button>
+  <pre id="code-249">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"groom.unbraid"</span>}</pre>
+</div>
+</div>
+
+<div class="op" id="groom-strips">
+<h3><a href="#groom-strips">groom.strips</a></h3>
+<p>Grows hair along meshes made of flat strips.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>meshes</code></td><td>[string]</td><td>Required. The strips.</td></tr>
+    <tr><td><code>shortest</code></td><td>number</td><td>Shorter strips are left out, in meters.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-250">copy</button>
+  <pre id="code-250">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"groom.strips"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"meshes"</span>: [<span class="c-str">"/Hero/HairCards"</span>]}}</pre>
+</div>
+</div>
+
+<div class="op" id="groom-rest">
+<h3><a href="#groom-rest">groom.rest</a></h3>
+<p>Picks the meshes that hair lies on and the ones it moves with.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>on</code></td><td>[string]</td><td>Meshes the hair stays outside of.</td></tr>
+    <tr><td><code>follow</code></td><td>[string]</td><td>Meshes the hair follows.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-251">copy</button>
+  <pre id="code-251">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"groom.rest"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"on"</span>: [<span class="c-str">"/Hero/Cape"</span>]}}</pre>
+</div>
+</div>
+
+<div class="op" id="groom-info">
+<h3><a href="#groom-info">groom.info</a></h3>
+<p>Reads the groom without changing it.</p>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-252">copy</button>
+  <pre id="code-252">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"groom.info"</span>}</pre>
+</div>
+</div>
+
+<div class="op" id="groom-stop">
+<h3><a href="#groom-stop">groom.stop</a></h3>
+<p>Finishes grooming.</p>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-253">copy</button>
+  <pre id="code-253">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"groom.stop"</span>}</pre>
+</div>
+</div>
+
+<h2 id="uv-ops">UVs</h2>
+<p>Lays out uvs as the UV Editing tab does.</p>
+
+<div class="op" id="uv-info">
+<h3><a href="#uv-info">uv.info</a></h3>
+<p>Reads the uvs of a mesh. Every uv op takes <code>path</code> and returns this.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>path</code></td><td>string</td><td>A mesh. Default: the selected one.</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="returns"><b>Returns</b> An object with <code>path</code>, <code>faces</code>, <code>islands</code>, <code>selected</code>, <code>seams</code>, <code>low</code>, <code>high</code> and <code>hasUVs</code>.</p>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-254">copy</button>
+  <pre id="code-254">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"uv.info"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"path"</span>: <span class="c-str">"/World/Cube"</span>}}</pre>
+</div>
+</div>
+
+<div class="op" id="uv-layout">
+<h3><a href="#uv-layout">uv.layout</a></h3>
+<p>Lays out the uvs of the selected faces.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>how</code></td><td>string</td><td>Required. <code>unwrap</code>, <code>smart</code>, <code>cube</code>, <code>cylinder</code>, <code>sphere</code>, <code>view</code> or <code>reset</code>.</td></tr>
+    <tr><td><code>angle</code></td><td>number</td><td>Degrees between faces that <code>smart</code> cuts apart. Default 66.</td></tr>
+    <tr><td><code>margin</code></td><td>number</td><td>Space between islands. Default 0.005.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-255">copy</button>
+  <pre id="code-255">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"uv.layout"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"how"</span>: <span class="c-str">"unwrap"</span>}}</pre>
+</div>
+</div>
+
+<div class="op" id="uv-select">
+<h3><a href="#uv-select">uv.select</a></h3>
+<p>Selects uvs.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>what</code></td><td>string</td><td><code>all</code>, <code>none</code>, <code>invert</code> or <code>linked</code>.</td></tr>
+    <tr><td><code>at</code></td><td>[u, v]</td><td>Selects what is at this place.</td></tr>
+    <tr><td><code>mode</code></td><td>string</td><td><code>vertex</code>, <code>edge</code>, <code>face</code> or <code>island</code>.</td></tr>
+    <tr><td><code>adds</code></td><td>bool</td><td>Keeps what was selected. Default <code>false</code>.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-256">copy</button>
+  <pre id="code-256">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"uv.select"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"what"</span>: <span class="c-str">"all"</span>}}</pre>
+</div>
+</div>
+
+<div class="op" id="uv-transform">
+<h3><a href="#uv-transform">uv.transform</a></h3>
+<p>Moves, turns and sizes the selected uvs.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>move</code></td><td>[u, v]</td><td>Default <code>[0, 0]</code>.</td></tr>
+    <tr><td><code>turn</code></td><td>number</td><td>Degrees. Default 0.</td></tr>
+    <tr><td><code>scale</code></td><td>[u, v]</td><td>Default <code>[1, 1]</code>.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-257">copy</button>
+  <pre id="code-257">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"uv.transform"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"move"</span>: [<span class="c-num">0.1</span>, <span class="c-num">0</span>], <span class="c-arg">"turn"</span>: <span class="c-num">45</span>}}</pre>
+</div>
+</div>
+
+<div class="op" id="uv-pack">
+<h3><a href="#uv-pack">uv.pack</a></h3>
+<p>Packs the islands into the picture.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>margin</code></td><td>number</td><td>Space between islands. Default 0.005.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-258">copy</button>
+  <pre id="code-258">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"uv.pack"</span>}</pre>
+</div>
+</div>
+
+<div class="op" id="uv-average">
+<h3><a href="#uv-average">uv.average</a></h3>
+<p>Gives every island the same scale for its size on the mesh.</p>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-259">copy</button>
+  <pre id="code-259">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"uv.average"</span>}</pre>
+</div>
+</div>
+
+<div class="op" id="uv-weld">
+<h3><a href="#uv-weld">uv.weld</a></h3>
+<p>Brings the selected uvs together in one place.</p>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-260">copy</button>
+  <pre id="code-260">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"uv.weld"</span>}</pre>
+</div>
+</div>
+
+<div class="op" id="uv-merge">
+<h3><a href="#uv-merge">uv.merge</a></h3>
+<p>Joins selected uvs that are close together.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>distance</code></td><td>number</td><td>Default 0.02.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-261">copy</button>
+  <pre id="code-261">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"uv.merge"</span>}</pre>
+</div>
+</div>
+
+<div class="op" id="uv-seams">
+<h3><a href="#uv-seams">uv.seams</a></h3>
+<p>Marks a seam along the border of every island.</p>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-262">copy</button>
+  <pre id="code-262">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"uv.seams"</span>}</pre>
+</div>
+</div>
+
+<div class="op" id="uv-export">
+<h3><a href="#uv-export">uv.export</a></h3>
+<p>Writes a picture of the layout.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>file</code></td><td>string</td><td>Required. Where to write it.</td></tr>
+    <tr><td><code>size</code></td><td>number</td><td>Width in pixels. Default 1024.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-263">copy</button>
+  <pre id="code-263">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"uv.export"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"file"</span>: <span class="c-str">"/tmp/layout.png"</span>}}</pre>
+</div>
+</div>
+
+<h2 id="paint-ops">Pictures and painting</h2>
+<p>Opens pictures and paints on them as the Texture Paint tab does.</p>
+
+<div class="op" id="image-open">
+<h3><a href="#image-open">image.open</a></h3>
+<p>Shows a picture in the image editor.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>file</code></td><td>string</td><td>Required.</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="returns"><b>Returns</b> An object with <code>file</code>, <code>width</code>, <code>height</code>, <code>edited</code> and <code>pictures</code>, which every image op but <code>image.sample</code> returns.</p>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-264">copy</button>
+  <pre id="code-264">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"image.open"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"file"</span>: <span class="c-str">"/tmp/bark.png"</span>}}</pre>
+</div>
+</div>
+
+<div class="op" id="image-new">
+<h3><a href="#image-new">image.new</a></h3>
+<p>Makes a picture.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>name</code></td><td>string</td><td>Default <code>Untitled</code>.</td></tr>
+    <tr><td><code>width</code></td><td>number</td><td>Default 1024.</td></tr>
+    <tr><td><code>height</code></td><td>number</td><td>Default: the width.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-265">copy</button>
+  <pre id="code-265">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"image.new"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"name"</span>: <span class="c-str">"Bark"</span>, <span class="c-arg">"width"</span>: <span class="c-num">2048</span>}}</pre>
+</div>
+</div>
+
+<div class="op" id="image-sample">
+<h3><a href="#image-sample">image.sample</a></h3>
+<p>Reads a color from the picture.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>at</code></td><td>[u, v]</td><td>Required.</td></tr>
+    <tr><td><code>size</code></td><td>number</td><td>Averages a square this many pixels wide. Default 1.</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="returns"><b>Returns</b> Red, green, blue and alpha.</p>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-266">copy</button>
+  <pre id="code-266">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"image.sample"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"at"</span>: [<span class="c-num">0.5</span>, <span class="c-num">0.5</span>]}}</pre>
+</div>
+</div>
+
+<div class="op" id="image-save">
+<h3><a href="#image-save">image.save</a></h3>
+<p>Saves every picture that was painted on.</p>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-267">copy</button>
+  <pre id="code-267">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"image.save"</span>}</pre>
+</div>
+</div>
+
+<div class="op" id="image-info">
+<h3><a href="#image-info">image.info</a></h3>
+<p>Reads which picture is open.</p>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-268">copy</button>
+  <pre id="code-268">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"image.info"</span>}</pre>
+</div>
+</div>
+
+<div class="op" id="paint-slot">
+<h3><a href="#paint-slot">paint.slot</a></h3>
+<p>Picks the material input to paint, and makes a picture for it when it has none.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>input</code></td><td>string</td><td>Required. An input of the material, such as <code>diffuseColor</code>.</td></tr>
+    <tr><td><code>size</code></td><td>number</td><td>Width of a new picture. Default 1024.</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="returns"><b>Returns</b> An object with <code>tool</code>, <code>blend</code>, <code>radius</code>, <code>strength</code>, <code>color</code>, <code>slot</code> and <code>slots</code>, which every paint op returns.</p>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-269">copy</button>
+  <pre id="code-269">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"paint.slot"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"input"</span>: <span class="c-str">"diffuseColor"</span>}}</pre>
+</div>
+</div>
+
+<div class="op" id="paint-brush">
+<h3><a href="#paint-brush">paint.brush</a></h3>
+<p>Sets the brush.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>tool</code></td><td>string</td><td><code>draw</code>, <code>soften</code>, <code>smear</code> or <code>fill</code>.</td></tr>
+    <tr><td><code>blend</code></td><td>string</td><td>How the color mixes, such as <code>mix</code>.</td></tr>
+    <tr><td><code>color</code></td><td>[r, g, b]</td><td>From 0 to 1.</td></tr>
+    <tr><td><code>radius</code></td><td>number</td><td>On the screen, in points.</td></tr>
+    <tr><td><code>strength</code></td><td>number</td><td>From 0 to 1.</td></tr>
+    <tr><td><code>mirror</code></td><td>[bool, bool, bool]</td><td>Paint across x, y and z too.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-270">copy</button>
+  <pre id="code-270">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"paint.brush"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"color"</span>: [<span class="c-num">0.8</span>, <span class="c-num">0.1</span>, <span class="c-num">0.05</span>], <span class="c-arg">"strength"</span>: <span class="c-num">0.5</span>}}</pre>
+</div>
+</div>
+
+<div class="op" id="paint-stroke">
+<h3><a href="#paint-stroke">paint.stroke</a></h3>
+<p>Draws a stroke on the picture.</p>
+<div class="tbl-wrap">
+<table class="tbl">
+  <thead><tr><th>Argument</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>points</code></td><td>[[u, v]]</td><td>Required. The places it goes through.</td></tr>
+    <tr><td><code>radius</code></td><td>number</td><td>As a part of the picture's width. Default 0.05.</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-271">copy</button>
+  <pre id="code-271">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"paint.stroke"</span>, <span class="c-arg">"args"</span>: {<span class="c-arg">"points"</span>: [[<span class="c-num">0.3</span>, <span class="c-num">0.5</span>], [<span class="c-num">0.7</span>, <span class="c-num">0.5</span>]], <span class="c-arg">"radius"</span>: <span class="c-num">0.04</span>}}</pre>
+</div>
+</div>
+
+<div class="op" id="paint-info">
+<h3><a href="#paint-info">paint.info</a></h3>
+<p>Reads the brush and the inputs that have pictures.</p>
+<div class="code">
+  <div class="bar"><span class="dots"><i></i><i></i><i></i></span> request</div>
+  <button class="copy" data-copy="#code-272">copy</button>
+  <pre id="code-272">{<span class="c-arg">"id"</span>: <span class="c-num">1</span>, <span class="c-arg">"op"</span>: <span class="c-str">"paint.info"</span>}</pre>
 </div>
 </div>
 

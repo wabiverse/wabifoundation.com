@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kraken 0.1.0: games in Swift and USD · Wabi Foundation</title>
-<meta name="description" content="Kraken 0.1.0 plays a USD stage as a game on Godot, written in Swift, and adds full body animation, rigging, hair and cloth physics, node graphs and a node language.">
+<meta name="description" content="Kraken 0.1.0 plays a USD stage as a game on Godot, written in Swift, and adds hair and fur grooming, UV editing, texture painting, full body animation, rigging, cloth, node graphs and a node language.">
 <link rel="icon" href="assets/img/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="canonical" href="https://wabifoundation.com/release-0.1.0">
 <link rel="me" href="https://mastodon.social/@furbytm">
 <meta property="og:title" content="Kraken 0.1.0: games in Swift and USD">
-<meta property="og:description" content="Kraken 0.1.0 plays a USD stage as a game on Godot, written in Swift, and adds full body animation, rigging, hair and cloth physics, node graphs and a node language.">
+<meta property="og:description" content="Kraken 0.1.0 plays a USD stage as a game on Godot, written in Swift, and adds hair and fur grooming, UV editing, texture painting, full body animation, rigging, cloth, node graphs and a node language.">
 <meta property="og:image" content="https://wabifoundation.com/assets/img/scenes/splash-castle.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#08080b">
@@ -223,6 +223,21 @@ game.<span class="c-fn">run</span>()</pre>
         <h3>Characters that fall for real</h3>
         <p>Rigs can go limp and tumble with physics, plant their feet on stairs and slopes, and break into pieces.</p>
       </div>
+      <div class="card rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg></div>
+        <h3>Saves are USD</h3>
+        <p>Save a game and you get a USD layer you can open, edit or keep playing from. You can also keep what happened in the scene itself. See <a href="/docs/game#saving-a-game">Saving</a>.</p>
+      </div>
+      <div class="card rv" data-delay="0.04">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v10M8 10l4 4 4-4M4 20h16"/></svg></div>
+        <h3>Bring your own models</h3>
+        <p>Import a model into the asset library with every file it uses, then spawn it while the game runs.</p>
+      </div>
+      <div class="card rv" data-delay="0.08">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg></div>
+        <h3>Start anywhere</h3>
+        <p>Name a spot on the stage and begin play there, so you can try the boss without walking to it every time.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -352,13 +367,100 @@ position <span class="c-op">+=</span> normal <span class="c-op">*</span> wave <s
       <div class="card rv" data-delay="0.04">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 15c0-6 4-10 9-10 4 0 7 3 7 7s-3 7-8 7-8-1-8-4z"/><path d="M9 11c1-2 3-3 5-3"/></svg></div>
         <h3>Sculpting, reworked</h3>
-        <p>Melt overlapping shapes into one clay, paint while you sculpt, keep the paint through a remesh, and fill the hollows or edges at once.</p>
+        <p>The tab has a new layout with every brush in reach. Melt overlapping shapes into one clay, mirror on any axis, paint while you sculpt, and trim or cut with a box.</p>
       </div>
       <div class="card rv" data-delay="0.08">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></div>
         <h3>3D text and titles</h3>
         <p>Text nodes make letters you can light and shape. Titles sit flat over the picture, for credits and cards.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="hair">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">Hair and fur</div>
+      <h2>Grow it, comb it, cut it</h2>
+      <p>
+        Drag over a mesh and hair grows out of it, as real strands instead of cards. Then style it by hand in the
+        viewport. It&rsquo;s saved as plain USD curves, so it goes wherever the scene does.
+      </p>
+    </div>
+
+    <div class="scenes">
+      <figure class="scene rv" style="grid-column:1 / -1">
+        <img src="assets/img/scenes/hair.jpg" width="2000" height="1256" loading="lazy" decoding="async"
+             style="display:block;width:100%;height:auto;border-bottom:1px solid var(--line)"
+             alt="A round furry creature with big black eyes, covered in fur, in the Strands tab">
+        <figcaption class="meta">
+          <h4>A ball with 136,746 hairs on it</h4>
+          <p>The fur was grown with the Add brush and trimmed around the eyes with Cut. Length, clumping, frizz, curl and color are on the right.</p>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="cards c3" style="margin-top:18px">
+      <div class="card rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 20C5 12 8 7 12 4M10 20c0-7 2-11 6-14M15 20c0-5 1-9 5-11"/></svg></div>
+        <h3>Brushes for styling</h3>
+        <p>Comb, smooth, grow, cut, puff, clump and twist. Turn on Mirror to do both sides at once, and undo any stroke.</p>
+      </div>
+      <div class="card rv" data-delay="0.04">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3c0 4 8 4 8 9s-8 4-8 9M16 3c0 4-8 4-8 9s8 4 8 9"/></svg></div>
+        <h3>Braids</h3>
+        <p>Select some hair and drag the path of the braid. Set how wide, how loose and how often it crosses, or gather it into a lock.</p>
+      </div>
+      <div class="card rv" data-delay="0.08">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="5" height="16" rx="1"/><path d="M13 20c0-7 1-12 3-16M17 20c0-6 1-10 3-13"/></svg></div>
+        <h3>From hair cards to hair</h3>
+        <p>If a character already has modeled hair strips, Strips to Hair grows strands along them that move with the same bones. See <a href="/docs/grooming">Hair</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="paint">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">UVs, paint and materials</div>
+      <h2>Paint right on the model</h2>
+      <p>
+        <strong>UV Editing</strong> and <strong>Texture Paint</strong> are new tabs, and <strong>Shading</strong> was rebuilt
+        around its materials.
+      </p>
+    </div>
+
+    <div class="scenes">
+      <figure class="scene rv" style="grid-column:1 / -1">
+        <img src="assets/img/scenes/paint.jpg" width="2000" height="1256" loading="lazy" decoding="async"
+             style="display:block;width:100%;height:auto;border-bottom:1px solid var(--line)"
+             alt="A white vase painted with blue and red flowers, next to the picture that was painted">
+        <figcaption class="meta">
+          <h4>A vase, painted in Kraken</h4>
+          <p>Paint on the model or on the flat picture, and both change as you go. Draw, soften, smear or fill, on the base color, roughness or any other input of the material.</p>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="cards c2" style="margin-top:18px">
+      <figure class="scene rv">
+        <img src="assets/img/scenes/uv.jpg" width="2000" height="1256" loading="lazy" decoding="async"
+             style="display:block;width:100%;height:auto;border-bottom:1px solid var(--line)"
+             alt="A wooden barrel and its unwrapped staves in the UV editor">
+        <figcaption class="meta">
+          <h4>UV editor</h4>
+          <p>Select a mesh and its UVs are there. Shapes you add come unwrapped. Move, turn, scale, weld and pack islands, or unwrap again your own way.</p>
+        </figcaption>
+      </figure>
+      <figure class="scene rv" data-delay="0.04">
+        <img src="assets/img/scenes/shading.jpg" width="2000" height="1256" loading="lazy" decoding="async"
+             style="display:block;width:100%;height:auto;border-bottom:1px solid var(--line)"
+             alt="The Shading tab with a material's nodes, the material library and a preview sky">
+        <figcaption class="meta">
+          <h4>Shading tab</h4>
+          <p>Pick one of eight skies to check a material in different light without touching the lights of your scene. Its nodes, pictures and the material library are right there.</p>
+        </figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -404,7 +506,7 @@ position <span class="c-op">+=</span> normal <span class="c-op">*</span> wave <s
       <div class="card rv">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
         <h3>Split the window</h3>
-        <p>Divide the window into areas, and put any editor in any of them. Several viewports share one loaded scene.</p>
+        <p>Divide the window into areas, and put any editor in any of them, now with a file browser too. Several viewports share one loaded scene.</p>
       </div>
       <div class="card rv" data-delay="0.04">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></div>
@@ -414,7 +516,7 @@ position <span class="c-op">+=</span> normal <span class="c-op">*</span> wave <s
       <div class="card rv" data-delay="0.08">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div>
         <h3>Script everything</h3>
-        <p>The script editor completes and checks as you type, and the Swift API now covers rigging, posing, cloth, sculpting, nodes, rendering and games.</p>
+        <p>The script editor completes and checks as you type, and the Swift API now covers rigging, posing, hair, cloth, sculpting, nodes, rendering and games.</p>
       </div>
     </div>    <div class="callout rv" style="margin-top:20px">
       The <a href="/docs/">docs</a> are new too. They start with a table in ten lines of Swift, and go all the way to a

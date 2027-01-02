@@ -71,6 +71,7 @@
   </div>
   <a href="/docs/sculpting">Sculpting</a>
   <a href="/docs/cloth">Cloth</a>
+  <a href="/docs/grooming">Hair</a>
   <h5>Nodes</h5>
   <a href="/docs/nodes">Node graphs</a>
   <a href="/docs/node-language">The node language</a>
@@ -352,7 +353,7 @@ settings.<span class="c-prop">materials</span> <span class="c-op">=</span> <span
 <div class="code">
 <div class="bar"><span class="dots"><i></i><i></i><i></i></span> swift</div>
 <button class="copy" data-copy="#code-8">copy</button>
-<pre id="code-8" class="lang-swift"><span class="c-kw">let</span> result <span class="c-op">=</span> (scene[<span class="c-str">"/Statue"</span>] <span class="c-kw">as</span><span class="c-op">!</span> <span class="c-type">Mesh</span>).<span class="c-fn">remesh</span>(<span class="c-type">RemeshOptions</span>(<span class="c-label">faces</span>: <span class="c-num">8000</span>, <span class="c-label">symmetry</span>: .<span class="c-case">x</span>))
+<pre id="code-8" class="lang-swift"><span class="c-kw">let</span> result <span class="c-op">=</span> (scene[<span class="c-str">"/Statue"</span>] <span class="c-kw">as</span><span class="c-op">!</span> <span class="c-type">Mesh</span>).<span class="c-fn">remesh</span>(<span class="c-type">RemeshOptions</span>(<span class="c-label">faces</span>: <span class="c-num">8000</span>, <span class="c-label">mirror</span>: [.<span class="c-case">x</span>]))
 <span class="c-fn">print</span>(result)   <span class="c-cmt">// /Statue 182344 tris to 8000 quads, 41 irregular, 0 open edges in 3.2 s</span>
 
 <span class="c-cmt">// several meshes as one undo step</span>
@@ -368,7 +369,7 @@ scene.<span class="c-fn">remesh</span>(heads, <span class="c-type">RemeshOptions
 <tr><td><code>edge</code></td><td>0</td><td>Edge length to aim for in mesh units, used instead of <code>faces</code> when above 0.</td></tr>
 <tr><td><code>sharpAngle</code></td><td>40</td><td>Edges whose faces meet at more than this many degrees become loops. 0 turns it off.</td></tr>
 <tr><td><code>curvature</code></td><td>0</td><td>How strongly loops follow the bends of the surface.</td></tr>
-<tr><td><code>symmetry</code></td><td>nil</td><td>A local axis to mirror across.</td></tr>
+<tr><td><code>mirror</code></td><td>[]</td><td>The local axes to mirror across.</td></tr>
 <tr><td><code>pureQuads</code></td><td>true</td><td>Splits every face once so the result is all quads.</td></tr>
 <tr><td><code>smoothing</code></td><td>8</td><td>Relaxing passes that even out the result.</td></tr>
 <tr><td><code>timeLimit</code></td><td>30</td><td>Seconds after which every stage hurries to finish.</td></tr>
